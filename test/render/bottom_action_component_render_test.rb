@@ -29,6 +29,13 @@ class Keystone::Ui::BottomActionComponentRenderTest < ViewComponent::TestCase
   end
 
 
+  def test_given_a_form_id_draws_a_submit_button_for_that_form_with_no_published_action
+    page = render_inline(Keystone::Ui::BottomActionComponent.new(form: "answer", label: "Send"))
+
+    assert_equal [ "submit", "answer", "Send" ], bottom_bar(page)&.at_css("button")&.then { |button| [ button[:type], button[:form], button.text.strip ] }
+  end
+
+
   def test_given_no_published_action_draws_nothing
     page = render_inline(Keystone::Ui::BottomActionComponent.new)
 

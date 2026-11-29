@@ -59,6 +59,12 @@ class Keystone::Ui::ButtonComponentTest < Minitest::Test
     assert_equal [ "back", "1" ], [ options[:name], options[:value] ]
   end
 
+  def test_a_button_given_a_form_id_submits_that_form_from_outside_it
+    options = Keystone::Ui::ButtonComponent.new(label: "Send", form: "answer").tag_options
+
+    assert_equal "answer", options[:form]
+  end
+
   def test_a_hidden_button_carries_the_hidden_attribute
     component = Keystone::Ui::ButtonComponent.new(label: "← Previous", variant: :text, type: :button, hidden: true)
 

@@ -218,6 +218,9 @@ One decision: is keystone_ui set up in the app?
   Hotwire Native web view and in print, unless the bottom bar is asked to
   show in native apps, where it sits at the bottom of the web view.
   keystone_ui has no native bridge button for the action.
+  The bottom bar can instead hold the submit button of an ordinary form on the
+  page, named by the form's id, so a phone shows that button at the bottom while
+  wider screens keep it in the form.
 - **Compact stat cards.** A stat card can be drawn compact, a small tile with
   an extra small label and a smaller value, its change or note beside the
   value, for a small grid of figures inside a panel. A stat card's value can

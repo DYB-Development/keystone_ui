@@ -426,6 +426,13 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
      no room for the bottom nav, which the web view hides. keystone_ui has no
      bridge component or native button for a page's action, so this is the
      way to show a page's main action to native users on a phone.
+   - `ui_bottom_action(form: "answer", label: "Send")` draws a full-width
+     submit button for the form with id `answer` in the same bar, in place of
+     the page header's action, and draws even when the header gives no
+     `action_url:`. Use it for an ordinary form on a page, such as radio cards
+     and a text area, whose submit button belongs at the bottom on a phone.
+     Give the form an `id:`, call it after the form, and wrap the form's own
+     button in `<div class="hidden sm:block">` so a phone shows it once.
    - `ui_decision_bar(url:, primary:, actions: [], note: nil, hint: nil, method: :post, breakpoint: :sm)`
      draws one form sending to `url:` with `method:`. `primary:` and each hash
      in `actions:` are `ui_button` keywords, usually `label:`, `name:` and
@@ -768,7 +775,7 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
 
 9. Show content and status.
 
-   - `ui_button(label:, href: nil, method: :get, variant: :primary, size: :md, full_width: false, type: :submit, data: nil, name: nil, value: nil, hidden: false, confirm: nil, disabled: false, formaction: nil, params: {})`
+   - `ui_button(label:, href: nil, method: :get, variant: :primary, size: :md, full_width: false, type: :submit, data: nil, name: nil, value: nil, hidden: false, confirm: nil, disabled: false, formaction: nil, form: nil, params: {})`
      renders a link with `href:` and a button without it. With `href:` and a
      method other than `:get`, `params:` is sent with the request as hidden
      fields, such as `{ "price[price]" => 2400 }`. `variant:` is
@@ -780,6 +787,8 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
      with the `hidden` attribute, for the app's own script to show.
      `formaction:` makes a button without `href:` send its form to that
      address in place of the form's own when pressed.
+     `form:` makes a button without `href:` submit the form with that id,
+     even when the button sits outside the form.
    - `disabled: true` draws a button without `href:` with the `disabled`
      attribute, so it cannot be pressed and does not submit its form. It is
      for a button without `href:`: a link ignores the attribute and stays

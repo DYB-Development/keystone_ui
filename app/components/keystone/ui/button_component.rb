@@ -20,7 +20,7 @@ module Keystone
 
       TEXT_CLASSES = "ks-text-button"
 
-      def initialize(label:, href: nil, method: :get, variant: :primary, size: :md, full_width: false, type: :submit, data: nil, name: nil, value: nil, hidden: false, confirm: nil, disabled: false, formaction: nil, params: {})
+      def initialize(label:, href: nil, method: :get, variant: :primary, size: :md, full_width: false, type: :submit, data: nil, name: nil, value: nil, hidden: false, confirm: nil, disabled: false, formaction: nil, form: nil, params: {})
         @label = label
         @href = href
         @method = method.to_sym
@@ -35,6 +35,7 @@ module Keystone
         @confirm = confirm
         @disabled = disabled
         @formaction = formaction
+        @form = form
         @params = params
       end
 
@@ -60,6 +61,7 @@ module Keystone
           options[:name] = @name if @name
           options[:value] = @value if @value
           options[:formaction] = @formaction if @formaction
+          options[:form] = @form if @form
         else
           options[:href] = @href
         end

@@ -11,12 +11,14 @@ module Keystone
       TAB_BAR_ROOM_CLASSES = "hidden h-(--ks-bottom-nav-height) [body:has(.ks-bottom-nav)_&]:block"
       NATIVE_TAB_BAR_ROOM_CLASSES = "hidden h-(--ks-bottom-nav-height) [html:not(.hotwire-native)_body:has(.ks-bottom-nav)_&]:block"
 
-      def initialize(native: false)
+      def initialize(native: false, form: nil, label: nil)
         @native = native
+        @form = form
+        @label = label
       end
 
       def render?
-        content_for?(:mobile_action_url)
+        @form || content_for?(:mobile_action_url)
       end
 
       def call
@@ -36,6 +38,8 @@ module Keystone
       end
 
       def button
+        return ButtonComponent.new(label: @label, form: @form, full_width: true) if @form
+
         ButtonComponent.new(label: content_for(:mobile_action_label), href: content_for(:mobile_action_url), method: action_method, confirm: content_for(:mobile_action_confirm), full_width: true)
       end
 
