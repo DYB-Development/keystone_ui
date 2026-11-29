@@ -6,7 +6,8 @@ module Keystone
       FORM_CLASSES = "ks-form"
       DENSITY_CLASSES = { compact: "ks-form ks-form-compact" }.freeze
 
-      def initialize(action:, method: :post, multipart: false, data: nil, auto_submit: false, density: nil)
+      def initialize(action:, method: :post, multipart: false, data: nil, auto_submit: false, density: nil, id: nil)
+        @id = id
         @density = density
         @action = action
         @method = method.to_sym
@@ -22,6 +23,7 @@ module Keystone
           class: @density ? DENSITY_CLASSES.fetch(@density) : FORM_CLASSES,
           multipart: @multipart
         }
+        options[:id] = @id if @id
         options[:data] = @data if @data
         options[:data] = auto_submit_data if @auto_submit
         options
