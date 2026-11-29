@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.113.0] - 2026-11-29
+
 ### Added
 - `ui_button` takes `form:` to submit the form with that id from a button outside it.
 - `ui_bottom_action` takes `form:` and `label:` to draw a submit button for that form in the phone bottom bar, with no page header action needed.
