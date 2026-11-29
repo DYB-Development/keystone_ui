@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.114.0] - 2026-11-29
+
 ### Added
 - `ui_form` takes `id:` and writes it on the form element, so `ui_bottom_action(form:)` and `ui_button(form:)` can submit it.
 
