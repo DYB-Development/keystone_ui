@@ -431,8 +431,9 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
      the page header's action, and draws even when the header gives no
      `action_url:`. Use it for an ordinary form on a page, such as radio cards
      and a text area, whose submit button belongs at the bottom on a phone.
-     Give the form an `id:`, call it after the form, and wrap the form's own
-     button in `<div class="hidden sm:block">` so a phone shows it once.
+     Give the form an `id:`, as in `ui_form(action:, id: "answer")`, call
+     it after the form, and wrap the form's own button in
+     `<div class="hidden sm:block">` so a phone shows it once.
    - `ui_decision_bar(url:, primary:, actions: [], note: nil, hint: nil, method: :post, breakpoint: :sm)`
      draws one form sending to `url:` with `method:`. `primary:` and each hash
      in `actions:` are `ui_button` keywords, usually `label:`, `name:` and
@@ -484,9 +485,10 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
 
 6. Build forms.
 
-   - `ui_form(action:, method: :post, multipart: false, data: nil, auto_submit: false, density: nil)` takes a
-     block. `method:` may be `:patch`, `:put` or `:delete`, sent as Rails
-     expects. Set `multipart: true` when the form holds a file upload.
+   - `ui_form(action:, method: :post, multipart: false, data: nil, auto_submit: false, density: nil, id: nil)` takes a
+     block. `id:` is written on the form element, so `ui_bottom_action(form:)`
+     or `ui_button(form:)` can submit it from outside the form. `method:` may
+     be `:patch`, `:put` or `:delete`, sent as Rails expects. Set `multipart: true` when the form holds a file upload.
      `density: :compact` draws the form's labels in 12px text and its inputs,
      selects and input groups with less padding and smaller corners, for a
      calculator with many fields on a phone.

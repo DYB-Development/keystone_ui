@@ -866,6 +866,7 @@ Wraps content in a `<form>` tag with proper method handling. For non-GET/POST me
 - `method:` (`:get | :post | :patch | :put | :delete`, default `:post`) — HTTP method. Non-native methods use a hidden `_method` field.
 - `multipart:` (Boolean, default `false`) — sets `enctype="multipart/form-data"` for file uploads
 - `data:` (Hash) — data attributes for the form element
+- `id:` (String) — id for the form element, so `ui_bottom_action(form:)` or `ui_button(form:)` can submit it from outside the form. With no `id:` the form has no id.
 - `density:` (Symbol, default `nil`) — `:compact` draws the form's field labels in 12px text and its inputs, selects and input groups with 7px above and below the text, 8px on each side and corners at seven eighths of the control radius, 7px by default
 - `auto_submit:` (Boolean, default `false`) — sends the form, through `requestSubmit` so Turbo handles it, when a select, checkbox or radio button changes, and half a second after the person stops typing in a text or number field, or at once when they leave it. When Turbo morphs the page after the submit, the field the person is in keeps what they typed, and if the morph replaced that field, focus and the caret go back to it by its `id`. Every auto-submit form on the page sends one submission at a time. From the moment one of them sends itself until its submission has finished, a change in any auto-submit form is held, and once that submission has finished and any Turbo Stream answer to it has been drawn, the held forms are sent one after another in the order they were first held, each waiting for the one before it and each with its values at the moment it is sent, so a hidden field an answer replaced, such as a `lock_version` that every form on the page carries, goes out with its new value. Several changes held in one form are sent as one submission. A submission that fails or never reaches the server releases the hold too, and so does a send Turbo does not start in the same task, such as one browser validation blocked. A held form taken off the page is not sent, and a form taken off the page before its submission finished lets the next held form be sent, unless it was replaced while its own answer was being drawn, in which case the next form waits for that answer. A `controller` or `action` already in `data:` is kept alongside it.
 
@@ -2219,7 +2220,7 @@ keystone_ui has no Hotwire Native bridge component or native button for a page's
 A page with an ordinary form can show that form's submit button in the bar on a phone. Give the form an id, call `ui_bottom_action(form:, label:)` after it, and keep the form's own button for `sm` screens up so a phone does not show it twice.
 
 ```erb
-<%= form_with(model: @answer, id: "answer") do |f| %>
+<%= ui_form(action: answers_path, id: "answer") do %>
   <%# radio cards and a text area %>
   <div class="hidden sm:block"><%= ui_button(label: "Send") %></div>
 <% end %>
