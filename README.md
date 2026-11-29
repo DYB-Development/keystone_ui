@@ -422,6 +422,7 @@ Otherwise, a `<button>` tag is rendered with `type="button"`.
 - `confirm:` (String) — a question Turbo asks before following the link or sending the request; cancelling it sends nothing
 - `disabled:` (Boolean, default `false`) — draws a button with no `href:` with the `disabled` attribute, so it cannot be pressed
 - `formaction:` (String) — a button with no `href:` sends its form to this address in place of the form's own when pressed
+- `form:` (String) — a button with no `href:` submits the form with this id when pressed, even when the button sits outside that form
 - `params:` (Hash) — with `href:` and a method other than `:get`, each entry is sent with the request as a hidden field
 
 ```erb
@@ -2200,6 +2201,8 @@ Call it from the layout after the screen, in place of `ui_mobile_action` when th
 **Optional props**
 
 - `native:` (Boolean, default `false`) — keeps the bar shown inside a Hotwire Native web view, at the bottom of the web view since the bottom nav is hidden there, as `ui_decision_bar` does. Its copy in the page's flow stays too, without the bottom nav's height, so the page's last content scrolls clear of the bar
+- `form:` (String) — the id of a form on the page. The bar then holds a submit button for that form in place of the page header's action, and draws even when the header gives no `action_url:`
+- `label:` (String) — the label of the submit button `form:` draws
 
 ```erb
 <%= yield %>
@@ -2211,6 +2214,16 @@ keystone_ui has no Hotwire Native bridge component or native button for a page's
 ```erb
 <%= yield %>
 <%= ui_bottom_action(native: true) %>
+```
+
+A page with an ordinary form can show that form's submit button in the bar on a phone. Give the form an id, call `ui_bottom_action(form:, label:)` after it, and keep the form's own button for `sm` screens up so a phone does not show it twice.
+
+```erb
+<%= form_with(model: @answer, id: "answer") do |f| %>
+  <%# radio cards and a text area %>
+  <div class="hidden sm:block"><%= ui_button(label: "Send") %></div>
+<% end %>
+<%= ui_bottom_action(form: "answer", label: "Send") %>
 ```
 
 ### `ui_decision_bar`
