@@ -29,4 +29,10 @@ class Keystone::Ui::SearchSelectComponentRenderTest < ViewComponent::TestCase
 
     assert_equal "Search the catalog or type a new name", page.at_css("input[data-search-select-target=input]")["placeholder"]
   end
+
+  def test_a_search_dropdowns_label_names_the_box_a_person_types_in
+    page = render_inline(Keystone::Ui::SearchSelectComponent.new(name: "space[address_id]", label: "Address", url: "/addresses/matches"))
+
+    assert_equal [ true, page.at_css("label")["for"] ], [ page.at_css("input[data-search-select-target=input][id]").present?, page.at_css("input[data-search-select-target=input]")["id"] ]
+  end
 end

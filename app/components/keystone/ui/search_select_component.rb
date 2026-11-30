@@ -18,6 +18,8 @@ module Keystone
         @new_label = new_label
         @placeholder = placeholder
       end
+
+      def input_id = "#{name.to_s.gsub(/[^\w]+/, "_").delete_suffix("_")}_search"
     end
   end
 end
