@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.115.0] - 2026-11-29
+
 ### Added
 - `ui_search_select` takes `placeholder:`, shown in the empty box a person types in.
 - `ui_search_select` takes `new_name:`, which submits what the person typed under that name and clears the picked id when they type again.
