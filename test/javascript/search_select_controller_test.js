@@ -132,3 +132,45 @@ test("typing in a field that takes a new name clears the record picked before", 
 
   assert.equal(targets.id.value, "")
 })
+
+test("a search answer that arrives after a person picked leaves the list hidden", async () => {
+  const { controller, targets } = field({ typed: "Hedge trim", newLabel: "Add \"%{name}\"", newName: true })
+  let answer
+  globalThis.fetch = () => new Promise((resolve) => { answer = () => resolve({ json: async () => [] }) })
+  const searching = controller.search()
+
+  controller.chooseNew({ preventDefault() {} })
+  answer()
+  await searching
+
+  assert.equal(targets.list.classList.contains("hidden"), true)
+})
+
+test("a search answer that arrives after a person picked a match leaves the list hidden", async () => {
+  const { controller, targets } = field({ typed: "main" })
+  let answer
+  globalThis.fetch = () => new Promise((resolve) => { answer = () => resolve({ json: async () => [{ id: 2, label: "400 Main St" }] }) })
+  const searching = controller.search()
+
+  controller.choose({ params: { id: 2, label: "400 Main St" }, preventDefault() {} })
+  answer()
+  await searching
+
+  assert.equal(targets.list.classList.contains("hidden"), true)
+})
+
+test("an earlier search's answer that arrives after a later search's leaves the later search's matches listed", async () => {
+  const { controller, targets } = field({ typed: "ma" })
+  const answers = []
+  globalThis.fetch = () => new Promise((resolve) => answers.push((matches) => resolve({ json: async () => matches })))
+  const earlier = controller.search()
+  targets.input.value = "main"
+  const later = controller.search()
+
+  answers[1]([{ id: 2, label: "400 Main St" }])
+  await later
+  answers[0]([{ id: 7, label: "9 Maple Ave" }])
+  await earlier
+
+  assert.deepEqual([...targets.list.innerHTML.matchAll(/">([^<]+)<\/li>/g)].map((match) => match[1]), ["400 Main St"])
+})

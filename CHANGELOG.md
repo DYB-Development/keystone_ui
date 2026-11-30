@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- `ui_search_select` keeps its list closed when a search answer arrives after a pick, and lists the matches for the latest search when answers arrive out of order.
+
 ## [0.115.0] - 2026-11-29
 
 ### Added

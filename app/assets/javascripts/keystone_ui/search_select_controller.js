@@ -8,8 +8,12 @@ export default class extends Controller {
 
   async search() {
     if (this.takesNewNameValue) this.idTarget.value = ""
+    const search = this.startSearch()
     const response = await fetch(`${this.urlValue}?q=${encodeURIComponent(this.inputTarget.value)}`, { headers: { Accept: "application/json" } })
-    this.matches = await response.json()
+    const matches = await response.json()
+    if (search !== this.latestSearch) return
+
+    this.matches = matches
     this.highlighted = -1
     this.draw()
     this.listTarget.classList.remove("hidden")
@@ -45,14 +49,21 @@ export default class extends Controller {
 
   choose(event) {
     event.preventDefault()
+    this.startSearch()
     this.idTarget.value = String(event.params.id)
     this.inputTarget.value = event.params.label
     if (this.hasNewFieldsTarget) this.newFieldsTarget.classList.add("hidden")
     this.listTarget.classList.add("hidden")
   }
 
+  startSearch() {
+    this.latestSearch = (this.latestSearch || 0) + 1
+    return this.latestSearch
+  }
+
   chooseNew(event) {
     event.preventDefault()
+    this.startSearch()
     this.idTarget.value = ""
     if (this.hasNewFieldsTarget) this.newFieldsTarget.classList.remove("hidden")
     this.listTarget.classList.add("hidden")
