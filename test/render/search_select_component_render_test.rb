@@ -39,6 +39,6 @@ class Keystone::Ui::SearchSelectComponentRenderTest < ViewComponent::TestCase
   def test_a_search_dropdown_given_a_new_name_sends_what_a_person_typed_under_that_name
     page = render_inline(Keystone::Ui::SearchSelectComponent.new(name: "product_code", label: "Add a product", url: "/products/matches", new_name: "new_product_name"))
 
-    assert_equal "new_product_name", page.at_css("input[data-search-select-target=input]")["name"]
+    assert_equal [ "new_product_name", "true" ], [ page.at_css("input[data-search-select-target=input]")["name"], page.at_css("[data-controller=search-select]")["data-search-select-takes-new-name-value"] ]
   end
 end

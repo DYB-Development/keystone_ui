@@ -1,4 +1,4 @@
-<div class="<%= WRAPPER_CLASSES %>" data-controller="search-select" data-search-select-url-value="<%= url %>" data-search-select-new-label-value="<%= new_label %>">
+<div class="<%= WRAPPER_CLASSES %>" data-controller="search-select" data-search-select-url-value="<%= url %>" data-search-select-new-label-value="<%= new_label %>" data-search-select-takes-new-name-value="<%= new_name.present? %>">
   <label for="<%= input_id %>" class="<%= LABEL_CLASSES %>"><%= label %></label>
   <input type="hidden" name="<%= name %>" value="<%= selected_id %>" data-search-select-target="id">
   <input type="text" id="<%= input_id %>"<% if new_name %> name="<%= new_name %>"<% end %> autocomplete="off" value="<%= selected_label %>" placeholder="<%= placeholder %>" class="<%= Keystone::Ui::InputComponent::BASE_CLASSES %>" data-search-select-target="input" data-action="input->search-select#search keydown->search-select#key">

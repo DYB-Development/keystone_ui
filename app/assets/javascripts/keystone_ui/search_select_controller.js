@@ -4,9 +4,10 @@ const escaped = (text) => String(text).replace(/[&<>"']/g, (character) => `&#${c
 
 export default class extends Controller {
   static targets = ["id", "input", "list", "newFields"]
-  static values = { url: String, newLabel: String }
+  static values = { url: String, newLabel: String, takesNewName: Boolean }
 
   async search() {
+    if (this.takesNewNameValue) this.idTarget.value = ""
     const response = await fetch(`${this.urlValue}?q=${encodeURIComponent(this.inputTarget.value)}`, { headers: { Accept: "application/json" } })
     this.matches = await response.json()
     this.highlighted = -1
