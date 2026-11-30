@@ -35,4 +35,10 @@ class Keystone::Ui::SearchSelectComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ true, page.at_css("label")["for"] ], [ page.at_css("input[data-search-select-target=input][id]").present?, page.at_css("input[data-search-select-target=input]")["id"] ]
   end
+
+  def test_a_search_dropdown_given_a_new_name_sends_what_a_person_typed_under_that_name
+    page = render_inline(Keystone::Ui::SearchSelectComponent.new(name: "product_code", label: "Add a product", url: "/products/matches", new_name: "new_product_name"))
+
+    assert_equal "new_product_name", page.at_css("input[data-search-select-target=input]")["name"]
+  end
 end
