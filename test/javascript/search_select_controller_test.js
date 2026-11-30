@@ -158,3 +158,19 @@ test("a search answer that arrives after a person picked a match leaves the list
 
   assert.equal(targets.list.classList.contains("hidden"), true)
 })
+
+test("an earlier search's answer that arrives after a later search's leaves the later search's matches listed", async () => {
+  const { controller, targets } = field({ typed: "ma" })
+  const answers = []
+  globalThis.fetch = () => new Promise((resolve) => answers.push((matches) => resolve({ json: async () => matches })))
+  const earlier = controller.search()
+  targets.input.value = "main"
+  const later = controller.search()
+
+  answers[1]([{ id: 2, label: "400 Main St" }])
+  await later
+  answers[0]([{ id: 7, label: "9 Maple Ave" }])
+  await earlier
+
+  assert.deepEqual([...targets.list.innerHTML.matchAll(/">([^<]+)<\/li>/g)].map((match) => match[1]), ["400 Main St"])
+})
