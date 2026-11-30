@@ -23,4 +23,10 @@ class Keystone::Ui::SearchSelectComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ "address[line1]", true ], [ page.at_css("[data-search-select-target=newFields] input")["name"], page.at_css("[data-search-select-target=newFields]")["class"].split.include?("hidden") ]
   end
+
+  def test_a_search_dropdown_shows_its_placeholder_in_the_box_a_person_types_in
+    page = render_inline(Keystone::Ui::SearchSelectComponent.new(name: "product_code", label: "Add a product", url: "/products/matches", placeholder: "Search the catalog or type a new name"))
+
+    assert_equal "Search the catalog or type a new name", page.at_css("input[data-search-select-target=input]")["placeholder"]
+  end
 end
