@@ -132,3 +132,16 @@ test("typing in a field that takes a new name clears the record picked before", 
 
   assert.equal(targets.id.value, "")
 })
+
+test("a search answer that arrives after a person picked leaves the list hidden", async () => {
+  const { controller, targets } = field({ typed: "Hedge trim", newLabel: "Add \"%{name}\"", newName: true })
+  let answer
+  globalThis.fetch = () => new Promise((resolve) => { answer = () => resolve({ json: async () => [] }) })
+  const searching = controller.search()
+
+  controller.chooseNew({ preventDefault() {} })
+  answer()
+  await searching
+
+  assert.equal(targets.list.classList.contains("hidden"), true)
+})
