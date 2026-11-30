@@ -145,3 +145,16 @@ test("a search answer that arrives after a person picked leaves the list hidden"
 
   assert.equal(targets.list.classList.contains("hidden"), true)
 })
+
+test("a search answer that arrives after a person picked a match leaves the list hidden", async () => {
+  const { controller, targets } = field({ typed: "main" })
+  let answer
+  globalThis.fetch = () => new Promise((resolve) => { answer = () => resolve({ json: async () => [{ id: 2, label: "400 Main St" }] }) })
+  const searching = controller.search()
+
+  controller.choose({ params: { id: 2, label: "400 Main St" }, preventDefault() {} })
+  answer()
+  await searching
+
+  assert.equal(targets.list.classList.contains("hidden"), true)
+})
