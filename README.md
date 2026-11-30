@@ -926,13 +926,24 @@ As the person types, the field asks `url` for matches with `GET url?q=<typed tex
 **Optional props**
 
 - `selected_id:` / `selected_label:` — open the field with a record already chosen, so the form submits its id unchanged when nothing new is picked
-- `new_label:` (String) — adds a last choice, such as "Enter a new address", that clears the chosen id and shows the block passed to the helper. The block is drawn hidden inside the field and holds the host's fields for the new record.
+- `new_label:` (String) — adds a last choice, such as "Enter a new address", that clears the chosen id and shows the block passed to the helper. The block is drawn hidden inside the field and holds the host's fields for the new record. A `%{name}` in it is replaced with what the person typed, so `'Add "%{name}" as a new product'` offers `Add "Hedge trim" as a new product`.
+- `new_name:` (String) — names the box the person types in, so what they typed is submitted under that name. A host reads it as the new record's name when the chosen id is blank.
+- `placeholder:` (String) — text shown in the empty box, such as "Search the catalog or type a new name".
+
+The label is tied to the box the person types in, so clicking the label puts the cursor there.
 
 ```erb
 <%= ui_search_select(name: "space[address_id]", label: "Address", url: matches_addresses_path,
       selected_id: @space.address_id, selected_label: @space.address&.address, new_label: "Enter a new address") do %>
   <%= ui_form_field(attribute: "address[line1]", label: "Street") %>
 <% end %>
+```
+
+A field that adds either a picked record or a new one by name:
+
+```erb
+<%= ui_search_select(name: "product_code", label: "Add a product", url: product_matches_path,
+      placeholder: "Search the catalog or type a new name", new_name: "new_product_name", new_label: 'Add "%{name}" as a new product') %>
 ```
 
 ### `ui_sortable_list`

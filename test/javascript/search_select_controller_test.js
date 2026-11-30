@@ -16,7 +16,7 @@ function element(properties = {}) {
   }
 }
 
-function field({ matches = [], typed = "", newLabel = "" } = {}) {
+function field({ matches = [], typed = "", newLabel = "", newName = false } = {}) {
   const requested = []
   globalThis.fetch = async (url) => {
     requested.push(url)
@@ -31,6 +31,7 @@ function field({ matches = [], typed = "", newLabel = "" } = {}) {
   Object.defineProperty(controller, "newFieldsTarget", { value: targets.newFields })
   Object.defineProperty(controller, "hasNewFieldsTarget", { value: true })
   Object.defineProperty(controller, "newLabelValue", { value: newLabel })
+  Object.defineProperty(controller, "takesNewNameValue", { value: newName })
   return { controller, targets, requested }
 }
 
@@ -113,4 +114,21 @@ test("an arrow key pressed before anything is typed changes nothing", () => {
   controller.key({ key: "ArrowDown", preventDefault() {} })
 
   assert.equal(targets.list.innerHTML, "")
+})
+
+test("the choice to enter a new record names what the person typed", async () => {
+  const { controller, targets } = field({ typed: "Hedge trim", newLabel: 'Add "%{name}" as a new product' })
+
+  await controller.search()
+
+  assert.match(targets.list.innerHTML, /Add &#34;Hedge trim&#34; as a new product/)
+})
+
+test("typing in a field that takes a new name clears the record picked before", async () => {
+  const { controller, targets } = field({ typed: "Hedge trim", newName: true })
+  targets.id.value = "7"
+
+  await controller.search()
+
+  assert.equal(targets.id.value, "")
 })

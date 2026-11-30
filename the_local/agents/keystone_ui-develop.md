@@ -594,9 +594,10 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
      `"status[]"`. `options:` is `[[label, value], ...]` and `selected:` is the
      values to check. Its button reads "All <label>" with nothing checked and
      "N selected" otherwise.
-   - `ui_search_select(name:, label:, url:, selected_id: nil, selected_label: nil, new_label: nil)`
+   - `ui_search_select(name:, label:, url:, selected_id: nil, selected_label: nil, new_label: nil, placeholder: nil, new_name: nil)`
      is one field inside a `ui_form`, for picking one record from more than a
-     select can list. Each keystroke sends `GET url?q=<typed text>` with
+     select can list. Its label is tied to the box a person types in, and
+     `placeholder:` is the text shown in that box while it is empty. Each keystroke sends `GET url?q=<typed text>` with
      `Accept: application/json`, and the app answers with a JSON array of
      `{ "id": ..., "label": ... }` objects in the order to list them. Labels
      are shown as plain text. Picking a match by click, or by the arrow keys
@@ -609,10 +610,20 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
    - `selected_id:` and `selected_label:` open the field with a record already
      chosen, such as on an edit screen, so the form submits that id unchanged
      when nothing else is picked.
-   - Typing without picking leaves the hidden id as it was, so the form submits
-     the last picked id, or `selected_id:`, whatever the field shows.
+   - Without `new_name:`, typing without picking leaves the hidden id as it
+     was, so the form submits the last picked id, or `selected_id:`, whatever
+     the field shows.
+   - `new_name:` names the box a person types in, so what they typed is
+     submitted under that name. With `new_name:` set, typing clears the hidden
+     id, so a blank id with a typed name means "make a new record named this".
+     The app's controller uses the id when it is present and the new name
+     otherwise. Ask the developer whether a person may name a new record this
+     way, and which parameter the name is submitted under.
    - `new_label:` adds a last choice, such as "Enter a new address", shown in
-     the list after each search. Picking it clears the hidden id and shows the
+     the list after each search. A `%{name}` in it is replaced with what the
+     person typed, so `'Add "%{name}" as a new product'` offers
+     `Add "Hedge trim" as a new product`, and a label without `%{name}` shows
+     as written. Picking it clears the hidden id and shows the
      block passed to the helper, which holds the fields for a new record such
      as `ui_form_field` calls. Picking a match afterwards hides them again.
    - The block's fields are submitted whether shown or hidden, so the app's
