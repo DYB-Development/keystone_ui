@@ -114,3 +114,11 @@ test("an arrow key pressed before anything is typed changes nothing", () => {
 
   assert.equal(targets.list.innerHTML, "")
 })
+
+test("the choice to enter a new record names what the person typed", async () => {
+  const { controller, targets } = field({ typed: "Hedge trim", newLabel: 'Add "%{name}" as a new product' })
+
+  await controller.search()
+
+  assert.match(targets.list.innerHTML, /Add &#34;Hedge trim&#34; as a new product/)
+})

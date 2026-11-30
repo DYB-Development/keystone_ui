@@ -60,7 +60,7 @@ export default class extends Controller {
   newOption(highlighted = false) {
     if (!this.newLabelValue) return ""
 
-    return `<li role="option" class="ks-menu-option" data-action="mousedown->search-select#chooseNew" aria-selected="${highlighted}">${escaped(this.newLabelValue)}</li>`
+    return `<li role="option" class="ks-menu-option" data-action="mousedown->search-select#chooseNew" aria-selected="${highlighted}">${escaped(this.newLabelValue.replace("%{name}", this.inputTarget.value))}</li>`
   }
 
   option(match, highlighted = false) {
