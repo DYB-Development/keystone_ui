@@ -2001,7 +2001,7 @@ For the `:navigation` key the supplier returns the saved value in this shape:
 { value: { "placement" => "left" } }
 ```
 
-The same value may hold the person's order of groups and tabs under `"order"`, a list with one entry per group. Each entry names a group by its declared label under `"group"`, and may list that group's tab keys as strings under `"tabs"`. Both placements draw the groups, and each group's tabs, in that order. Groups and tabs the order does not name come after the named ones, in declared order. A group label or tab key in the order that is no longer declared is ignored.
+The same value may hold the person's order of groups and tabs under `"order"`, a list with one entry per group. Each entry names a group by its declared label under `"group"`, and may list that group's tab keys as strings under `"tabs"`. Both placements draw the groups, and each group's tabs, in that order. Groups and tabs the order does not name come after the named ones, in declared order. A group label or tab key in the order that is no longer declared is ignored. A tab declared with `stays_first: true` is drawn first in its group whatever the order says, so a group's overview page can stay its first tab.
 
 ```ruby
 { value: { "placement" => "left", "order" => [ { "group" => "Admin" }, { "group" => "Sales", "tabs" => [ "orders", "quotes" ] } ] } }
@@ -2015,6 +2015,15 @@ KeystoneUi.configure do |config|
     group.tab :quotes, label: "Quotes", href: ->(view) { view.quotes_path }, permitted: ->(view) { view.policy(Quote).index? }
     group.tab :orders, label: "Orders", href: "/orders", permitted: ->(_view) { true }
   end
+end
+```
+
+`stays_first: true` on a group's tab keeps it first in the group, ahead of any saved order.
+
+```ruby
+config.navigation_group "Sales" do |group|
+  group.tab :sales_overview, label: "Overview", href: "/sales", permitted: ->(_view) { true }, stays_first: true
+  group.tab :quotes, label: "Quotes", href: "/quotes", permitted: ->(_view) { true }
 end
 ```
 

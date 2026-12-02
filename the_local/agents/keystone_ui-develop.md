@@ -351,7 +351,9 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
      changes the sidebar's width. Any other
      placement draws the top bar, whose menus still open as dropdowns. An `"order"` list of `{ "group" => label, "tabs" => [tab key strings] }`
      entries draws the named groups and tabs first, in that order, then the
-     rest in declared order, ignoring names no longer declared.
+     rest in declared order, ignoring names no longer declared. A group's tab
+     declared with `stays_first: true` is drawn first in its group whatever
+     the order says.
    - When the app sets `config.current_tab_supplier`, the tab whose key it
      returns and that tab's group show as active in either placement. A `nil`
      key, a key no declared tab has, or no supplier marks nothing.
