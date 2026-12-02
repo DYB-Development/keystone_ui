@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- A navigation group's tab takes `stays_first: true`, which draws it first in its group whatever order the person saved.
+
 ## [0.116.0] - 2026-11-30
 
 ### Fixed
