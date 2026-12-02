@@ -5,7 +5,9 @@ require_relative "../../lib/keystone_ui/navigation_order"
 
 class KeystoneUi::NavigationOrderTest < Minitest::Test
   Group = Struct.new(:label)
-  Tab = Struct.new(:key)
+  Tab = Struct.new(:key, :stays_first) do
+    def stays_first? = stays_first == true
+  end
 
   def test_draws_the_groups_in_the_saved_order
     order = KeystoneUi::NavigationOrder.new([ { "group" => "Admin" }, { "group" => "Sales" } ])
@@ -69,6 +71,14 @@ class KeystoneUi::NavigationOrderTest < Minitest::Test
     arranged = order.arrange([ group("Sales", :quotes, :orders) ])
 
     assert_equal [ [ :quotes, :orders ] ], arranged.map { |_group, tabs| tabs.map(&:key) }
+  end
+
+  def test_draws_a_tab_declared_to_stay_first_first_whatever_the_saved_order
+    order = KeystoneUi::NavigationOrder.new([ { "group" => "Sales", "tabs" => [ "orders", "quotes", "overview" ] } ])
+
+    arranged = order.arrange([ [ Group.new("Sales"), [ Tab.new(:overview, true), Tab.new(:quotes), Tab.new(:orders) ] ] ])
+
+    assert_equal [ [ :overview, :orders, :quotes ] ], arranged.map { |_group, tabs| tabs.map(&:key) }
   end
 
   private

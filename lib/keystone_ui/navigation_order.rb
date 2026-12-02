@@ -24,7 +24,8 @@ module KeystoneUi
     end
 
     def arrange_tabs(group, tabs)
-      in_saved_order(tabs, saved_tab_keys(group)) { |tab| tab.key.to_s }
+      first, rest = tabs.partition(&:stays_first?)
+      first + in_saved_order(rest, saved_tab_keys(group)) { |tab| tab.key.to_s }
     end
 
     def saved_tab_keys(group)
