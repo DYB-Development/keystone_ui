@@ -2,13 +2,17 @@
 
 module KeystoneUi
   class NavigationGroup
-    Tab = Struct.new(:key, :label, :href, :permitted, :count, keyword_init: true) do
+    Tab = Struct.new(:key, :label, :href, :permitted, :count, :stays_first, keyword_init: true) do
       def href_for(view)
         href.respond_to?(:call) ? href.call(view) : href
       end
 
       def count_for(view)
         count&.call(view)
+      end
+
+      def stays_first?
+        stays_first == true
       end
     end
 
@@ -28,8 +32,8 @@ module KeystoneUi
       tabs.select { |tab| tab.permitted.call(view) }
     end
 
-    def tab(key, label:, href:, permitted:, count: nil)
-      @tabs << Tab.new(key: key, label: label, href: href, permitted: permitted, count: count)
+    def tab(key, label:, href:, permitted:, count: nil, stays_first: false)
+      @tabs << Tab.new(key: key, label: label, href: href, permitted: permitted, count: count, stays_first: stays_first)
     end
   end
 end
