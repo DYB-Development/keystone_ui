@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.118.0] - 2026-12-03
+
 ### Added
 - `ui_form_field` with `type: :select` and `ui_select` take `options:` as `[group_label, [[label, value], ...]]` pairs to draw each group's choices under its heading, and a choice inside a group can still be selected or greyed out.
 
