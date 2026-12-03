@@ -18,13 +18,13 @@
       <% if blank_option? %><option value=""><%= blank_option_text %></option><% end %>
       <% select_options.each do |label, value, attributes| %>
         <% if option_group?(value) %>
-          <optgroup label="<%= label %>">
-            <% value.each do |option_label, option_value, option_attributes| %>
-              <option value="<%= option_value %>" <%= "selected" if @value.to_s == option_value.to_s %><%= " disabled" if option_attributes&.dig(:disabled) %>><%= option_label %></option>
+          <%= tag.optgroup(label: label) do %>
+            <% value.each do |choice| %>
+              <%= option_tag(*choice) %>
             <% end %>
-          </optgroup>
+          <% end %>
         <% else %>
-          <option value="<%= value %>" <%= "selected" if @value.to_s == value.to_s %><%= " disabled" if attributes&.dig(:disabled) %>><%= label %></option>
+          <%= option_tag(label, value, attributes) %>
         <% end %>
       <% end %>
     </select>
