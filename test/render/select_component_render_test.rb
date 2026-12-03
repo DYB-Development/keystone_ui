@@ -20,4 +20,10 @@ class Keystone::Ui::SelectComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ [ "Income", "income" ], [ "Age", "age" ] ], page.css("optgroup[label='Census data'] option").map { |option| [ option.text, option["value"] ] }
   end
+
+  def test_selects_its_selected_value_inside_a_group
+    page = render_inline(Keystone::Ui::SelectComponent.new(name: "filter", selected: "interested", options: [ [ "Census data", [ [ "Income", "income" ] ] ], [ "Your estimate", [ [ "Interested", "interested" ] ] ] ]))
+
+    assert_equal [ "interested" ], page.css("select option[selected]").map { |option| option["value"] }
+  end
 end
