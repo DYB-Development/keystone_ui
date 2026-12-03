@@ -3,6 +3,10 @@
     <option value=""><%= include_blank %></option>
   <% end %>
   <% options.each do |label, value, attributes| %>
-    <option value="<%= value %>" <%= "selected" if selected.to_s == value.to_s %><%= " disabled" if attributes&.dig(:disabled) %>><%= label %></option>
+    <% if option_group?(value) %>
+      <optgroup label="<%= label %>"></optgroup>
+    <% else %>
+      <option value="<%= value %>" <%= "selected" if selected.to_s == value.to_s %><%= " disabled" if attributes&.dig(:disabled) %>><%= label %></option>
+    <% end %>
   <% end %>
 <% end %>

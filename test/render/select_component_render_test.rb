@@ -8,4 +8,10 @@ class Keystone::Ui::SelectComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ "yearly" ], page.css("select option[disabled]").map { |option| option["value"] }
   end
+
+  def test_given_grouped_options_draws_a_heading_for_each_group
+    page = render_inline(Keystone::Ui::SelectComponent.new(name: "filter", options: [ [ "Census data", [ [ "Income", "income" ] ] ], [ "Your estimate", [ [ "Interested", "interested" ] ] ] ]))
+
+    assert_equal [ "Census data", "Your estimate" ], page.css("select optgroup").map { |group| group["label"] }
+  end
 end

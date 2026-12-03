@@ -23,6 +23,10 @@ module Keystone
         tokens.join(" ")
       end
 
+      def option_group?(value)
+        value.is_a?(Array)
+      end
+
       def tag_options
         opts = {
           name: @name,
