@@ -14,4 +14,10 @@ class Keystone::Ui::SelectComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ "Census data", "Your estimate" ], page.css("select optgroup").map { |group| group["label"] }
   end
+
+  def test_given_grouped_options_draws_each_option_under_its_group
+    page = render_inline(Keystone::Ui::SelectComponent.new(name: "filter", options: [ [ "Census data", [ [ "Income", "income" ], [ "Age", "age" ] ] ], [ "Your estimate", [ [ "Interested", "interested" ] ] ] ]))
+
+    assert_equal [ [ "Income", "income" ], [ "Age", "age" ] ], page.css("optgroup[label='Census data'] option").map { |option| [ option.text, option["value"] ] }
+  end
 end

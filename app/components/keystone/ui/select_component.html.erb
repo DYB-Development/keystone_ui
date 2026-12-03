@@ -4,7 +4,11 @@
   <% end %>
   <% options.each do |label, value, attributes| %>
     <% if option_group?(value) %>
-      <optgroup label="<%= label %>"></optgroup>
+      <optgroup label="<%= label %>">
+        <% value.each do |option_label, option_value| %>
+          <option value="<%= option_value %>"><%= option_label %></option>
+        <% end %>
+      </optgroup>
     <% else %>
       <option value="<%= value %>" <%= "selected" if selected.to_s == value.to_s %><%= " disabled" if attributes&.dig(:disabled) %>><%= label %></option>
     <% end %>
