@@ -83,6 +83,10 @@ module Keystone
         @options
       end
 
+      def option_group?(value)
+        value.is_a?(Array)
+      end
+
       def blank_option?
         !required? && @include_blank != false
       end
