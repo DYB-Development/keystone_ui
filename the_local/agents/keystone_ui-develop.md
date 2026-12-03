@@ -56,7 +56,7 @@ not available in the app yet, that is `keystone_ui-install`'s job.
 - `ui_form_field` — a labelled input, textarea, checkbox or select with hint and error text, and short text such as `$` or `hours` inside a text or number input's border.
 - `ui_input` — a bare styled input with no label, optionally with short text inside its border before or after it.
 - `ui_textarea` — a bare styled textarea with no label.
-- `ui_select` — a bare styled select with no label, any of whose choices can be greyed out so it cannot be chosen.
+- `ui_select` — a bare styled select with no label, any of whose choices can be greyed out so it cannot be chosen, and whose choices can sit under group headings.
 - `ui_multi_select` — a dropdown of checkboxes posting every checked value.
 - `ui_search_select` — a form field that searches the app as a person types and submits the id of the record they pick.
 - `ui_file_upload` — a file drop zone with selected-file feedback.
@@ -547,6 +547,15 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
      out and cannot be chosen, on `ui_form_field` and on `ui_select`. Use it
      for a choice that is shown but not available, and ask the developer what
      makes a choice unavailable.
+   - An entry of `options:` given as `[group_label, [[label, value], ...]]`
+     draws its choices under a heading reading `group_label`, on
+     `ui_form_field` and on `ui_select`, the shape Rails'
+     `grouped_options_for_select` takes. `value:` (or `selected:` on
+     `ui_select`) and `{ disabled: true }` work on a choice inside a group, and
+     the empty first choice stays above every group. Use groups when choices
+     come from different sources, such as `[["Census data", [["Income",
+     "income"]]], ["Your estimate", [["Interested", "interested"]]]]`, rather
+     than writing the source into each choice's label.
    - A `:checkbox` renders its label beside the box, submits `"0"` unchecked
      and `"1"` checked, and is checked when `value:` is `"1"`. With
      `required: true` the browser will not submit the form while it is

@@ -1025,7 +1025,7 @@ Wraps a label, input, hint, and error message in a consistent layout. Infers lab
 - `autofocus:` (Boolean, default `false`) — puts the cursor in the input when the page opens
 - `autocomplete:` / `autocapitalize:` / `inputmode:` (String) — written onto the input as given, such as `"email"`, `"none"` and `"numeric"`
 - `prefix:` / `suffix:` (String) — for a text or number input, short text such as `"$"`, `"hours"` or `"%"` drawn inside the field's border before or after the input
-- `options:` (Array, default `[]`) — for `type: :select`, the choices as `[label, value]` pairs, and a choice given as `[label, value, { disabled: true }]` is drawn greyed out and cannot be chosen
+- `options:` (Array, default `[]`) — for `type: :select`, the choices as `[label, value]` pairs, and a choice given as `[label, value, { disabled: true }]` is drawn greyed out and cannot be chosen. An entry given as `[group_label, [[label, value], ...]]` draws its choices under a heading reading `group_label`, as Rails' `grouped_options_for_select` takes them, and `value:` and `{ disabled: true }` work on a choice inside a group
 - `include_blank:` (String or `false`) — for `type: :select`, the words of the empty first choice a select that is not required starts with, blank by default, and `false` leaves the empty choice out without making the field required or showing the asterisk
 
 The label is tied to its input, textarea, select or checkbox through an `id` built from `attribute:`, so `"player[email]"` gets the id `player-email`.
@@ -1237,7 +1237,7 @@ Renders a styled `<select>` dropdown.
 
 **Optional props**
 
-- `options:` (Array of `[label, value]` pairs, default `[]`) — a choice given as `[label, value, { disabled: true }]` is drawn greyed out and cannot be chosen
+- `options:` (Array of `[label, value]` pairs, default `[]`) — a choice given as `[label, value, { disabled: true }]` is drawn greyed out and cannot be chosen, and an entry given as `[group_label, [[label, value], ...]]` draws its choices under a heading reading `group_label`
 - `selected:` (String) — pre-selected value
 - `include_blank:` (String) — blank option label, and with none given the select has no empty choice
 - `disabled:` (Boolean, default `false`)
@@ -1255,6 +1255,16 @@ Renders a styled `<select>` dropdown.
   type: :select,
   include_blank: false,
   options: [["Monthly", "monthly"], ["Yearly", "yearly", { disabled: true }]]
+) %>
+
+<%= ui_form_field(
+  attribute: "filter",
+  type: :select,
+  value: "income",
+  options: [
+    ["Census data", [["Income", "income"], ["Age", "age"]]],
+    ["Your estimate", [["Interested", "interested"]]]
+  ]
 ) %>
 ```
 

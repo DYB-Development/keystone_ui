@@ -83,6 +83,14 @@ module Keystone
         @options
       end
 
+      def option_group?(value)
+        value.is_a?(Array)
+      end
+
+      def option_tag(label, value, attributes = nil)
+        tag.option(label, value: value, selected: @value.to_s == value.to_s, disabled: attributes&.dig(:disabled))
+      end
+
       def blank_option?
         !required? && @include_blank != false
       end

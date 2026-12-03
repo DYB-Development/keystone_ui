@@ -17,7 +17,15 @@
     <select name="<%= @attribute %>" id="<%= field_id %>" class="<%= Keystone::Ui::SelectComponent::BASE_CLASSES %>">
       <% if blank_option? %><option value=""><%= blank_option_text %></option><% end %>
       <% select_options.each do |label, value, attributes| %>
-        <option value="<%= value %>" <%= "selected" if @value.to_s == value.to_s %><%= " disabled" if attributes&.dig(:disabled) %>><%= label %></option>
+        <% if option_group?(value) %>
+          <%= tag.optgroup(label: label) do %>
+            <% value.each do |choice| %>
+              <%= option_tag(*choice) %>
+            <% end %>
+          <% end %>
+        <% else %>
+          <%= option_tag(label, value, attributes) %>
+        <% end %>
       <% end %>
     </select>
   <% else %>

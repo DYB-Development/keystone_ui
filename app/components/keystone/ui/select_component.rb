@@ -23,6 +23,14 @@ module Keystone
         tokens.join(" ")
       end
 
+      def option_group?(value)
+        value.is_a?(Array)
+      end
+
+      def option_tag(label, value, attributes = nil)
+        tag.option(label, value: value, selected: selected.to_s == value.to_s, disabled: attributes&.dig(:disabled))
+      end
+
       def tag_options
         opts = {
           name: @name,
