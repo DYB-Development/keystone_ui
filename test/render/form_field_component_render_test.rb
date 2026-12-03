@@ -46,6 +46,12 @@ class Keystone::Ui::FormFieldComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Census data", "Your estimate" ], page.css("select optgroup").map { |group| group["label"] }
   end
 
+  def test_a_select_field_given_grouped_options_draws_each_option_under_its_group
+    page = render_inline(Keystone::Ui::FormFieldComponent.new(attribute: "filter", type: :select, options: [ [ "Census data", [ [ "Income", "income" ], [ "Age", "age" ] ] ], [ "Your estimate", [ [ "Interested", "interested" ] ] ] ]))
+
+    assert_equal [ [ "Income", "income" ], [ "Age", "age" ] ], page.css("optgroup[label='Census data'] option").map { |option| [ option.text, option["value"] ] }
+  end
+
   def test_a_select_field_draws_a_choice_given_disabled_as_not_choosable
     page = render_inline(Keystone::Ui::FormFieldComponent.new(attribute: "offer[plan]", type: :select, options: [ [ "Monthly", "monthly" ], [ "Yearly", "yearly", { disabled: true } ] ]))
 
