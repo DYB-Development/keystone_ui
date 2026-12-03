@@ -26,4 +26,10 @@ class Keystone::Ui::SelectComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ "interested" ], page.css("select option[selected]").map { |option| option["value"] }
   end
+
+  def test_draws_a_grouped_choice_given_disabled_as_not_choosable
+    page = render_inline(Keystone::Ui::SelectComponent.new(name: "filter", options: [ [ "Census data", [ [ "Income", "income" ], [ "Age", "age", { disabled: true } ] ] ] ]))
+
+    assert_equal [ "age" ], page.css("select option[disabled]").map { |option| option["value"] }
+  end
 end

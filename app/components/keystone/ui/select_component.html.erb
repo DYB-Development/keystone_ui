@@ -5,8 +5,8 @@
   <% options.each do |label, value, attributes| %>
     <% if option_group?(value) %>
       <optgroup label="<%= label %>">
-        <% value.each do |option_label, option_value| %>
-          <option value="<%= option_value %>" <%= "selected" if selected.to_s == option_value.to_s %>><%= option_label %></option>
+        <% value.each do |option_label, option_value, option_attributes| %>
+          <option value="<%= option_value %>" <%= "selected" if selected.to_s == option_value.to_s %><%= " disabled" if option_attributes&.dig(:disabled) %>><%= option_label %></option>
         <% end %>
       </optgroup>
     <% else %>
