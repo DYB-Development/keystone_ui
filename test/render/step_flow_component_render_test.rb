@@ -66,6 +66,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ false, true ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-shaded") }
   end
 
+  def test_names_who_owes_a_step_owed_outside_the_team
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :to_come, owed_by: "Client" } ]))
+
+    assert_equal "Owed by Client", page.at_css("[data-step-flow-owed-by]")&.text
+  end
+
   private
 
   def date(step, label)

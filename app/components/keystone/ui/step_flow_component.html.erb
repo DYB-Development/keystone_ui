@@ -7,6 +7,9 @@
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
           <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
         </div>
+        <% if step[:owed_by] %>
+          <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
+        <% end %>
         <%= render dates(step) %>
       </div>
       <% unless last?(index) %>

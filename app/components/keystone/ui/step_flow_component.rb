@@ -8,6 +8,7 @@ module Keystone
       OWED_CARD_CLASSES = "ks-panel ks-panel-shaded ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       HEADING_CLASSES = "flex items-center ks-grid-gap-sm"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
+      OWED_BY_CLASSES = "ks-tone-muted text-xs"
       NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info }.freeze
@@ -34,6 +35,10 @@ module Keystone
 
       def name_classes
         NAME_CLASSES
+      end
+
+      def owed_by_classes
+        OWED_BY_CLASSES
       end
 
       def node_classes
