@@ -29,8 +29,7 @@ module Keystone
       end
 
       def heading_classes
-        OWED_CARD_CLASSES = "ks-panel ks-panel-shaded ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
-      HEADING_CLASSES
+        HEADING_CLASSES
       end
 
       def name_classes
