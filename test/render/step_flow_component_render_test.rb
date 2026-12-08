@@ -227,6 +227,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ true, "Added Feb 24 · you asked for changes", "Not in the signed plan", "A 45-minute call where we show Demo 2.", "Sign criteria opens once the re-plan is done." ] ] * 2, drawn
   end
 
+  def test_lets_an_added_steps_tag_wrap_its_note_inside_the_card_on_a_phone_screen
+    card = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ added_step ], direction: :horizontal)).at_css("[data-step-flow-card]")
+    held_to_one_line = card.at_css("[data-step-flow-added] .ks-badge").ancestors.take_while { |node| node != card }.unshift(card.at_css("[data-step-flow-added] .ks-badge"))
+
+    assert_empty held_to_one_line.flat_map { |node| node[:class].to_s.split & %w[whitespace-nowrap truncate] }
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
