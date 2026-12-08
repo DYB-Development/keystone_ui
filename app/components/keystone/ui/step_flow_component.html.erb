@@ -1,17 +1,19 @@
 <ol class="<%= flow_classes %>" data-step-flow>
   <% steps.each_with_index do |step, index| %>
     <li data-step-flow-step>
-      <div class="<%= card_classes(step) %>" data-step-flow-card>
-        <div class="<%= heading_classes %>">
+      <%= content_tag card_tag(step), class: card_classes(step), data: { step_flow_card: true } do %>
+        <%= content_tag heading_tag(step), class: heading_classes(step) do %>
           <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
           <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
-        </div>
-        <% if step[:owed_by] %>
-          <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
         <% end %>
-        <%= render dates(step) %>
-      </div>
+        <div class="<%= body_classes(step) %>">
+          <% if step[:owed_by] %>
+            <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
+          <% end %>
+          <%= render dates(step) %>
+        </div>
+      <% end %>
       <% unless last?(index) %>
         <div class="<%= line_classes %>" data-step-flow-line>
           <span class="<%= track_classes %>"></span>

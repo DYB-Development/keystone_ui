@@ -78,6 +78,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "5 working days", page.at_css("[data-step-flow-line] [data-step-flow-line-label]")&.text
   end
 
+  def test_draws_a_done_step_minimized_as_a_closed_details_element_and_every_other_step_in_full
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ "details", "div", "div" ], page.css("[data-step-flow-card]").map { |card| card[:open] ? "open" : card.name }
+  end
+
   private
 
   def date(step, label)
