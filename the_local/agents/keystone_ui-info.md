@@ -98,25 +98,29 @@ One decision: is keystone_ui set up in the app?
   to the address of the last entry in that row that has one. An entry can be
   marked selected, and the row holding it is drawn in the same tint as a data
   table's current row and announced to screen readers as the current item.
-- **Step flows.** A step flow shows a plan's steps in order, each as a card
-  joined to the next by a line. A step has a name, a state, a planned date and
-  an actual date, which it shows as written. Its state is one of five: done, to
-  come, late, over estimate and in progress, drawn as a status dot and a word in
-  the success, neutral, danger, warning and info tones. Any other state raises
-  `ArgumentError` naming the step and the state. A done step's card starts
-  closed, showing only its heading, and opens to show its dates. A step can be
-  owed by someone, which shades its card and adds an "Owed by" line. A step can
-  list date changes, each a note and the number of days the date moved, signed,
-  such as `+3 days`, shown in the warning style. A step can carry one action,
-  a label and an address, drawn as a link button under its dates and changes,
-  secondary by default or primary when marked so, and at least a phone's tap
-  height on a phone. A done step's action sits in the part shown when its card
-  is opened, and a step with no action shows only its dates and changes. The
-  line after a step can carry
-  a short label and its own date changes. A step flow runs top to bottom by
-  default. It can run sideways instead: one fixed width per card from `sm:` up,
-  scrolling sideways when it is wider than the page, and top to bottom on a
-  phone.
+- **Step flows.** A step flow shows a plan's steps in order, each joined to the
+  next by a line. A step has a name, a state, a planned date and an actual
+  date, which it shows as written. Its state is one of five: done, to come,
+  late, over estimate and in progress, drawn as a status dot and a word in the
+  success, neutral, danger, warning and info tones. Any other state raises
+  `ArgumentError` naming the step and the state. A step that is not done is a
+  card with its dot, name and state above its dates. A done step is drawn
+  compact, as its dot and its name alone, only as wide as those two in either
+  direction. Its state, dates, date changes and action open in a panel over the
+  steps below it while the pointer is over it, after a tap on it, or while
+  keyboard focus is on it, with no JavaScript. A step can be owed by someone,
+  which adds an "Owed by" line to any step and shades the card of a step that
+  is not done. A step can list date changes, each a note and the number of
+  days the date moved, signed, such as `+3 days`, shown in the warning style.
+  A step can carry one action, a label and an address, drawn as a link button
+  under its dates and changes, secondary by default or primary when marked so,
+  and at least a phone's tap height on a phone. A done step's action sits in
+  its opened panel, and a step with no action shows only its dates and changes.
+  The line after a step can carry a short label and its own date changes, and
+  the line after a done step shows no label. A step flow runs top to bottom by
+  default. It can run sideways instead: one fixed width per card that is not
+  done from `sm:` up, scrolling sideways when it is wider than the page, and
+  top to bottom on a phone.
 - **Tab rows.** A tab switcher's tabs are either labels switched in the
   browser or links to addresses, with the chosen link drawn as the current
   tab. Label tabs can each hold a panel on the same page, and choosing a tab
