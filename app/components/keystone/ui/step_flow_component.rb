@@ -9,6 +9,7 @@ module Keystone
       OWED_CLASSES = "ks-panel-shaded"
       HEADING_CLASSES = "flex items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex items-center ks-grid-gap-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+      CARET_CLASSES = "ks-disclosure-icon h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
       DONE_BODY_CLASSES = "ks-card-meta flex flex-col ks-grid-gap-sm"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
@@ -45,6 +46,18 @@ module Keystone
 
       def heading_classes(step)
         done?(step) ? SUMMARY_CLASSES : HEADING_CLASSES
+      end
+
+      def caret_classes
+        CARET_CLASSES
+      end
+
+      def caret_icon
+        DisclosureComponent::CARET_ICON.html_safe
+      end
+
+      def done?(step)
+        step[:state] == :done
       end
 
       def body_classes(step)
@@ -96,10 +109,6 @@ module Keystone
       end
 
       private
-
-      def done?(step)
-        step[:state] == :done
-      end
 
       def check_state(step)
         raise ArgumentError, "Step #{step[:name].inspect} has unknown state #{step[:state].inspect}, expected one of #{STATE_TONES.keys.join(', ')}" unless STATE_TONES.key?(step[:state])

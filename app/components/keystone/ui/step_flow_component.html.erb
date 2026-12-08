@@ -6,6 +6,9 @@
           <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
           <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+          <% if done?(step) %>
+            <span class="<%= caret_classes %>" data-step-flow-caret><%= caret_icon %></span>
+          <% end %>
         <% end %>
         <div class="<%= body_classes(step) %>">
           <% if step[:owed_by] %>

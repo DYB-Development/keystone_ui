@@ -84,6 +84,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "details", "div", "div" ], page.css("[data-step-flow-card]").map { |card| card[:open] ? "open" : card.name }
   end
 
+  def test_marks_a_minimized_steps_summary_with_a_caret_that_turns_while_it_is_open
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_includes page.at_css("details[data-step-flow-card] > summary [data-step-flow-caret]")&.[](:class).to_s.split, "group-open:rotate-180"
+  end
+
   private
 
   def date(step, label)
