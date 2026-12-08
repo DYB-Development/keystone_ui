@@ -22,4 +22,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ 1, 1, 0 ], page.css("[data-step-flow-step]").map { |step| step.css("[data-step-flow-line]").size }
   end
+
+  def test_shows_each_steps_name
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ "Kickoff", "Client demo", "Launch" ], page.css("[data-step-flow-step] [data-step-flow-name]").map(&:text)
+  end
 end
