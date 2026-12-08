@@ -104,7 +104,7 @@ module Keystone
       end
 
       def action_button(action)
-        ButtonComponent.new(label: action[:label], href: action[:href], variant: :secondary, data: { step_flow_action: true })
+        ButtonComponent.new(label: action[:label], href: action[:href], variant: action[:primary] ? :primary : :secondary, data: { step_flow_action: true })
       end
 
       def line_classes

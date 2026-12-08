@@ -152,6 +152,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-secondary"
   end
 
+  def test_draws_an_action_marked_primary_as_the_primary_button
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign", primary: true } } ]))
+
+    assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-primary"
+  end
+
   private
 
   def date(step, label)
