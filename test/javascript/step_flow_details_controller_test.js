@@ -75,3 +75,12 @@ test("moving keyboard focus out of an open done step hides its details", () => {
 
   assert.equal(panel.classList.contains("hidden"), true)
 })
+
+test("moving keyboard focus from a done step's button to its action keeps its details shown", () => {
+  const { controller, panel } = doneStepAt({ bottom: 300, left: 120 }, () => true)
+  controller.peek()
+
+  controller.blur({ relatedTarget: {} })
+
+  assert.equal(panel.classList.contains("hidden"), false)
+})

@@ -18,7 +18,7 @@ export default class extends Controller {
   }
 
   blur(event) {
-    this.close()
+    if (!this.element.contains(event.relatedTarget)) this.close()
   }
 
   hide(event) {
