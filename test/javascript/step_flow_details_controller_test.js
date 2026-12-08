@@ -30,3 +30,12 @@ test("hovering a done step shows its details on the screen just under its button
 
   assert.deepEqual([panel.classList.contains("hidden"), panel.style.position, panel.style.top, panel.style.left], [false, "fixed", "300px", "120px"])
 })
+
+test("moving the pointer off a done step hides its details again", () => {
+  const { controller, panel } = doneStepAt({ bottom: 300, left: 120 })
+  controller.peek()
+
+  controller.leave()
+
+  assert.equal(panel.classList.contains("hidden"), true)
+})

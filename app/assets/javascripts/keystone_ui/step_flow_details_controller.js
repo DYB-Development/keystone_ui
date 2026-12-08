@@ -7,6 +7,10 @@ export default class extends Controller {
     this.show()
   }
 
+  leave() {
+    this.panelTarget.classList.add("hidden")
+  }
+
   show() {
     Object.assign(this.panelTarget.style, { position: "fixed" })
     this.panelTarget.classList.remove("hidden")
