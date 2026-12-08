@@ -222,7 +222,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   def test_opens_a_done_steps_details_while_keyboard_focus_is_on_it
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
-    assert_includes page.at_css("[data-step-flow-details]")[:class].split, "group-has-[:focus-visible]/done:flex"
+    assert_equal [ "focusin->step-flow-details#peek", "focusout->step-flow-details#blur" ], page.at_css("[data-step-flow-card]")["data-action"].to_s.split & [ "focusin->step-flow-details#peek", "focusout->step-flow-details#blur" ]
   end
 
   def test_shows_no_label_on_the_line_after_a_done_step
