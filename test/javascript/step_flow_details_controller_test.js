@@ -66,3 +66,12 @@ test("tapping outside an open done step hides its details", () => {
 
   assert.equal(panel.classList.contains("hidden"), true)
 })
+
+test("moving keyboard focus out of an open done step hides its details", () => {
+  const { controller, panel } = doneStepAt({ bottom: 300, left: 120 })
+  controller.toggle({ stopPropagation() {} })
+
+  controller.blur({ relatedTarget: {} })
+
+  assert.equal(panel.classList.contains("hidden"), true)
+})
