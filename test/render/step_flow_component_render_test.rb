@@ -134,6 +134,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 3, page.css("[data-step-flow-card] > :first-child").map { |heading| heading[:class].split.include?("flex-wrap") }
   end
 
+  def test_draws_a_steps_action_as_a_button_linking_to_its_address
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign" } } ]))
+
+    assert_equal "/plans/1/sign", page.at_css("[data-step-flow-card] a.ks-button[data-step-flow-action]")&.[](:href)
+  end
+
   private
 
   def date(step, label)
