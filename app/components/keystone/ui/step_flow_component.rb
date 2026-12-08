@@ -20,7 +20,8 @@ module Keystone
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
-      LINE_CLASSES = "flex items-center ks-grid-gap-sm min-h-8"
+      LINE_CLASSES = "flex ks-grid-gap-sm min-h-8"
+      LINE_BODY_CLASSES = "flex flex-col justify-center ks-grid-gap-sm min-w-0"
       TRACK_CLASSES = "ks-timeline-track block w-0.5 self-stretch shrink-0"
       LINE_LABEL_CLASSES = "ks-meter-label text-xs"
 
@@ -101,6 +102,10 @@ module Keystone
 
       def track_classes
         TRACK_CLASSES
+      end
+
+      def line_body_classes
+        LINE_BODY_CLASSES
       end
 
       def line_label_classes

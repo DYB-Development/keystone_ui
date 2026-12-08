@@ -104,6 +104,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "+2 days", "-1 day" ], page.css("[data-step-flow-change] [data-step-flow-change-days]").map { |days| days.text.strip }
   end
 
+  def test_shows_a_timeline_change_placed_between_two_steps_on_the_line_between_them
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done, line_changes: [ { note: "Holiday added", days: 1 } ] }, { name: "Launch", state: :to_come } ]))
+
+    assert_equal "Holiday added", page.at_css("[data-step-flow-line] [data-step-flow-change-note]")&.text
+  end
+
   private
 
   def date(step, label)
