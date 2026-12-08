@@ -146,6 +146,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "Sign", page.at_css("[data-step-flow-action]")&.text
   end
 
+  def test_draws_an_action_not_marked_primary_as_a_secondary_button
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :done, action: { label: "Signed copy", href: "/plans/1/signed" } } ]))
+
+    assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-secondary"
+  end
+
   private
 
   def date(step, label)
