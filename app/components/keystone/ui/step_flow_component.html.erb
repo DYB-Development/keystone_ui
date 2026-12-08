@@ -3,12 +3,10 @@
     <li class="<%= step_classes %>" data-step-flow-step<% if start?(step) %> data-step-flow-target="start"<% end %>>
       <div class="<%= card_classes(step) %>" data-step-flow-card>
         <% if done?(step) %>
-          <details>
-            <summary class="<%= summary_classes %>">
-              <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
-              <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
-            </summary>
-          </details>
+          <button type="button" class="<%= summary_classes %>">
+            <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
+            <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
+          </button>
         <% else %>
           <div class="<%= heading_classes %>">
             <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>

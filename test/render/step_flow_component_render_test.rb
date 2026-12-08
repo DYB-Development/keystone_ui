@@ -78,10 +78,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "5 working days", page.at_css("[data-step-flow-line] [data-step-flow-line-label]")&.text
   end
 
-  def test_draws_a_done_step_with_a_closed_details_element_and_every_other_step_in_full
+  def test_draws_a_done_step_with_a_button_and_every_other_step_in_full
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal [ "details", "div", "div" ], page.css("[data-step-flow-card] > :first-child").map { |heading| heading[:open] ? "open" : heading.name }
+    assert_equal [ "button", "div", "div" ], page.css("[data-step-flow-card] > :first-child").map(&:name)
   end
 
   def test_shows_the_note_of_a_timeline_change_placed_on_a_step_in_that_step
@@ -185,13 +185,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   def test_draws_a_done_step_as_only_its_done_marker_and_its_name
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
-    assert_equal %w[data-step-flow-node data-step-flow-name], page.at_css("summary").element_children.map { |part| part.keys.grep(/\Adata-step-flow/).first }
+    assert_equal %w[data-step-flow-node data-step-flow-name], page.at_css("[data-step-flow-card] > button").element_children.map { |part| part.keys.grep(/\Adata-step-flow/).first }
   end
 
-  def test_keeps_a_done_steps_details_beside_its_details_element_so_they_can_open_while_it_is_closed
+  def test_keeps_a_done_steps_details_beside_its_button
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
-    assert_equal "details", page.at_css("[data-step-flow-details]")&.previous_element&.name
+    assert_equal "button", page.at_css("[data-step-flow-details]")&.previous_element&.name
   end
 
   def test_draws_a_done_steps_marker_and_name_without_a_card_around_them
