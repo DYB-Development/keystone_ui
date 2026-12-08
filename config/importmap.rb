@@ -21,6 +21,7 @@ pin "keystone_ui/line_chart_controller", to: "keystone_ui/line_chart_controller.
 pin "keystone_ui/theme_toggle_controller", to: "keystone_ui/theme_toggle_controller.js"
 pin "keystone_ui/row_detail_controller", to: "keystone_ui/row_detail_controller.js"
 pin "keystone_ui/step_flow_controller", to: "keystone_ui/step_flow_controller.js"
+pin "keystone_ui/step_flow_details_controller", to: "keystone_ui/step_flow_details_controller.js"
 pin "keystone_ui/page_theme", to: "keystone_ui/page_theme.js"
 
 # Chart.js for the line-chart controller, so host apps don't pin it themselves.

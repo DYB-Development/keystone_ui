@@ -1,0 +1,32 @@
+import { test } from "node:test"
+import assert from "node:assert/strict"
+import StepFlowDetailsController from "../../app/assets/javascripts/keystone_ui/step_flow_details_controller.js"
+
+function panelElement() {
+  const classes = new Set(["hidden"])
+  return {
+    style: {},
+    offsetWidth: 256,
+    classList: {
+      add: (name) => classes.add(name),
+      remove: (name) => classes.delete(name),
+      contains: (name) => classes.has(name)
+    }
+  }
+}
+
+function doneStepAt(button, inside = () => false) {
+  const panel = panelElement()
+  const controller = new StepFlowDetailsController({ scope: { element: { contains: inside } } })
+  Object.defineProperty(controller, "buttonTarget", { value: { getBoundingClientRect: () => button } })
+  Object.defineProperty(controller, "panelTarget", { value: panel })
+  return { controller, panel }
+}
+
+test("hovering a done step shows its details on the screen just under its button, lined up with its left edge", () => {
+  const { controller, panel } = doneStepAt({ bottom: 300, left: 120 })
+
+  controller.peek()
+
+  assert.deepEqual([panel.classList.contains("hidden"), panel.style.position, panel.style.top, panel.style.left], [false, "fixed", "300px", "120px"])
+})
