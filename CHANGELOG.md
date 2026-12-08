@@ -15,6 +15,15 @@ All notable changes to this project will be documented in this file.
 - A horizontal step flow wider than the screen scrolls sideways within its own row without widening the page.
 - A horizontal step flow starts with its row scrolled to its first step that is not done, through the new `step-flow` Stimulus controller.
 - A step flow's step takes `action: { label:, href:, primary: false }`, drawn in its card as a link button that is primary when `primary: true` and secondary otherwise, and a done step's action shows in its panel.
+- A step flow's step can be in the `:changes_requested` state, drawn in the warning tone and named `Changes requested`.
+- A step flow's step takes `added:`, a note such as `"Added Feb 24 · you asked for changes"`, which draws the step in a dashed violet outline and shows the note as a violet tag.
+- A step flow's step takes `unplanned:`, a text such as `"Not in the signed plan"` shown as its planned date when it has none.
+- A step flow's step takes `description:`, shown under its dates.
+- A step flow's step takes `waiting:`, a note such as `"Sign criteria opens once the re-plan is done."` shown in place of its action button.
+- `ui_badge` takes `variant: :violet`.
+
+### Changed
+- keystone_ui requires keystone_ui-styles 0.49.0 or later, for the dashed panel and violet badge classes.
 
 ## [0.118.0] - 2026-12-03
 
