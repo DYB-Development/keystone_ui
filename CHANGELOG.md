@@ -6,12 +6,15 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - `ui_step_flow(steps:, direction: :vertical)` draws a plan's ordered steps as cards joined by a line, each with its name, its state in the status colour for it, and its planned and actual dates.
-- A step flow draws a done step as only its done marker and its name, with its state, dates, changes and action in a panel that opens over the steps below it on hover, on a tap and on keyboard focus.
+- A step flow draws a done step as a button holding only its done marker and its name, and its state, dates, changes and action open in a panel placed over the page under that button.
+- A done step's panel opens while the pointer is over the step and while keyboard focus is inside it, stays open after a tap on the button until a second tap, a tap outside it or any scroll, through the new `step-flow-details` Stimulus controller.
 - A step flow draws a step owed by someone outside the team in the shaded tone with who owes it.
 - A step flow shows no label on the line after a done step, even when the host passes one.
 - A step flow shows a label on the line between two steps, and shows each timeline change's note and the days it moved the timeline on its step or on the line between two steps.
 - `direction: :horizontal` lays a step flow's steps out left to right from `sm` up, and stacks them top to bottom below it.
-- A step flow's step takes `action: { label:, href:, primary: false }`, drawn in its card as a link button that is primary when `primary: true` and secondary otherwise, and a done step's action shows in the panel that opens over the steps below it.
+- A horizontal step flow wider than the screen scrolls sideways within its own row without widening the page.
+- A horizontal step flow starts with its row scrolled to its first step that is not done, through the new `step-flow` Stimulus controller.
+- A step flow's step takes `action: { label:, href:, primary: false }`, drawn in its card as a link button that is primary when `primary: true` and secondary otherwise, and a done step's action shows in its panel.
 
 ## [0.118.0] - 2026-12-03
 
