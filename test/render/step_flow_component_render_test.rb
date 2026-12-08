@@ -16,4 +16,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
 
     assert_equal 3, page.css("[data-step-flow-step] [data-step-flow-node]").size
   end
+
+  def test_draws_a_line_from_each_step_to_the_next_and_none_after_the_last
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ 1, 1, 0 ], page.css("[data-step-flow-step]").map { |step| step.css("[data-step-flow-line]").size }
+  end
 end

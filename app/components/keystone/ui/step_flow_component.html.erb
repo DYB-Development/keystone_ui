@@ -1,7 +1,10 @@
 <ol class="<%= flow_classes %>" data-step-flow>
-  <% steps.each do |step| %>
+  <% steps.each_with_index do |step, index| %>
     <li data-step-flow-step>
       <span class="<%= node_classes %>" data-step-flow-node></span>
+      <% unless last?(index) %>
+        <span class="<%= line_classes %>" data-step-flow-line></span>
+      <% end %>
     </li>
   <% end %>
 </ol>
