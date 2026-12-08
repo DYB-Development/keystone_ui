@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - A step flow draws a done step as a closed panel a person can open and close, and a step owed by someone outside the team in the shaded tone with who owes it.
 - A step flow shows a label on the line between two steps, and shows each timeline change's note and the days it moved the timeline on its step or on the line between two steps.
 - `direction: :horizontal` lays a step flow's steps out left to right from `sm` up, and stacks them top to bottom below it.
+- A step flow's step takes `action: { label:, href:, primary: false }`, drawn in its card as a link button that is primary when `primary: true` and secondary otherwise, and a done step's action shows once the step is opened.
 
 ## [0.118.0] - 2026-12-03
 
