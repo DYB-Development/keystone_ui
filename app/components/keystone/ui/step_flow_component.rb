@@ -13,8 +13,7 @@ module Keystone
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
-      DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta hidden flex-col ks-grid-gap-sm absolute left-0 top-full z-10 w-64"
-      DONE_BODY_PLACEMENT_CLASSES = { vertical: nil, horizontal: "sm:static" }.freeze
+      DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta ks-info-popup hidden not-[.hidden]:flex flex-col ks-grid-gap-sm z-30 w-64"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       OWED_BY_CLASSES = "ks-tone-muted text-xs"
       NODE_CLASSES = "flex shrink-0"
@@ -78,9 +77,7 @@ module Keystone
       end
 
       def body_classes(step)
-        return BODY_CLASSES unless done?(step)
-
-        [ DONE_BODY_CLASSES, DONE_BODY_PLACEMENT_CLASSES.fetch(@direction) ].compact.join(" ")
+        done?(step) ? DONE_BODY_CLASSES : BODY_CLASSES
       end
 
       def node_classes

@@ -266,10 +266,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 3, page.css("[data-step-flow-step]").map { |step| step[:class].split.include?("sm:items-start") }
   end
 
-  def test_opens_a_done_steps_details_in_a_horizontal_flows_row_below_its_name_from_sm_up
-    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ], direction: :horizontal))
+  def test_leaves_a_done_steps_details_out_of_the_row_in_either_direction_for_the_controller_to_place
+    placements = %i[vertical horizontal].map do |direction|
+      page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ], direction: direction))
+      page.at_css("[data-step-flow-details]")[:class].split & [ "absolute", "top-full", "left-0", "sm:static" ]
+    end
 
-    assert_includes page.at_css("[data-step-flow-details]")[:class].split, "sm:static"
+    assert_equal [ [], [] ], placements
   end
 
   def test_closes_a_done_steps_details_on_a_tap_outside_it_and_on_any_scroll
