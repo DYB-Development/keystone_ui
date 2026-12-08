@@ -48,6 +48,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal %w[success neutral danger warning info], page.css("[data-step-flow-node] .ks-status-dot").map { |dot| dot[:class].split.last.delete_prefix("ks-status-dot-") }
   end
 
+  def test_names_each_steps_state_in_that_states_status_colour
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Review", state: :over_estimate } ]))
+
+    assert_equal "Over estimate", page.at_css("[data-step-flow-state].ks-tone-warning")&.text
+  end
+
   private
 
   def date(step, label)

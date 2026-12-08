@@ -8,6 +8,7 @@ module Keystone
       HEADING_CLASSES = "flex items-center ks-grid-gap-sm"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       NODE_CLASSES = "flex shrink-0"
+      STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info }.freeze
       LINE_CLASSES = "ks-timeline-track block w-0.5 min-h-6"
 
@@ -41,8 +42,16 @@ module Keystone
         LINE_CLASSES
       end
 
+      def state_classes(step)
+        STATE_CLASSES.fetch(STATE_TONES[step[:state]])
+      end
+
+      def state_label(step)
+        step[:state].to_s.humanize
+      end
+
       def node(step)
-        StatusDotComponent.new(state: STATE_TONES[step[:state]], label: step[:state].to_s.humanize)
+        StatusDotComponent.new(state: STATE_TONES[step[:state]], label: state_label(step))
       end
 
       def dates(step)

@@ -5,6 +5,7 @@
         <div class="<%= heading_classes %>">
           <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
+          <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
         </div>
         <%= render dates(step) %>
       </div>
