@@ -3,7 +3,7 @@
 module Keystone
   module Ui
     class BadgeComponent < ViewComponent::Base
-      VARIANT_CLASSES = States::NAMES.to_h { |state| [ state, "ks-badge-#{state}" ] }.freeze
+      VARIANT_CLASSES = States::NAMES.to_h { |state| [ state, "ks-badge-#{state}" ] }.merge(violet: "ks-badge-violet").freeze
 
       attr_reader :label
 

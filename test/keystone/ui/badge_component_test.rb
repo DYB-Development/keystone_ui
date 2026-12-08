@@ -16,8 +16,12 @@ class Keystone::Ui::BadgeComponentTest < Minitest::Test
     end
   end
 
-  def test_accepts_exactly_the_states_the_status_dot_accepts
-    assert_equal Keystone::Ui::StatusDotComponent::STATE_CLASSES.keys, Keystone::Ui::BadgeComponent::VARIANT_CLASSES.keys
+  def test_renders_the_shared_violet_badge_classes_for_the_violet_variant
+    assert_equal "ks-badge ks-badge-violet", Keystone::Ui::BadgeComponent.new(label: "X", variant: :violet).classes
+  end
+
+  def test_accepts_the_states_the_status_dot_accepts_and_violet
+    assert_equal Keystone::Ui::StatusDotComponent::STATE_CLASSES.keys + [ :violet ], Keystone::Ui::BadgeComponent::VARIANT_CLASSES.keys
   end
 
   def test_refuses_a_variant_it_does_not_have
