@@ -176,6 +176,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "/plans/1/sign", page.at_css("[data-step-flow-card].sm\\:w-64 [data-step-flow-action]")&.[](:href)
   end
 
+  def test_draws_a_step_with_no_action_with_only_its_dates_in_its_body
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Launch", state: :to_come, planned: "Dec 15" } ]))
+
+    assert_equal 1, page.at_css("[data-step-flow-card] > div:last-child").element_children.size
+  end
+
   private
 
   def date(step, label)
