@@ -17,6 +17,15 @@ export default class extends Controller {
     this.pinned ? this.show() : this.panelTarget.classList.add("hidden")
   }
 
+  hide(event) {
+    if (!this.element.contains(event.target)) this.close()
+  }
+
+  close() {
+    this.pinned = false
+    this.panelTarget.classList.add("hidden")
+  }
+
   show() {
     Object.assign(this.panelTarget.style, { position: "fixed" })
     this.panelTarget.classList.remove("hidden")

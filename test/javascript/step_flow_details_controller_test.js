@@ -57,3 +57,12 @@ test("tapping an open done step again hides its details", () => {
 
   assert.equal(panel.classList.contains("hidden"), true)
 })
+
+test("tapping outside an open done step hides its details", () => {
+  const { controller, panel } = doneStepAt({ bottom: 300, left: 120 })
+  controller.toggle({ stopPropagation() {} })
+
+  controller.hide({ target: {} })
+
+  assert.equal(panel.classList.contains("hidden"), true)
+})
