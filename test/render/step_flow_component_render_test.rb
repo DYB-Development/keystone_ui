@@ -128,6 +128,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 3, page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("sm:w-64") }
   end
 
+  def test_lets_each_steps_heading_wrap_so_a_long_name_keeps_its_state_on_a_phone_screen
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ true ] * 3, page.css("[data-step-flow-card] > :first-child").map { |heading| heading[:class].split.include?("flex-wrap") }
+  end
+
   private
 
   def date(step, label)

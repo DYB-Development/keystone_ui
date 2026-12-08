@@ -8,8 +8,8 @@ module Keystone
       DONE_CARD_CLASSES = "ks-panel ks-panel-padding-sm group"
       OWED_CLASSES = "ks-panel-shaded"
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
-      HEADING_CLASSES = "flex items-center ks-grid-gap-sm"
-      SUMMARY_CLASSES = "flex items-center ks-grid-gap-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+      HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
+      SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden"
       CARET_CLASSES = "ks-disclosure-icon h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
       DONE_BODY_CLASSES = "ks-card-meta flex flex-col ks-grid-gap-sm"
