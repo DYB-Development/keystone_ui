@@ -218,6 +218,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow-details]")[:class].split, "group-has-[details[open]]/done:flex"
   end
 
+  def test_opens_a_done_steps_details_while_keyboard_focus_is_on_it
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_includes page.at_css("[data-step-flow-details]")[:class].split, "group-has-[:focus-visible]/done:flex"
+  end
+
   private
 
   def date(step, label)
