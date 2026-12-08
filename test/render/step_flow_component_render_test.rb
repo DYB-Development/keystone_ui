@@ -200,6 +200,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     refute_includes page.at_css("[data-step-flow-card]")[:class].split, "ks-panel"
   end
 
+  def test_opens_a_done_steps_details_over_the_steps_below_it_so_they_stay_still
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_includes page.at_css("[data-step-flow-details]")[:class].split, "absolute"
+  end
+
   private
 
   def date(step, label)
