@@ -78,10 +78,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "5 working days", page.at_css("[data-step-flow-line] [data-step-flow-line-label]")&.text
   end
 
-  def test_draws_a_done_step_minimized_as_a_closed_details_element_and_every_other_step_in_full
+  def test_draws_a_done_step_with_a_closed_details_element_and_every_other_step_in_full
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal [ "details", "div", "div" ], page.css("[data-step-flow-card]").map { |card| card[:open] ? "open" : card.name }
+    assert_equal [ "details", "div", "div" ], page.css("[data-step-flow-card] > :first-child").map { |heading| heading[:open] ? "open" : heading.name }
   end
 
   def test_shows_the_note_of_a_timeline_change_placed_on_a_step_in_that_step
@@ -125,7 +125,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   def test_lets_each_steps_heading_wrap_so_a_long_name_keeps_its_state_on_a_phone_screen
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal [ true ] * 3, page.css("[data-step-flow-card] > :first-child").map { |heading| heading[:class].split.include?("flex-wrap") }
+    assert_equal [ true ] * 3, page.css("[data-step-flow-name]").map { |name| name.parent[:class].split.include?("flex-wrap") }
   end
 
   def test_draws_a_steps_action_as_a_button_linking_to_its_address
@@ -152,10 +152,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-primary"
   end
 
-  def test_keeps_a_minimized_done_steps_action_in_the_body_shown_when_it_is_expanded
+  def test_keeps_a_done_steps_action_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :done, action: { label: "Signed copy", href: "/plans/1/signed" } } ]))
 
-    assert_equal "/plans/1/signed", page.at_css("details[data-step-flow-card] > div [data-step-flow-action]")&.[](:href)
+    assert_equal "/plans/1/signed", page.at_css("[data-step-flow-details] [data-step-flow-action]")&.[](:href)
   end
 
   def test_holds_a_steps_action_to_the_touch_target_height_the_button_row_gives_buttons_on_a_phone_screen
@@ -186,6 +186,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
     assert_equal %w[data-step-flow-node data-step-flow-name], page.at_css("summary").element_children.map { |part| part.keys.grep(/\Adata-step-flow/).first }
+  end
+
+  def test_keeps_a_done_steps_details_beside_its_details_element_so_they_can_open_while_it_is_closed
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal "details", page.at_css("[data-step-flow-details]")&.previous_element&.name
   end
 
   private

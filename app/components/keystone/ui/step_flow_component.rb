@@ -46,20 +46,16 @@ module Keystone
         step[:state] == :done
       end
 
-      def card_tag(step)
-        done?(step) ? :details : :div
-      end
-
-      def heading_tag(step)
-        done?(step) ? :summary : :div
-      end
-
       def card_classes(step)
         [ (done?(step) ? DONE_CARD_CLASSES : CARD_CLASSES), (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
       end
 
-      def heading_classes(step)
-        done?(step) ? SUMMARY_CLASSES : HEADING_CLASSES
+      def heading_classes
+        HEADING_CLASSES
+      end
+
+      def summary_classes
+        SUMMARY_CLASSES
       end
 
       def body_classes(step)

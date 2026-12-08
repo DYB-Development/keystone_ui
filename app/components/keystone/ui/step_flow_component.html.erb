@@ -1,13 +1,20 @@
 <ol class="<%= flow_classes %>" data-step-flow>
   <% steps.each_with_index do |step, index| %>
     <li class="<%= step_classes %>" data-step-flow-step>
-      <%= content_tag card_tag(step), class: card_classes(step), data: { step_flow_card: true } do %>
-        <%= content_tag heading_tag(step), class: heading_classes(step) do %>
-          <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
-          <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
-          <% unless done?(step) %>
+      <div class="<%= card_classes(step) %>" data-step-flow-card>
+        <% if done?(step) %>
+          <details>
+            <summary class="<%= summary_classes %>">
+              <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
+              <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
+            </summary>
+          </details>
+        <% else %>
+          <div class="<%= heading_classes %>">
+            <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
+            <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
             <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
-          <% end %>
+          </div>
         <% end %>
         <%= tag.div class: body_classes(step), data: { step_flow_details: done?(step) || nil } do %>
           <% if done?(step) %>
@@ -22,7 +29,7 @@
             <%= render action_row do %><%= render action_button(step[:action]) %><% end %>
           <% end %>
         <% end %>
-      <% end %>
+      </div>
       <% unless last?(index) %>
         <div class="<%= line_classes %>" data-step-flow-line>
           <span class="<%= track_classes %>" data-step-flow-track></span>
