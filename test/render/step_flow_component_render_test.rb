@@ -35,6 +35,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Dec 1", "Dec 8", "Dec 15" ], page.css("[data-step-flow-step]").map { |step| date(step, "Planned") }
   end
 
+  def test_shows_each_steps_actual_date
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ "Dec 1", "Dec 9", "Dec 16" ], page.css("[data-step-flow-step]").map { |step| date(step, "Actual") }
+  end
+
   private
 
   def date(step, label)

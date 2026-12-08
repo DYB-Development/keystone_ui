@@ -41,7 +41,7 @@ module Keystone
       end
 
       def dates(step)
-        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] } ], compact: true)
+        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] }, { label: "Actual", value: step[:actual] } ], compact: true)
       end
 
       def last?(index)
