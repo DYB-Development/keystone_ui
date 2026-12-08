@@ -16,6 +16,7 @@ module Keystone
       DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta ks-info-popup hidden not-[.hidden]:flex flex-col ks-grid-gap-sm z-30 w-64"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       OWED_BY_CLASSES = "ks-tone-muted text-xs"
+      NOTE_CLASSES = "ks-tone-muted text-xs"
       NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info, changes_requested: :warning }.freeze
@@ -90,6 +91,10 @@ module Keystone
 
       def owed_by_classes
         OWED_BY_CLASSES
+      end
+
+      def note_classes
+        NOTE_CLASSES
       end
 
       def state_classes(step)

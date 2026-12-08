@@ -22,6 +22,9 @@
             <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
           <% end %>
           <%= render dates(step) %>
+          <% if step[:description] %>
+            <span class="<%= note_classes %>" data-step-flow-description><%= step[:description] %></span>
+          <% end %>
           <%= changes(step[:changes]) %>
           <% if step[:action] %>
             <%= render action_row do %><%= render action_button(step[:action]) %><% end %>

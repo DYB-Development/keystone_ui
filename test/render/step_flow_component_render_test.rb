@@ -182,6 +182,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal 1, page.at_css("[data-step-flow-card] > div:last-child").element_children.size
   end
 
+  def test_shows_a_steps_description_under_its_dates
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo 2", state: :to_come, planned: "Mar 3", description: "A 45-minute call where we show Demo 2." } ]))
+
+    assert_equal "A 45-minute call where we show Demo 2.", page.at_css("[data-step-flow-card] dl + [data-step-flow-description]")&.text
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
