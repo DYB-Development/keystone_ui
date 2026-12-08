@@ -21,7 +21,7 @@ module Keystone
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
-      STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-center" }.freeze
+      STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-start" }.freeze
       LINE_CLASSES = { vertical: "flex ks-grid-gap-sm min-h-8", horizontal: "flex ks-grid-gap-sm min-h-8 sm:flex-col sm:justify-center sm:w-40 sm:shrink-0" }.freeze
       LINE_BODY_CLASSES = { vertical: "flex flex-col justify-center ks-grid-gap-sm min-w-0", horizontal: "flex flex-col justify-center ks-grid-gap-sm min-w-0 sm:items-center sm:text-center" }.freeze
       TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 self-stretch shrink-0", horizontal: "ks-timeline-track block w-0.5 self-stretch shrink-0 sm:h-0.5 sm:w-full sm:self-auto" }.freeze
