@@ -43,6 +43,10 @@ module Keystone
         FLOW_CONTROLLERS.fetch(@direction)
       end
 
+      def start?(step)
+        flow_controller && step.equal?(steps.find { |each_step| !done?(each_step) })
+      end
+
       def step_classes
         STEP_CLASSES.fetch(@direction)
       end

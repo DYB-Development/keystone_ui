@@ -247,6 +247,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ nil, "step-flow" ], controllers
   end
 
+  def test_marks_the_first_step_not_done_of_a_horizontal_flow_as_where_its_row_starts_scrolled
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_equal [ "Client demo" ], page.css("[data-step-flow-target=start] [data-step-flow-name]").map(&:text)
+  end
+
   private
 
   def date(step, label)
