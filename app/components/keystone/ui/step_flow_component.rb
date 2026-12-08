@@ -3,16 +3,17 @@
 module Keystone
   module Ui
     class StepFlowComponent < ViewComponent::Base
-      FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto" }.freeze
+      FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto sm:contain-inline-size" }.freeze
+      DONE_CARD_ACTIONS = "mouseenter->step-flow-details#peek mouseleave->step-flow-details#leave focusin->step-flow-details#peek focusout->step-flow-details#blur click@window->step-flow-details#hide scroll@window->step-flow-details#close:capture"
+      FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
-      DONE_CARD_CLASSES = "ks-panel ks-panel-padding-sm group"
+      DONE_CARD_CLASSES = "w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
-      SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden"
-      CARET_CLASSES = "ks-disclosure-icon h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+      SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
-      DONE_BODY_CLASSES = "ks-card-meta flex flex-col ks-grid-gap-sm"
+      DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta ks-info-popup hidden not-[.hidden]:flex flex-col ks-grid-gap-sm z-30 w-64"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       OWED_BY_CLASSES = "ks-tone-muted text-xs"
       NODE_CLASSES = "flex shrink-0"
@@ -39,6 +40,14 @@ module Keystone
         FLOW_CLASSES.fetch(@direction)
       end
 
+      def flow_controller
+        FLOW_CONTROLLERS.fetch(@direction)
+      end
+
+      def start?(step)
+        flow_controller && step.equal?(steps.find { |each_step| !done?(each_step) })
+      end
+
       def step_classes
         STEP_CLASSES.fetch(@direction)
       end
@@ -47,32 +56,28 @@ module Keystone
         step[:state] == :done
       end
 
-      def card_tag(step)
-        done?(step) ? :details : :div
-      end
-
-      def heading_tag(step)
-        done?(step) ? :summary : :div
-      end
-
       def card_classes(step)
-        [ (done?(step) ? DONE_CARD_CLASSES : CARD_CLASSES), (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+        return DONE_CARD_CLASSES if done?(step)
+
+        [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
       end
 
-      def heading_classes(step)
-        done?(step) ? SUMMARY_CLASSES : HEADING_CLASSES
+      def card_data(step)
+        return {} unless done?(step)
+
+        { data: { controller: "step-flow-details", action: DONE_CARD_ACTIONS } }
+      end
+
+      def heading_classes
+        HEADING_CLASSES
+      end
+
+      def summary_classes
+        SUMMARY_CLASSES
       end
 
       def body_classes(step)
         done?(step) ? DONE_BODY_CLASSES : BODY_CLASSES
-      end
-
-      def caret_classes
-        CARET_CLASSES
-      end
-
-      def caret_icon
-        DisclosureComponent::CARET_ICON.html_safe
       end
 
       def node_classes
@@ -121,6 +126,10 @@ module Keystone
 
       def line_body_classes
         LINE_BODY_CLASSES.fetch(@direction)
+      end
+
+      def line_label(step)
+        step[:line_label] unless done?(step)
       end
 
       def line_label_classes

@@ -73,21 +73,15 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   end
 
   def test_shows_a_label_on_the_line_from_a_step_to_the_next
-    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
 
     assert_equal "5 working days", page.at_css("[data-step-flow-line] [data-step-flow-line-label]")&.text
   end
 
-  def test_draws_a_done_step_minimized_as_a_closed_details_element_and_every_other_step_in_full
+  def test_draws_a_done_step_with_a_button_and_every_other_step_in_full
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal [ "details", "div", "div" ], page.css("[data-step-flow-card]").map { |card| card[:open] ? "open" : card.name }
-  end
-
-  def test_marks_a_minimized_steps_summary_with_a_caret_that_turns_while_it_is_open
-    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
-
-    assert_includes page.at_css("details[data-step-flow-card] > summary [data-step-flow-caret]")&.[](:class).to_s.split, "group-open:rotate-180"
+    assert_equal [ "button", "div", "div" ], page.css("[data-step-flow-card] > :first-child").map(&:name)
   end
 
   def test_shows_the_note_of_a_timeline_change_placed_on_a_step_in_that_step
@@ -122,16 +116,16 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ "sm:h-0.5", "sm:w-full" ] ] * 2, page.css("[data-step-flow-track]").map { |track| track[:class].split & [ "sm:h-0.5", "sm:w-full" ] }
   end
 
-  def test_holds_each_step_of_a_horizontal_flow_to_one_width_from_sm_up
+  def test_holds_each_step_that_is_not_done_of_a_horizontal_flow_to_one_width_from_sm_up
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
 
-    assert_equal [ true ] * 3, page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("sm:w-64") }
+    assert_equal [ true ] * 2, page.css("[data-step-flow-card]").drop(1).map { |card| card[:class].split.include?("sm:w-64") }
   end
 
   def test_lets_each_steps_heading_wrap_so_a_long_name_keeps_its_state_on_a_phone_screen
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal [ true ] * 3, page.css("[data-step-flow-card] > :first-child").map { |heading| heading[:class].split.include?("flex-wrap") }
+    assert_equal [ true ] * 3, page.css("[data-step-flow-name]").map { |name| name.parent[:class].split.include?("flex-wrap") }
   end
 
   def test_draws_a_steps_action_as_a_button_linking_to_its_address
@@ -158,10 +152,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-primary"
   end
 
-  def test_keeps_a_minimized_done_steps_action_in_the_body_shown_when_it_is_expanded
+  def test_keeps_a_done_steps_action_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :done, action: { label: "Signed copy", href: "/plans/1/signed" } } ]))
 
-    assert_equal "/plans/1/signed", page.at_css("details[data-step-flow-card] > div [data-step-flow-action]")&.[](:href)
+    assert_equal "/plans/1/signed", page.at_css("[data-step-flow-details] [data-step-flow-action]")&.[](:href)
   end
 
   def test_holds_a_steps_action_to_the_touch_target_height_the_button_row_gives_buttons_on_a_phone_screen
@@ -180,6 +174,112 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Launch", state: :to_come, planned: "Dec 15" } ]))
 
     assert_equal 1, page.at_css("[data-step-flow-card] > div:last-child").element_children.size
+  end
+
+  def test_names_a_done_steps_state_in_its_details
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal "Done", page.at_css("[data-step-flow-details] [data-step-flow-state]")&.text
+  end
+
+  def test_draws_a_done_step_as_only_its_done_marker_and_its_name
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal %w[data-step-flow-node data-step-flow-name], page.at_css("[data-step-flow-card] > button").element_children.map { |part| part.keys.grep(/\Adata-step-flow/).first }
+  end
+
+  def test_keeps_a_done_steps_details_beside_its_button
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal "button", page.at_css("[data-step-flow-details]")&.previous_element&.name
+  end
+
+  def test_draws_a_done_steps_marker_and_name_without_a_card_around_them
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    refute_includes page.at_css("[data-step-flow-card]")[:class].split, "ks-panel"
+  end
+
+  def test_opens_a_done_steps_details_as_the_panel_the_controller_places_over_the_page_so_no_step_moves
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal "panel", page.at_css("[data-step-flow-details]")["data-step-flow-details-target"]
+  end
+
+  def test_opens_a_done_steps_details_while_the_pointer_is_over_it
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal [ "mouseenter->step-flow-details#peek", "mouseleave->step-flow-details#leave" ], page.at_css("[data-step-flow-card]")["data-action"].to_s.split & [ "mouseenter->step-flow-details#peek", "mouseleave->step-flow-details#leave" ]
+  end
+
+  def test_opens_and_closes_a_done_steps_details_on_a_tap_on_its_button
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+    button = page.at_css("[data-step-flow-card] > button")
+
+    assert_equal [ "button", "click->step-flow-details#toggle" ], [ button["data-step-flow-details-target"], button["data-action"] ]
+  end
+
+  def test_opens_a_done_steps_details_while_keyboard_focus_is_on_it
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal [ "focusin->step-flow-details#peek", "focusout->step-flow-details#blur" ], page.at_css("[data-step-flow-card]")["data-action"].to_s.split & [ "focusin->step-flow-details#peek", "focusout->step-flow-details#blur" ]
+  end
+
+  def test_shows_no_label_on_the_line_after_a_done_step
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
+
+    assert_nil page.at_css("[data-step-flow-line-label]")
+  end
+
+  def test_draws_a_done_step_as_wide_as_its_marker_and_name_in_either_direction
+    widths = %i[vertical horizontal].map do |direction|
+      page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ], direction: direction))
+      page.at_css("[data-step-flow-card]")[:class].split & [ "w-fit", "sm:w-64" ]
+    end
+
+    assert_equal [ [ "w-fit" ], [ "w-fit" ] ], widths
+  end
+
+  def test_starts_the_step_flow_controller_only_on_a_horizontal_flow
+    controllers = %i[vertical horizontal].map do |direction|
+      render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: direction)).at_css("[data-step-flow]")["data-controller"]
+    end
+
+    assert_equal [ nil, "step-flow" ], controllers
+  end
+
+  def test_marks_the_first_step_not_done_of_a_horizontal_flow_as_where_its_row_starts_scrolled
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_equal [ "Client demo" ], page.css("[data-step-flow-target=start] [data-step-flow-name]").map(&:text)
+  end
+
+  def test_keeps_a_horizontal_flows_steps_from_widening_the_page_so_only_its_row_scrolls_sideways
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_equal [ "sm:overflow-x-auto", "sm:contain-inline-size" ], page.at_css("[data-step-flow]")[:class].split & [ "sm:overflow-x-auto", "sm:contain-inline-size" ]
+  end
+
+  def test_centres_a_horizontal_flows_steps_on_the_line_between_them_from_sm_up
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_equal [ true ] * 3, page.css("[data-step-flow-step]").map { |step| step[:class].split.include?("sm:items-center") }
+  end
+
+  def test_leaves_a_done_steps_details_out_of_the_row_in_either_direction_for_the_controller_to_place
+    placements = %i[vertical horizontal].map do |direction|
+      page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ], direction: direction))
+      page.at_css("[data-step-flow-details]")[:class].split & [ "absolute", "top-full", "left-0", "sm:static" ]
+    end
+
+    assert_equal [ [], [] ], placements
+  end
+
+  def test_closes_a_done_steps_details_on_a_tap_outside_it_and_on_any_scroll
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+    card = page.at_css("[data-step-flow-card]")
+
+    assert_equal [ "step-flow-details", [ "click@window->step-flow-details#hide", "scroll@window->step-flow-details#close:capture" ] ], [ card["data-controller"], card["data-action"].to_s.split & [ "click@window->step-flow-details#hide", "scroll@window->step-flow-details#close:capture" ] ]
   end
 
   private
