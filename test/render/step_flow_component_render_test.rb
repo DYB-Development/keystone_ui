@@ -271,6 +271,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow-details]")[:class].split, "sm:static"
   end
 
+  def test_closes_a_done_steps_details_on_a_tap_outside_it_and_on_any_scroll
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+    card = page.at_css("[data-step-flow-card]")
+
+    assert_equal [ "step-flow-details", [ "click@window->step-flow-details#hide", "scroll@window->step-flow-details#close:capture" ] ], [ card["data-controller"], card["data-action"].to_s.split & [ "click@window->step-flow-details#hide", "scroll@window->step-flow-details#close:capture" ] ]
+  end
+
   private
 
   def date(step, label)

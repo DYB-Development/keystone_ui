@@ -1,7 +1,7 @@
 <ol class="<%= flow_classes %>" data-step-flow<% if flow_controller %> data-controller="<%= flow_controller %>"<% end %>>
   <% steps.each_with_index do |step, index| %>
     <li class="<%= step_classes %>" data-step-flow-step<% if start?(step) %> data-step-flow-target="start"<% end %>>
-      <div class="<%= card_classes(step) %>" data-step-flow-card>
+      <div class="<%= card_classes(step) %>" data-step-flow-card <%= tag.attributes(card_data(step)) %>>
         <% if done?(step) %>
           <button type="button" class="<%= summary_classes %>">
             <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>

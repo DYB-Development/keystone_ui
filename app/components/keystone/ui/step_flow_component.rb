@@ -4,6 +4,7 @@ module Keystone
   module Ui
     class StepFlowComponent < ViewComponent::Base
       FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto sm:contain-inline-size" }.freeze
+      DONE_CARD_ACTIONS = "click@window->step-flow-details#hide scroll@window->step-flow-details#close:capture"
       FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "relative group/done w-fit shrink-0"
@@ -60,6 +61,12 @@ module Keystone
         return DONE_CARD_CLASSES if done?(step)
 
         [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+      end
+
+      def card_data(step)
+        return {} unless done?(step)
+
+        { data: { controller: "step-flow-details", action: DONE_CARD_ACTIONS } }
       end
 
       def heading_classes
