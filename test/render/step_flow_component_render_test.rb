@@ -158,6 +158,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-primary"
   end
 
+  def test_keeps_a_minimized_done_steps_action_in_the_body_shown_when_it_is_expanded
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :done, action: { label: "Signed copy", href: "/plans/1/signed" } } ]))
+
+    assert_equal "/plans/1/signed", page.at_css("details[data-step-flow-card] > div [data-step-flow-action]")&.[](:href)
+  end
+
   private
 
   def date(step, label)
