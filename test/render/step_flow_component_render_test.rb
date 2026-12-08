@@ -265,6 +265,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 3, page.css("[data-step-flow-step]").map { |step| step[:class].split.include?("sm:items-start") }
   end
 
+  def test_opens_a_done_steps_details_in_a_horizontal_flows_row_below_its_name_from_sm_up
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ], direction: :horizontal))
+
+    assert_includes page.at_css("[data-step-flow-details]")[:class].split, "sm:static"
+  end
+
   private
 
   def date(step, label)
