@@ -60,6 +60,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_match(/paused/, error.message)
   end
 
+  def test_draws_a_step_owed_by_someone_outside_the_team_in_the_shaded_tone_and_the_teams_own_steps_without_it
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done }, { name: "Client review", state: :to_come, owed_by: "Client" } ]))
+
+    assert_equal [ false, true ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-shaded") }
+  end
+
   private
 
   def date(step, label)

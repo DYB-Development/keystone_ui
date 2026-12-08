@@ -1,7 +1,7 @@
 <ol class="<%= flow_classes %>" data-step-flow>
   <% steps.each_with_index do |step, index| %>
     <li data-step-flow-step>
-      <div class="<%= card_classes %>">
+      <div class="<%= card_classes(step) %>" data-step-flow-card>
         <div class="<%= heading_classes %>">
           <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>

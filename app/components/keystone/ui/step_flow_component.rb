@@ -5,6 +5,7 @@ module Keystone
     class StepFlowComponent < ViewComponent::Base
       FLOW_CLASSES = "flex flex-col"
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
+      OWED_CARD_CLASSES = "ks-panel ks-panel-shaded ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       HEADING_CLASSES = "flex items-center ks-grid-gap-sm"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       NODE_CLASSES = "flex shrink-0"
@@ -23,12 +24,13 @@ module Keystone
         FLOW_CLASSES
       end
 
-      def card_classes
-        CARD_CLASSES
+      def card_classes(step)
+        step[:owed_by] ? OWED_CARD_CLASSES : CARD_CLASSES
       end
 
       def heading_classes
-        HEADING_CLASSES
+        OWED_CARD_CLASSES = "ks-panel ks-panel-shaded ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
+      HEADING_CLASSES
       end
 
       def name_classes
