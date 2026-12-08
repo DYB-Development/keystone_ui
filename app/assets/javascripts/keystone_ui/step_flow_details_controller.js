@@ -8,7 +8,13 @@ export default class extends Controller {
   }
 
   leave() {
-    this.panelTarget.classList.add("hidden")
+    if (!this.pinned) this.panelTarget.classList.add("hidden")
+  }
+
+  toggle(event) {
+    event.stopPropagation()
+    this.pinned = true
+    this.show()
   }
 
   show() {
