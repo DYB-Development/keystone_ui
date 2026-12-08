@@ -239,6 +239,14 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ "w-fit" ], [ "w-fit" ] ], widths
   end
 
+  def test_starts_the_step_flow_controller_only_on_a_horizontal_flow
+    controllers = %i[vertical horizontal].map do |direction|
+      render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: direction)).at_css("[data-step-flow]")["data-controller"]
+    end
+
+    assert_equal [ nil, "step-flow" ], controllers
+  end
+
   private
 
   def date(step, label)

@@ -4,6 +4,7 @@ module Keystone
   module Ui
     class StepFlowComponent < ViewComponent::Base
       FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto" }.freeze
+      FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "relative group/done w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
@@ -36,6 +37,10 @@ module Keystone
 
       def flow_classes
         FLOW_CLASSES.fetch(@direction)
+      end
+
+      def flow_controller
+        FLOW_CONTROLLERS.fetch(@direction)
       end
 
       def step_classes
