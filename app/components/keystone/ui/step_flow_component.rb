@@ -10,7 +10,6 @@ module Keystone
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden"
-      CARET_CLASSES = "ks-disclosure-icon h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
       DONE_BODY_CLASSES = "ks-card-meta flex flex-col ks-grid-gap-sm"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
@@ -65,14 +64,6 @@ module Keystone
 
       def body_classes(step)
         done?(step) ? DONE_BODY_CLASSES : BODY_CLASSES
-      end
-
-      def caret_classes
-        CARET_CLASSES
-      end
-
-      def caret_icon
-        DisclosureComponent::CARET_ICON.html_safe
       end
 
       def node_classes

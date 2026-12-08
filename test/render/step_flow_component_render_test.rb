@@ -84,12 +84,6 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "details", "div", "div" ], page.css("[data-step-flow-card]").map { |card| card[:open] ? "open" : card.name }
   end
 
-  def test_marks_a_minimized_steps_summary_with_a_caret_that_turns_while_it_is_open
-    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
-
-    assert_includes page.at_css("details[data-step-flow-card] > summary [data-step-flow-caret]")&.[](:class).to_s.split, "group-open:rotate-180"
-  end
-
   def test_shows_the_note_of_a_timeline_change_placed_on_a_step_in_that_step
     note = "You finished Client review 2 working days late, so every later date moved 2 working days"
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :late, changes: [ { note: note, days: 2 } ] } ]))
@@ -186,6 +180,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
     assert_equal "Done", page.at_css("[data-step-flow-details] [data-step-flow-state]")&.text
+  end
+
+  def test_draws_a_done_step_as_only_its_done_marker_and_its_name
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal %w[data-step-flow-node data-step-flow-name], page.at_css("summary").element_children.map { |part| part.keys.grep(/\Adata-step-flow/).first }
   end
 
   private
