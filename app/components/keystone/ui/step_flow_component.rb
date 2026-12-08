@@ -4,7 +4,7 @@ module Keystone
   module Ui
     class StepFlowComponent < ViewComponent::Base
       FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto sm:contain-inline-size" }.freeze
-      DONE_CARD_ACTIONS = "click@window->step-flow-details#hide scroll@window->step-flow-details#close:capture"
+      DONE_CARD_ACTIONS = "mouseenter->step-flow-details#peek mouseleave->step-flow-details#leave click@window->step-flow-details#hide scroll@window->step-flow-details#close:capture"
       FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "relative group/done w-fit shrink-0"
@@ -13,7 +13,7 @@ module Keystone
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
-      DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta hidden group-hover/done:flex group-has-[details[open]]/done:flex group-has-[:focus-visible]/done:flex flex-col ks-grid-gap-sm absolute left-0 top-full z-10 w-64"
+      DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta hidden group-has-[details[open]]/done:flex group-has-[:focus-visible]/done:flex flex-col ks-grid-gap-sm absolute left-0 top-full z-10 w-64"
       DONE_BODY_PLACEMENT_CLASSES = { vertical: nil, horizontal: "sm:static" }.freeze
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       OWED_BY_CLASSES = "ks-tone-muted text-xs"

@@ -209,7 +209,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   def test_opens_a_done_steps_details_while_the_pointer_is_over_it
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
-    assert_equal [ "hidden", "group-hover/done:flex" ], page.at_css("[data-step-flow-details]")[:class].split & [ "hidden", "group-hover/done:flex" ]
+    assert_equal [ "mouseenter->step-flow-details#peek", "mouseleave->step-flow-details#leave" ], page.at_css("[data-step-flow-card]")["data-action"].to_s.split & [ "mouseenter->step-flow-details#peek", "mouseleave->step-flow-details#leave" ]
   end
 
   def test_opens_a_done_steps_details_while_a_tap_has_its_details_element_open
