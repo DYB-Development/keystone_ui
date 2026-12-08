@@ -122,6 +122,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ "sm:h-0.5", "sm:w-full" ] ] * 2, page.css("[data-step-flow-track]").map { |track| track[:class].split & [ "sm:h-0.5", "sm:w-full" ] }
   end
 
+  def test_holds_each_step_of_a_horizontal_flow_to_one_width_from_sm_up
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_equal [ true ] * 3, page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("sm:w-64") }
+  end
+
   private
 
   def date(step, label)

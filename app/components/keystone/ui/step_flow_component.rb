@@ -7,6 +7,7 @@ module Keystone
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "ks-panel ks-panel-padding-sm group"
       OWED_CLASSES = "ks-panel-shaded"
+      CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex items-center ks-grid-gap-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden"
       CARET_CLASSES = "ks-disclosure-icon h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
@@ -55,7 +56,7 @@ module Keystone
       end
 
       def card_classes(step)
-        [ (done?(step) ? DONE_CARD_CLASSES : CARD_CLASSES), (OWED_CLASSES if step[:owed_by]) ].compact.join(" ")
+        [ (done?(step) ? DONE_CARD_CLASSES : CARD_CLASSES), (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
       end
 
       def heading_classes(step)
