@@ -13,7 +13,12 @@
         <%= render dates(step) %>
       </div>
       <% unless last?(index) %>
-        <span class="<%= line_classes %>" data-step-flow-line></span>
+        <div class="<%= line_classes %>" data-step-flow-line>
+          <span class="<%= track_classes %>"></span>
+          <% if step[:line_label] %>
+            <span class="<%= line_label_classes %>" data-step-flow-line-label><%= step[:line_label] %></span>
+          <% end %>
+        </div>
       <% end %>
     </li>
   <% end %>

@@ -12,7 +12,9 @@ module Keystone
       NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info }.freeze
-      LINE_CLASSES = "ks-timeline-track block w-0.5 min-h-6"
+      LINE_CLASSES = "flex items-center ks-grid-gap-sm min-h-8"
+      TRACK_CLASSES = "ks-timeline-track block w-0.5 self-stretch shrink-0"
+      LINE_LABEL_CLASSES = "ks-meter-label text-xs"
 
       attr_reader :steps
 
@@ -63,6 +65,14 @@ module Keystone
 
       def dates(step)
         ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] }, { label: "Actual", value: step[:actual] } ], compact: true)
+      end
+
+      def track_classes
+        TRACK_CLASSES
+      end
+
+      def line_label_classes
+        LINE_LABEL_CLASSES
       end
 
       def last?(index)

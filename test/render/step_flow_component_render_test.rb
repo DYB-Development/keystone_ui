@@ -72,6 +72,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "Owed by Client", page.at_css("[data-step-flow-owed-by]")&.text
   end
 
+  def test_shows_a_label_on_the_line_from_a_step_to_the_next
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
+
+    assert_equal "5 working days", page.at_css("[data-step-flow-line] [data-step-flow-line-label]")&.text
+  end
+
   private
 
   def date(step, label)
