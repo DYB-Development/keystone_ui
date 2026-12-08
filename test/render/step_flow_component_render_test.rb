@@ -28,4 +28,16 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
 
     assert_equal [ "Kickoff", "Client demo", "Launch" ], page.css("[data-step-flow-step] [data-step-flow-name]").map(&:text)
   end
+
+  def test_shows_each_steps_planned_date
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ "Dec 1", "Dec 8", "Dec 15" ], page.css("[data-step-flow-step]").map { |step| date(step, "Planned") }
+  end
+
+  private
+
+  def date(step, label)
+    step.css("dt").find { |term| term.text.strip == label }&.next_element&.text&.strip
+  end
 end

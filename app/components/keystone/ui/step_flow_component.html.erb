@@ -6,6 +6,7 @@
           <span class="<%= node_classes %>" data-step-flow-node></span>
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
         </div>
+        <%= render dates(step) %>
       </div>
       <% unless last?(index) %>
         <span class="<%= line_classes %>" data-step-flow-line></span>

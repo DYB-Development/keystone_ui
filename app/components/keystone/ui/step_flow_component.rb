@@ -40,6 +40,10 @@ module Keystone
         LINE_CLASSES
       end
 
+      def dates(step)
+        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] } ], compact: true)
+      end
+
       def last?(index)
         index == steps.size - 1
       end
