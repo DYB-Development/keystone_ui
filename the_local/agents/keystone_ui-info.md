@@ -107,7 +107,12 @@ One decision: is keystone_ui set up in the app?
   closed, showing only its heading, and opens to show its dates. A step can be
   owed by someone, which shades its card and adds an "Owed by" line. A step can
   list date changes, each a note and the number of days the date moved, signed,
-  such as `+3 days`, shown in the warning style. The line after a step can carry
+  such as `+3 days`, shown in the warning style. A step can carry one action,
+  a label and an address, drawn as a link button under its dates and changes,
+  secondary by default or primary when marked so, and at least a phone's tap
+  height on a phone. A done step's action sits in the part shown when its card
+  is opened, and a step with no action shows only its dates and changes. The
+  line after a step can carry
   a short label and its own date changes. A step flow runs top to bottom by
   default. It can run sideways instead: one fixed width per card from `sm:` up,
   scrolling sideways when it is wider than the page, and top to bottom on a
