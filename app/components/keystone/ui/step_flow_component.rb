@@ -20,9 +20,10 @@ module Keystone
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
-      LINE_CLASSES = "flex ks-grid-gap-sm min-h-8"
-      LINE_BODY_CLASSES = "flex flex-col justify-center ks-grid-gap-sm min-w-0"
-      TRACK_CLASSES = "ks-timeline-track block w-0.5 self-stretch shrink-0"
+      STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-center" }.freeze
+      LINE_CLASSES = { vertical: "flex ks-grid-gap-sm min-h-8", horizontal: "flex ks-grid-gap-sm min-h-8 sm:flex-col sm:justify-center sm:w-40 sm:shrink-0" }.freeze
+      LINE_BODY_CLASSES = { vertical: "flex flex-col justify-center ks-grid-gap-sm min-w-0", horizontal: "flex flex-col justify-center ks-grid-gap-sm min-w-0 sm:items-center sm:text-center" }.freeze
+      TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 self-stretch shrink-0", horizontal: "ks-timeline-track block w-0.5 self-stretch shrink-0 sm:h-0.5 sm:w-full sm:self-auto" }.freeze
       LINE_LABEL_CLASSES = "ks-meter-label text-xs"
 
       attr_reader :steps
@@ -35,6 +36,14 @@ module Keystone
 
       def flow_classes
         FLOW_CLASSES.fetch(@direction)
+      end
+
+      def step_classes
+        STEP_CLASSES.fetch(@direction)
+      end
+
+      def done?(step)
+        step[:state] == :done
       end
 
       def card_tag(step)
@@ -53,6 +62,10 @@ module Keystone
         done?(step) ? SUMMARY_CLASSES : HEADING_CLASSES
       end
 
+      def body_classes(step)
+        done?(step) ? DONE_BODY_CLASSES : BODY_CLASSES
+      end
+
       def caret_classes
         CARET_CLASSES
       end
@@ -61,12 +74,8 @@ module Keystone
         DisclosureComponent::CARET_ICON.html_safe
       end
 
-      def done?(step)
-        step[:state] == :done
-      end
-
-      def body_classes(step)
-        done?(step) ? DONE_BODY_CLASSES : BODY_CLASSES
+      def node_classes
+        NODE_CLASSES
       end
 
       def name_classes
@@ -75,14 +84,6 @@ module Keystone
 
       def owed_by_classes
         OWED_BY_CLASSES
-      end
-
-      def node_classes
-        NODE_CLASSES
-      end
-
-      def line_classes
-        LINE_CLASSES
       end
 
       def state_classes(step)
@@ -101,12 +102,16 @@ module Keystone
         ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] }, { label: "Actual", value: step[:actual] } ], compact: true)
       end
 
+      def line_classes
+        LINE_CLASSES.fetch(@direction)
+      end
+
       def track_classes
-        TRACK_CLASSES
+        TRACK_CLASSES.fetch(@direction)
       end
 
       def line_body_classes
-        LINE_BODY_CLASSES
+        LINE_BODY_CLASSES.fetch(@direction)
       end
 
       def line_label_classes

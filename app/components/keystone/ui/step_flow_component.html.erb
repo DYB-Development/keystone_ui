@@ -1,6 +1,6 @@
 <ol class="<%= flow_classes %>" data-step-flow>
   <% steps.each_with_index do |step, index| %>
-    <li data-step-flow-step>
+    <li class="<%= step_classes %>" data-step-flow-step>
       <%= content_tag card_tag(step), class: card_classes(step), data: { step_flow_card: true } do %>
         <%= content_tag heading_tag(step), class: heading_classes(step) do %>
           <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
@@ -20,7 +20,7 @@
       <% end %>
       <% unless last?(index) %>
         <div class="<%= line_classes %>" data-step-flow-line>
-          <span class="<%= track_classes %>"></span>
+          <span class="<%= track_classes %>" data-step-flow-track></span>
           <div class="<%= line_body_classes %>">
             <% if step[:line_label] %>
               <span class="<%= line_label_classes %>" data-step-flow-line-label><%= step[:line_label] %></span>

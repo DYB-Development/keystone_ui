@@ -116,6 +116,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow]")[:class].split, "sm:flex-row"
   end
 
+  def test_draws_a_horizontal_flows_lines_sideways_from_sm_up
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_equal [ [ "sm:h-0.5", "sm:w-full" ] ] * 2, page.css("[data-step-flow-track]").map { |track| track[:class].split & [ "sm:h-0.5", "sm:w-full" ] }
+  end
+
   private
 
   def date(step, label)
