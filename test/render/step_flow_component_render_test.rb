@@ -188,6 +188,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "A 45-minute call where we show Demo 2.", page.at_css("[data-step-flow-card] dl + [data-step-flow-description]")&.text
   end
 
+  def test_shows_a_steps_waiting_note_where_its_action_would_be
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Sign criteria", state: :to_come, waiting: "Sign criteria opens once the re-plan is done.", action: { label: "Sign", href: "/criteria/1/sign" } } ]))
+
+    assert_equal [ "Sign criteria opens once the re-plan is done." ], page.css("[data-step-flow-card] [data-step-flow-waiting], [data-step-flow-card] [data-step-flow-action]").map(&:text)
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 

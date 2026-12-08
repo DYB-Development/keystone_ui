@@ -26,7 +26,9 @@
             <span class="<%= note_classes %>" data-step-flow-description><%= step[:description] %></span>
           <% end %>
           <%= changes(step[:changes]) %>
-          <% if step[:action] %>
+          <% if step[:waiting] %>
+            <span class="<%= note_classes %>" data-step-flow-waiting><%= step[:waiting] %></span>
+          <% elsif step[:action] %>
             <%= render action_row do %><%= render action_button(step[:action]) %><% end %>
           <% end %>
         <% end %>
