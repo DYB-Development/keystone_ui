@@ -218,6 +218,15 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ false, true ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-dashed") }
   end
 
+  def test_draws_an_added_steps_outline_tag_unplanned_text_description_and_waiting_note_in_either_direction
+    drawn = %i[vertical horizontal].map do |direction|
+      card = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ added_step ], direction: direction)).at_css("[data-step-flow-card]")
+      [ card[:class].split.include?("ks-panel-dashed"), card.at_css("[data-step-flow-added]")&.text&.strip, date(card, "Planned"), card.at_css("[data-step-flow-description]")&.text, card.at_css("[data-step-flow-waiting]")&.text ]
+    end
+
+    assert_equal [ [ true, "Added Feb 24 · you asked for changes", "Not in the signed plan", "A 45-minute call where we show Demo 2.", "Sign criteria opens once the re-plan is done." ] ] * 2, drawn
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
@@ -325,6 +334,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   end
 
   private
+
+  def added_step
+    { name: "Re-plan", state: :changes_requested, added: "Added Feb 24 · you asked for changes", unplanned: "Not in the signed plan", description: "A 45-minute call where we show Demo 2.", waiting: "Sign criteria opens once the re-plan is done." }
+  end
 
   def date(step, label)
     step.css("dt").find { |term| term.text.strip == label }&.next_element&.text&.strip
