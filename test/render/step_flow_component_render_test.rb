@@ -164,6 +164,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "/plans/1/signed", page.at_css("details[data-step-flow-card] > div [data-step-flow-action]")&.[](:href)
   end
 
+  def test_holds_a_steps_action_to_the_touch_target_height_the_button_row_gives_buttons_on_a_phone_screen
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign" } } ]))
+
+    assert_equal Keystone::Ui::ButtonRowComponent::ROW_CLASSES, page.at_css("[data-step-flow-action]")&.parent&.[](:class)
+  end
+
   private
 
   def date(step, label)

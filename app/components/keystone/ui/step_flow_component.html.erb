@@ -17,7 +17,7 @@
           <%= render dates(step) %>
           <%= changes(step[:changes]) %>
           <% if step[:action] %>
-            <%= render action_button(step[:action]) %>
+            <%= render action_row do %><%= render action_button(step[:action]) %><% end %>
           <% end %>
         </div>
       <% end %>

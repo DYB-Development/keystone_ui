@@ -103,6 +103,10 @@ module Keystone
         ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] }, { label: "Actual", value: step[:actual] } ], compact: true)
       end
 
+      def action_row
+        ButtonRowComponent.new
+      end
+
       def action_button(action)
         ButtonComponent.new(label: action[:label], href: action[:href], variant: action[:primary] ? :primary : :secondary, data: { step_flow_action: true })
       end
