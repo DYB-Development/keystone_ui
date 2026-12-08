@@ -5,12 +5,17 @@
         <%= content_tag heading_tag(step), class: heading_classes(step) do %>
           <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
-          <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+          <% unless done?(step) %>
+            <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+          <% end %>
           <% if done?(step) %>
             <span class="<%= caret_classes %>" data-step-flow-caret><%= caret_icon %></span>
           <% end %>
         <% end %>
-        <div class="<%= body_classes(step) %>">
+        <%= tag.div class: body_classes(step), data: { step_flow_details: done?(step) || nil } do %>
+          <% if done?(step) %>
+            <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+          <% end %>
           <% if step[:owed_by] %>
             <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
           <% end %>
@@ -19,7 +24,7 @@
           <% if step[:action] %>
             <%= render action_row do %><%= render action_button(step[:action]) %><% end %>
           <% end %>
-        </div>
+        <% end %>
       <% end %>
       <% unless last?(index) %>
         <div class="<%= line_classes %>" data-step-flow-line>

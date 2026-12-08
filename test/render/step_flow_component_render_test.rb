@@ -182,6 +182,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal 1, page.at_css("[data-step-flow-card] > div:last-child").element_children.size
   end
 
+  def test_names_a_done_steps_state_in_its_details
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+
+    assert_equal "Done", page.at_css("[data-step-flow-details] [data-step-flow-state]")&.text
+  end
+
   private
 
   def date(step, label)
