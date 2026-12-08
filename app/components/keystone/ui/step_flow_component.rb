@@ -3,7 +3,7 @@
 module Keystone
   module Ui
     class StepFlowComponent < ViewComponent::Base
-      FLOW_CLASSES = "flex flex-col"
+      FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "ks-panel ks-panel-padding-sm group"
       OWED_CLASSES = "ks-panel-shaded"
@@ -27,13 +27,14 @@ module Keystone
 
       attr_reader :steps
 
-      def initialize(steps:)
+      def initialize(steps:, direction: :vertical)
         steps.each { |step| check_state(step) }
         @steps = steps
+        @direction = direction
       end
 
       def flow_classes
-        FLOW_CLASSES
+        FLOW_CLASSES.fetch(@direction)
       end
 
       def card_tag(step)

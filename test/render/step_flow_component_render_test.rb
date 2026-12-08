@@ -110,6 +110,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "Holiday added", page.at_css("[data-step-flow-line] [data-step-flow-change-note]")&.text
   end
 
+  def test_lays_a_horizontal_flow_out_left_to_right_from_sm_up
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_includes page.at_css("[data-step-flow]")[:class].split, "sm:flex-row"
+  end
+
   private
 
   def date(step, label)
