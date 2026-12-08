@@ -3,7 +3,7 @@
     <li data-step-flow-step>
       <div class="<%= card_classes %>">
         <div class="<%= heading_classes %>">
-          <span class="<%= node_classes %>" data-step-flow-node></span>
+          <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
           <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
         </div>
         <%= render dates(step) %>

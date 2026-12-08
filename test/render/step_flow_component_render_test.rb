@@ -41,6 +41,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Dec 1", "Dec 9", "Dec 16" ], page.css("[data-step-flow-step]").map { |step| date(step, "Actual") }
   end
 
+  def test_draws_each_states_node_in_the_status_colour_the_library_uses_for_it
+    states = %i[done to_come late over_estimate in_progress]
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: states.map { |state| { name: state.to_s, state: state } }))
+
+    assert_equal %w[success neutral danger warning info], page.css("[data-step-flow-node] .ks-status-dot").map { |dot| dot[:class].split.last.delete_prefix("ks-status-dot-") }
+  end
+
   private
 
   def date(step, label)
