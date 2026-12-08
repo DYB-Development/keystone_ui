@@ -1,0 +1,150 @@
+# frozen_string_literal: true
+
+module Keystone
+  module Ui
+    class StepFlowComponent < ViewComponent::Base
+      FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto" }.freeze
+      CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
+      DONE_CARD_CLASSES = "ks-panel ks-panel-padding-sm group"
+      OWED_CLASSES = "ks-panel-shaded"
+      CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
+      HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
+      SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+      CARET_CLASSES = "ks-disclosure-icon h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+      BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
+      DONE_BODY_CLASSES = "ks-card-meta flex flex-col ks-grid-gap-sm"
+      NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
+      OWED_BY_CLASSES = "ks-tone-muted text-xs"
+      NODE_CLASSES = "flex shrink-0"
+      STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
+      STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info }.freeze
+      CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
+      CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
+      CHANGE_DAYS_CLASSES = "shrink-0"
+      STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-center" }.freeze
+      LINE_CLASSES = { vertical: "flex ks-grid-gap-sm min-h-8", horizontal: "flex ks-grid-gap-sm min-h-8 sm:flex-col sm:justify-center sm:w-40 sm:shrink-0" }.freeze
+      LINE_BODY_CLASSES = { vertical: "flex flex-col justify-center ks-grid-gap-sm min-w-0", horizontal: "flex flex-col justify-center ks-grid-gap-sm min-w-0 sm:items-center sm:text-center" }.freeze
+      TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 self-stretch shrink-0", horizontal: "ks-timeline-track block w-0.5 self-stretch shrink-0 sm:h-0.5 sm:w-full sm:self-auto" }.freeze
+      LINE_LABEL_CLASSES = "ks-meter-label text-xs"
+
+      attr_reader :steps
+
+      def initialize(steps:, direction: :vertical)
+        steps.each { |step| check_state(step) }
+        @steps = steps
+        @direction = direction
+      end
+
+      def flow_classes
+        FLOW_CLASSES.fetch(@direction)
+      end
+
+      def step_classes
+        STEP_CLASSES.fetch(@direction)
+      end
+
+      def done?(step)
+        step[:state] == :done
+      end
+
+      def card_tag(step)
+        done?(step) ? :details : :div
+      end
+
+      def heading_tag(step)
+        done?(step) ? :summary : :div
+      end
+
+      def card_classes(step)
+        [ (done?(step) ? DONE_CARD_CLASSES : CARD_CLASSES), (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+      end
+
+      def heading_classes(step)
+        done?(step) ? SUMMARY_CLASSES : HEADING_CLASSES
+      end
+
+      def body_classes(step)
+        done?(step) ? DONE_BODY_CLASSES : BODY_CLASSES
+      end
+
+      def caret_classes
+        CARET_CLASSES
+      end
+
+      def caret_icon
+        DisclosureComponent::CARET_ICON.html_safe
+      end
+
+      def node_classes
+        NODE_CLASSES
+      end
+
+      def name_classes
+        NAME_CLASSES
+      end
+
+      def owed_by_classes
+        OWED_BY_CLASSES
+      end
+
+      def state_classes(step)
+        STATE_CLASSES.fetch(STATE_TONES[step[:state]])
+      end
+
+      def state_label(step)
+        step[:state].to_s.humanize
+      end
+
+      def node(step)
+        StatusDotComponent.new(state: STATE_TONES[step[:state]], label: state_label(step))
+      end
+
+      def dates(step)
+        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] }, { label: "Actual", value: step[:actual] } ], compact: true)
+      end
+
+      def line_classes
+        LINE_CLASSES.fetch(@direction)
+      end
+
+      def track_classes
+        TRACK_CLASSES.fetch(@direction)
+      end
+
+      def line_body_classes
+        LINE_BODY_CLASSES.fetch(@direction)
+      end
+
+      def line_label_classes
+        LINE_LABEL_CLASSES
+      end
+
+      def changes(list)
+        safe_join(Array(list).map { |change| change_tag(change) })
+      end
+
+      def last?(index)
+        index == steps.size - 1
+      end
+
+      private
+
+      def change_tag(change)
+        tag.div(class: CHANGE_CLASSES, data: { step_flow_change: true }) do
+          safe_join([
+            tag.span(change[:note], class: CHANGE_NOTE_CLASSES, data: { step_flow_change_note: true }),
+            tag.span(render(BadgeComponent.new(label: moved_days(change[:days]), variant: :warning)), class: CHANGE_DAYS_CLASSES, data: { step_flow_change_days: true })
+          ])
+        end
+      end
+
+      def moved_days(days)
+        "#{format('%+d', days)} #{'day'.pluralize(days.abs)}"
+      end
+
+      def check_state(step)
+        raise ArgumentError, "Step #{step[:name].inspect} has unknown state #{step[:state].inspect}, expected one of #{STATE_TONES.keys.join(', ')}" unless STATE_TONES.key?(step[:state])
+      end
+    end
+  end
+end

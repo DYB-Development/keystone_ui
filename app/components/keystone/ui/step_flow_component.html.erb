@@ -1,0 +1,34 @@
+<ol class="<%= flow_classes %>" data-step-flow>
+  <% steps.each_with_index do |step, index| %>
+    <li class="<%= step_classes %>" data-step-flow-step>
+      <%= content_tag card_tag(step), class: card_classes(step), data: { step_flow_card: true } do %>
+        <%= content_tag heading_tag(step), class: heading_classes(step) do %>
+          <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
+          <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
+          <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+          <% if done?(step) %>
+            <span class="<%= caret_classes %>" data-step-flow-caret><%= caret_icon %></span>
+          <% end %>
+        <% end %>
+        <div class="<%= body_classes(step) %>">
+          <% if step[:owed_by] %>
+            <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
+          <% end %>
+          <%= render dates(step) %>
+          <%= changes(step[:changes]) %>
+        </div>
+      <% end %>
+      <% unless last?(index) %>
+        <div class="<%= line_classes %>" data-step-flow-line>
+          <span class="<%= track_classes %>" data-step-flow-track></span>
+          <div class="<%= line_body_classes %>">
+            <% if step[:line_label] %>
+              <span class="<%= line_label_classes %>" data-step-flow-line-label><%= step[:line_label] %></span>
+            <% end %>
+            <%= changes(step[:line_changes]) %>
+          </div>
+        </div>
+      <% end %>
+    </li>
+  <% end %>
+</ol>

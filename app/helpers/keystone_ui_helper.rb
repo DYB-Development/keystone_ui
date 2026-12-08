@@ -33,6 +33,10 @@ module KeystoneUiHelper
     render Keystone::Ui::TimelineComponent.new(**args)
   end
 
+  def ui_step_flow(**args)
+    render Keystone::Ui::StepFlowComponent.new(**args)
+  end
+
   def ui_cta_banner(**args, &block)
     render Keystone::Ui::CtaBannerComponent.new(**args), &block
   end

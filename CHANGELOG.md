@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- `ui_step_flow(steps:, direction: :vertical)` draws a plan's ordered steps as cards joined by a line, each with its name, its state in the status colour for it, and its planned and actual dates.
+- A step flow draws a done step as a closed panel a person can open and close, and a step owed by someone outside the team in the shaded tone with who owes it.
+- A step flow shows a label on the line between two steps, and shows each timeline change's note and the days it moved the timeline on its step or on the line between two steps.
+- `direction: :horizontal` lays a step flow's steps out left to right from `sm` up, and stacks them top to bottom below it.
+
 ## [0.118.0] - 2026-12-03
 
 ### Added

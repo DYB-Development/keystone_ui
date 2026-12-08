@@ -14,6 +14,7 @@ develop:
   - ui_stacked_bar
   - ui_bar_chart
   - ui_timeline
+  - ui_step_flow
   - ui_cta_banner
   - ui_feature_grid
   - ui_hero
@@ -223,3 +224,5 @@ sources:
   - app/components/keystone/ui/textarea_component.rb
   - app/components/keystone/ui/timeline_component.rb
   - app/components/keystone/ui/timeline_component.html.erb
+  - app/components/keystone/ui/step_flow_component.rb
+  - app/components/keystone/ui/step_flow_component.html.erb
