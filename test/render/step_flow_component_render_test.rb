@@ -212,6 +212,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("[data-step-flow-added] .ks-badge")[:class].split, "ks-badge-violet"
   end
 
+  def test_draws_an_added_step_with_the_dashed_violet_outline_and_other_steps_without_it
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo 2", state: :changes_requested }, { name: "Re-plan", state: :to_come, added: "Added Feb 24 · you asked for changes" } ]))
+
+    assert_equal [ false, true ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-dashed") }
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 

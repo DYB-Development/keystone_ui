@@ -9,6 +9,7 @@ module Keystone
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
+      ADDED_CLASSES = "ks-panel-dashed"
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
@@ -60,7 +61,7 @@ module Keystone
       def card_classes(step)
         return DONE_CARD_CLASSES if done?(step)
 
-        [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+        [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), (ADDED_CLASSES if step[:added]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
       end
 
       def card_data(step)
