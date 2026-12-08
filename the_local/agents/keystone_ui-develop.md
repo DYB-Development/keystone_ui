@@ -1,6 +1,6 @@
 ---
 name: keystone_ui-develop
-description: Use PROACTIVELY for building or editing screens in a Rails app that has keystone_ui — page shells with Back links and breadcrumbs, forms and fields, a search field that picks a record or enters a new one, data tables with saved columns, desktop navigation, sidebars and bottom tabs, a phone header with a line above its title and a badge at its right end, a page's main action as a phone top-bar icon or a button fixed to the bottom of the screen, a decision bar of a note field and several buttons sent as one form and fixed to the bottom of a phone screen, review cards of an id, score, title, text, finding note and equal-width buttons set three across on a desktop, a question asked before a button or main action goes ahead, action menus for a record's Edit and Delete, dashboards with stat cards, charts, funnels, goal buckets and timelines of timed steps, drawn one line per step with a marked time axis if wanted, with retries and their count, queued time, failed tries, steps still running, steps waiting on approval, links to each try and the current step marked, a project's planned steps as connected cards with planned and actual dates, a state per step, who a step is owed by, date changes between steps, a button on a step linking to its next action and done steps shown as a name whose details open on hover or tap, amounts shown in green or red as a gain or loss, status dots coloured by state, summary chips coloured by tone, pictures held to half the screen, a short note or badge at the right of a section's title, a record's details as labelled values in rows or in two columns, a queue of links with a type and time above each title and the open one marked, two versions of a text compared line by line side by side or in one column, info buttons and breakdowns, marketing sections, a light/dark theme switch — MUST BE USED instead of hand-writing ERB and Tailwind for UI.
+description: Use PROACTIVELY for building or editing screens in a Rails app that has keystone_ui — page shells with Back links and breadcrumbs, forms and fields, a search field that picks a record or enters a new one, data tables with saved columns, desktop navigation, sidebars and bottom tabs, a phone header with a line above its title and a badge at its right end, a page's main action as a phone top-bar icon or a button fixed to the bottom of the screen, a decision bar of a note field and several buttons sent as one form and fixed to the bottom of a phone screen, review cards of an id, score, title, text, finding note and equal-width buttons set three across on a desktop, a question asked before a button or main action goes ahead, action menus for a record's Edit and Delete, dashboards with stat cards, charts, funnels, goal buckets and timelines of timed steps, drawn one line per step with a marked time axis if wanted, with retries and their count, queued time, failed tries, steps still running, steps waiting on approval, links to each try and the current step marked, a project's planned steps as connected cards with planned and actual dates, a state per step including changes requested, who a step is owed by, steps added after the plan was signed marked with a violet tag and dashed border, a description and a waiting note per step, date changes between steps, a button on a step linking to its next action and done steps shown as a name whose details open on hover or tap, amounts shown in green or red as a gain or loss, status dots coloured by state, summary chips coloured by tone, pictures held to half the screen, a short note or badge at the right of a section's title, a record's details as labelled values in rows or in two columns, a queue of links with a type and time above each title and the open one marked, two versions of a text compared line by line side by side or in one column, info buttons and breakdowns, marketing sections, a light/dark theme switch — MUST BE USED instead of hand-writing ERB and Tailwind for UI.
 tools: Bash, Read, Write, Edit, Grep
 scope: UI — pages, forms, tables, navigation, dashboards
 ---
@@ -70,7 +70,7 @@ not available in the app yet, that is `keystone_ui-install`'s job.
 - `ui_column_picker` — a Columns menu that saves which columns are hidden and their order to an app endpoint.
 - `ui_button` — a link or a button styled as a button, or a button sending a POST, PATCH or DELETE request, optionally asking a question before it goes ahead.
 - `ui_button_row` — a row of buttons that wraps onto further lines, optionally giving each button an equal share of its width at every width or on a phone only.
-- `ui_badge` — a coloured pill holding a short label.
+- `ui_badge` — a pill holding a short label, coloured by state or in violet.
 - `ui_status_dot` — a small dot coloured by state, with its label read only by screen readers.
 - `ui_status_line` — a sentence after a round green check for a pass or red cross for a fail, the icon labelled for screen readers, or the sentence alone as a line of information.
 - `ui_figure` — one amount or short result as inline text, coloured as a gain, a loss, a warning or information.
@@ -108,7 +108,7 @@ not available in the app yet, that is `keystone_ui-install`'s job.
 - `ui_bucket` — an upright container filled toward a goal.
 - `ui_bucket_series` — a wrapping row of buckets.
 - `ui_timeline` — rows of timed steps on one shared time axis, each try of a step a bar on its row, optionally one line per row with a marked axis, each row's summed try time and number of tries, with optional queued time, failed tries, tries still running and tries waiting marked, bars and row labels that open an address, the current row marked, and a "No steps" message when there are no entries.
-- `ui_step_flow` — a list of planned steps drawn as cards joined by lines, top to bottom or left to right, each card showing the step's state, its planned and actual dates, who it is owed by, its date changes and an optional button linking to the step's next action, with each done step drawn as its dot and name alone, opening its details in a panel over the page under its name on hover, tap or keyboard focus, and a label and date changes on each line between steps.
+- `ui_step_flow` — a list of planned steps drawn as cards joined by lines, top to bottom or left to right, each card showing the step's state, its planned and actual dates, who it is owed by, a description, its date changes and an optional button linking to the step's next action or a note saying what it waits on, with a step added after the plan was set marked by a violet tag and dashed border, with each done step drawn as its dot and name alone, opening its details in a panel over the page under its name on hover, tap or keyboard focus, and a label and date changes on each line between steps.
 - `ui_pipeline` — a staged flow diagram with buttons and breakable links that post to the app.
 - `ui_hero` — a marketing hero with title, call-to-action buttons and an aside.
 - `ui_cta_banner` — a marketing banner holding call-to-action buttons.
@@ -856,10 +856,12 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
      pass `src:` a smaller version and `full_size_url:` the original file. Ask
      the developer which version of an uploaded image each address points at.
    - `ui_badge(label:, variant: :neutral, class: nil)` — `variant:` is one of
-     the five states `:neutral` `:success` `:danger` `:warning` `:info`, and
-     any other value raises `KeyError` naming it when the badge is drawn.
-   - `ui_status_dot(state:, label:)` — `state:` is one of the same five states
-     a badge's `variant:` takes, and any other value raises `ArgumentError`
+     the five states `:neutral` `:success` `:danger` `:warning` `:info`, or
+     `:violet`, and any other value raises `KeyError` naming it when the badge
+     is drawn. `:violet` is no state, so use it for a tag that must not read as
+     a state, such as a note that a step was added after the plan was signed.
+   - `ui_status_dot(state:, label:)` — `state:` is one of the five states
+     a badge's `variant:` takes, never `:violet`, and any other value raises `ArgumentError`
      naming it. `label:` is not shown on screen and is read out by screen
      readers, so pass words that say what the state means. The dot takes the
      colour of a `ui_badge` of the same state, so a record's state can be
@@ -1214,19 +1216,24 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
       wording is fixed, so ask the developer whether it fits, and when it does
       not, check for no entries and call `ui_empty_state` instead.
     - `ui_step_flow(steps:, direction: :vertical)` takes no block. `steps:` is
-      `[{ name:, state:, planned: nil, actual: nil, owed_by: nil, changes: [], action: nil, line_label: nil, line_changes: [] }, ...]`,
+      `[{ name:, state:, planned: nil, unplanned: nil, actual: nil, owed_by: nil, added: nil, description: nil, changes: [], action: nil, waiting: nil, line_label: nil, line_changes: [] }, ...]`,
       drawn in the order given as a numbered list, one card per step.
-    - `state:` is one of `:done`, `:to_come`, `:late`, `:over_estimate` or
-      `:in_progress`. The card's heading shows a status dot and the state's
-      name, "Done", "To come", "Late", "Over estimate" or "In progress", in
-      the success, neutral, danger, warning or info tone. Any other state raises `ArgumentError`
-      naming the step and the state, so map the app's own statuses onto these
-      five before rendering. Ask the developer which of their statuses maps to
-      which state.
+    - `state:` is one of `:done`, `:to_come`, `:late`, `:over_estimate`,
+      `:in_progress` or `:changes_requested`. The card's heading shows a
+      status dot and the state's name, "Done", "To come", "Late", "Over
+      estimate", "In progress" or "Changes requested", in the success,
+      neutral, danger, warning, info or warning tone. Any other state raises
+      `ArgumentError` naming the step and the state, so map the app's own
+      statuses onto these six before rendering. Ask the developer which of
+      their statuses maps to which state.
+    - A card's details are drawn in this order: the `added:` tag, the
+      `Owed by` line, the dates, the `description:`, the `changes:`, then the
+      `waiting:` note or the `action:` button. A `:done` step draws its
+      state's name first, in its details panel.
     - A `:done` step draws no card. It shows only its status dot and name, as
       wide as those two and no wider, in either direction. Its details, the
-      state's name, its `Owed by` line, its dates, its changes and its button,
-      sit in a panel 16rem wide placed over the page just under the name,
+      state's name, its added tag, its `Owed by` line, its dates, its
+      description, its changes and its waiting note or button, sit in a panel 16rem wide placed over the page just under the name,
       starting at the name's left edge and never closer than 8 pixels to the
       screen's left edge, so a sideways-scrolling row never cuts it off. It
       opens while the pointer is over the step or its panel, or keyboard focus
@@ -1240,6 +1247,19 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
     - `planned:` and `actual:` show as a compact list of two rows labelled
       `Planned` and `Actual`, printed as given, so pass each date already
       formatted as text. A step with no `actual:` shows an empty `Actual` row.
+      A step with no `planned:` shows `unplanned:` in the `Planned` row, such
+      as `"Not in the signed plan"`, and with neither the row is empty.
+    - `added:` marks a step added after the plan was set. Its text, such as
+      `"Added Feb 24 · you asked for changes"`, is drawn first in the card as
+      a violet `ui_badge`, which wraps inside the card on a phone, and a step
+      that is not done gets a dashed violet border. Ask the developer which
+      steps count as added and what the tag says.
+    - `description:` is a short line of small muted text under the dates,
+      such as what happens in the step.
+    - `waiting:` is a short line of small muted text drawn in place of the
+      step's button, such as what opens once an earlier step is done. A step
+      given both `waiting:` and `action:` shows only `waiting:`. Ask the
+      developer which steps wait on another and what the note says.
     - `owed_by:` adds a small `Owed by <owed_by>` line and shades the card of
       a step that is not done, for
       a step waiting on someone outside the team, such as a client. Ask the
@@ -1375,7 +1395,8 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
     column, a table row whose caret does not open its detail, a text diff whose
     removed and added rows look like its shared rows, a timeline whose failed
     tries, queued time or waiting tries look like its other bars, a done step whose
-    details are always shown or never open, or a status dot that draws nothing — the app's Stimulus controllers or keystone_ui-styles version are
+    details are always shown or never open, an added step with no dashed
+    violet border or a violet badge drawn grey, or a status dot that draws nothing — the app's Stimulus controllers or keystone_ui-styles version are
     out of date. Stop and hand that part to `keystone_ui-install`, and add no
     classes to fix it.
 

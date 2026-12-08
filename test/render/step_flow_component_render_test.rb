@@ -54,6 +54,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "Over estimate", page.at_css("[data-step-flow-state].ks-tone-warning")&.text
   end
 
+  def test_names_a_changes_requested_step_in_the_warning_tone
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo 2", state: :changes_requested } ]))
+
+    assert_equal "Changes requested", page.at_css("[data-step-flow-state].ks-tone-warning")&.text
+  end
+
   def test_refuses_a_state_outside_the_five_naming_it
     error = assert_raises(ArgumentError) { Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Review", state: :paused } ]) }
 
@@ -176,6 +182,58 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal 1, page.at_css("[data-step-flow-card] > div:last-child").element_children.size
   end
 
+  def test_shows_a_steps_description_under_its_dates
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo 2", state: :to_come, planned: "Mar 3", description: "A 45-minute call where we show Demo 2." } ]))
+
+    assert_equal "A 45-minute call where we show Demo 2.", page.at_css("[data-step-flow-card] dl + [data-step-flow-description]")&.text
+  end
+
+  def test_shows_a_steps_waiting_note_where_its_action_would_be
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Sign criteria", state: :to_come, waiting: "Sign criteria opens once the re-plan is done.", action: { label: "Sign", href: "/criteria/1/sign" } } ]))
+
+    assert_equal [ "Sign criteria opens once the re-plan is done." ], page.css("[data-step-flow-card] [data-step-flow-waiting], [data-step-flow-card] [data-step-flow-action]").map(&:text)
+  end
+
+  def test_shows_the_hosts_text_in_place_of_the_planned_date_of_a_step_with_none
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Re-plan", state: :to_come, added: "Added Feb 24 · you asked for changes", unplanned: "Not in the signed plan" } ]))
+
+    assert_equal "Not in the signed plan", date(page.at_css("[data-step-flow-step]"), "Planned")
+  end
+
+  def test_shows_an_added_steps_note_as_a_tag_on_it
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Re-plan", state: :to_come, added: "Added Feb 24 · you asked for changes" } ]))
+
+    assert_equal "Added Feb 24 · you asked for changes", page.at_css("[data-step-flow-card] [data-step-flow-added] .ks-badge")&.text
+  end
+
+  def test_draws_an_added_steps_tag_in_violet_a_tone_no_step_state_uses
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Re-plan", state: :to_come, added: "Added Feb 24 · you asked for changes" } ]))
+
+    assert_includes page.at_css("[data-step-flow-added] .ks-badge")[:class].split, "ks-badge-violet"
+  end
+
+  def test_draws_an_added_step_with_the_dashed_violet_outline_and_other_steps_without_it
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo 2", state: :changes_requested }, { name: "Re-plan", state: :to_come, added: "Added Feb 24 · you asked for changes" } ]))
+
+    assert_equal [ false, true ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-dashed") }
+  end
+
+  def test_draws_an_added_steps_outline_tag_unplanned_text_description_and_waiting_note_in_either_direction
+    drawn = %i[vertical horizontal].map do |direction|
+      card = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ added_step ], direction: direction)).at_css("[data-step-flow-card]")
+      [ card[:class].split.include?("ks-panel-dashed"), card.at_css("[data-step-flow-added]")&.text&.strip, date(card, "Planned"), card.at_css("[data-step-flow-description]")&.text, card.at_css("[data-step-flow-waiting]")&.text ]
+    end
+
+    assert_equal [ [ true, "Added Feb 24 · you asked for changes", "Not in the signed plan", "A 45-minute call where we show Demo 2.", "Sign criteria opens once the re-plan is done." ] ] * 2, drawn
+  end
+
+  def test_lets_an_added_steps_tag_wrap_its_note_inside_the_card_on_a_phone_screen
+    card = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ added_step ], direction: :horizontal)).at_css("[data-step-flow-card]")
+    held_to_one_line = card.at_css("[data-step-flow-added] .ks-badge").ancestors.take_while { |node| node != card }.unshift(card.at_css("[data-step-flow-added] .ks-badge"))
+
+    assert_empty held_to_one_line.flat_map { |node| node[:class].to_s.split & %w[whitespace-nowrap truncate] }
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
@@ -283,6 +341,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   end
 
   private
+
+  def added_step
+    { name: "Re-plan", state: :changes_requested, added: "Added Feb 24 · you asked for changes", unplanned: "Not in the signed plan", description: "A 45-minute call where we show Demo 2.", waiting: "Sign criteria opens once the re-plan is done." }
+  end
 
   def date(step, label)
     step.css("dt").find { |term| term.text.strip == label }&.next_element&.text&.strip

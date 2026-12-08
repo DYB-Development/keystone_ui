@@ -1270,7 +1270,7 @@ Renders a styled `<select>` dropdown.
 
 ### `ui_badge`
 
-Renders an inline status badge. Its five variants are the five states `ui_status_dot` accepts, read from one list, `Keystone::Ui::States::NAMES`, so a state either has both or has neither.
+Renders an inline status badge. Five of its variants are the five states `ui_status_dot` accepts, read from one list, `Keystone::Ui::States::NAMES`, so a state either has both or has neither. `:violet` is a sixth variant that is not a state, for a tag that must not read as one, and needs keystone_ui-styles 0.49.0 or later.
 
 **Required props**
 
@@ -1278,7 +1278,7 @@ Renders an inline status badge. Its five variants are the five states `ui_status
 
 **Optional props**
 
-- `variant:` (`:neutral | :success | :danger | :warning | :info`, default `:neutral`)
+- `variant:` (`:neutral | :success | :danger | :warning | :info | :violet`, default `:neutral`)
 - `class:` (String) — extra classes added to the component's outer element for this one use
 
 ```erb
@@ -1599,7 +1599,7 @@ Given `one_line: true`, each row shows its label, then its bar, then its duratio
 
 Draws a plan's ordered steps as a flow from one step to the next, such as the steps of a delivery plan shown to a client. Each step is a card holding a dot and its name, its state, and its planned and actual dates, and a line joins each card to the next. The host works out every date, state, line label and timeline change and passes them in, and the flow draws them on the server, with two Stimulus controllers for a done step's panel and a horizontal row's starting scroll.
 
-Each step's `state:` is one of five, drawn in the status colour the badge and status dot use for it: `:done` in success, `:to_come` in neutral, `:late` in danger, `:over_estimate` (running past its estimate) in warning and `:in_progress` in info. Any other state raises `ArgumentError` naming the step and the state. A done step is drawn as a button holding only its dot and its name, as wide as the two of them. Its state, dates, changes and action sit in a panel that the `step-flow-details` Stimulus controller places over the page just under that button, so no step moves and a scrolling row does not cut it off. The panel opens while the pointer is over the step and while keyboard focus is on the button or inside the panel. A tap or Enter on the button keeps it open until a second tap, a tap outside the step or any scroll closes it. The line after a done step shows no `line_label:`, even when the host passes one, and still shows its `line_changes:`. A done step given `owed_by:` shows `Owed by` in its panel without the shaded tone. A step that is not done given `owed_by:`, such as `"Client"`, is drawn in the shaded panel tone with `Owed by Client` under its heading.
+Each step's `state:` is one of six, drawn in the status colour the badge and status dot use for it: `:done` in success, `:to_come` in neutral, `:late` in danger, `:over_estimate` (running past its estimate) in warning, `:in_progress` in info and `:changes_requested` (the client asked for changes) in warning, named `Changes requested`. Any other state raises `ArgumentError` naming the step and the state. A done step is drawn as a button holding only its dot and its name, as wide as the two of them. Its state, dates, changes and action sit in a panel that the `step-flow-details` Stimulus controller places over the page just under that button, so no step moves and a scrolling row does not cut it off. The panel opens while the pointer is over the step and while keyboard focus is on the button or inside the panel. A tap or Enter on the button keeps it open until a second tap, a tap outside the step or any scroll closes it. The line after a done step shows no `line_label:`, even when the host passes one, and still shows its `line_changes:`. A done step given `owed_by:` shows `Owed by` in its panel without the shaded tone. A step that is not done given `owed_by:`, such as `"Client"`, is drawn in the shaded panel tone with `Owed by Client` under its heading.
 
 A step's `changes:` are drawn inside its card, and its `line_changes:` and `line_label:` on the line from it to the next step, so a change between two steps is passed on the first of them. Each change is `{ note:, days: }` and shows its note beside the days it moved the timeline, written with its sign, such as `+2 days` or `-1 day`. The last step draws no line.
 
@@ -1607,9 +1607,13 @@ Given `direction: :horizontal`, the steps run left to right from `sm` up, each c
 
 A step given `action: { label:, href: }` draws a link button to `href` at the end of its card, inside a button row that holds it to the 44px touch target height below `sm`. It is a secondary button, and `primary: true` makes it the primary button, for the step the viewer must act on now. A done step keeps its action in its panel, such as a link to a signed copy. A step with no action draws no button.
 
+A step given `waiting:`, such as `"Sign criteria opens once the re-plan is done."`, shows that note in muted text in place of its action button, for a step whose action cannot be taken yet. A step given `description:`, such as `"A 45-minute call where we show Demo 2."`, shows it in muted text under its dates.
+
+A step given `added:`, a note such as `"Added Feb 24 · you asked for changes"`, is a step added after the client agreed to the schedule. Its card has a dashed violet outline, a tone no step state uses, and the note shows as a violet tag at the top of its body. An added step with no `planned:` date can be given `unplanned:`, such as `"Not in the signed plan"`, which is shown as its planned date. Every one of these options is drawn the same in either direction, and a step given none of them is drawn as before. The dashed outline and the violet tag need keystone_ui-styles 0.49.0 or later.
+
 **Required props**
 
-- `steps:` (Array of Hashes) — each step is `{ name:, state:, planned:, actual: }`, with `planned:` and `actual:` as the text to show, and may add `owed_by:`, `changes:`, `line_label:`, `line_changes:` and `action:`
+- `steps:` (Array of Hashes) — each step is `{ name:, state:, planned:, actual: }`, with `planned:` and `actual:` as the text to show, and may add `owed_by:`, `changes:`, `line_label:`, `line_changes:`, `action:`, `added:`, `unplanned:`, `description:` and `waiting:`
 
 **Optional props**
 
@@ -1622,6 +1626,10 @@ A step given `action: { label:, href: }` draws a link button to `href` at the en
   { name: "Client review", state: :late, planned: "Dec 8", actual: "Dec 10", owed_by: "Client",
     changes: [ { note: "You finished Client review 2 working days late, so every later date moved 2 working days", days: 2 } ],
     action: { label: "Sign", href: "/plans/1/sign", primary: true } },
+  { name: "Demo 2", state: :changes_requested, planned: "Dec 12", description: "A 45-minute call where we show Demo 2." },
+  { name: "Re-plan", state: :to_come, added: "Added Dec 13 · you asked for changes", unplanned: "Not in the signed plan" },
+  { name: "Sign criteria", state: :to_come, planned: "Dec 14", waiting: "Sign criteria opens once the re-plan is done.",
+    action: { label: "Sign", href: "/criteria/1/sign" } },
   { name: "Launch", state: :to_come, planned: "Dec 15", actual: "Dec 17" }
 ], direction: :horizontal) %>
 ```

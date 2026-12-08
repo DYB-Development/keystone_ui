@@ -9,6 +9,7 @@ module Keystone
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
+      ADDED_CLASSES = "ks-panel-dashed"
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
@@ -16,9 +17,10 @@ module Keystone
       DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta ks-info-popup hidden not-[.hidden]:flex flex-col ks-grid-gap-sm z-30 w-64"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       OWED_BY_CLASSES = "ks-tone-muted text-xs"
+      NOTE_CLASSES = "ks-tone-muted text-xs"
       NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
-      STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info }.freeze
+      STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info, changes_requested: :warning }.freeze
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
@@ -59,7 +61,7 @@ module Keystone
       def card_classes(step)
         return DONE_CARD_CLASSES if done?(step)
 
-        [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+        [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), (ADDED_CLASSES if step[:added]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
       end
 
       def card_data(step)
@@ -92,6 +94,10 @@ module Keystone
         OWED_BY_CLASSES
       end
 
+      def note_classes
+        NOTE_CLASSES
+      end
+
       def state_classes(step)
         STATE_CLASSES.fetch(STATE_TONES[step[:state]])
       end
@@ -105,7 +111,11 @@ module Keystone
       end
 
       def dates(step)
-        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] }, { label: "Actual", value: step[:actual] } ], compact: true)
+        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: "Actual", value: step[:actual] } ], compact: true)
+      end
+
+      def added_tag(step)
+        BadgeComponent.new(label: step[:added], variant: :violet)
       end
 
       def action_row

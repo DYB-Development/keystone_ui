@@ -100,9 +100,11 @@ One decision: is keystone_ui set up in the app?
   table's current row and announced to screen readers as the current item.
 - **Step flows.** A step flow shows a plan's steps in order, each joined to the
   next by a line. A step has a name, a state, a planned date and an actual
-  date, which it shows as written. Its state is one of five: done, to come,
-  late, over estimate and in progress, drawn as a status dot and a word in the
-  success, neutral, danger, warning and info tones. Any other state raises
+  date, which it shows as written. A step with no planned date can carry text
+  shown in its place, such as "Not planned". Its state is one of six: done, to
+  come, late, over estimate, in progress and changes requested, drawn as a
+  status dot and a word in the success, neutral, danger, warning, info and
+  warning tones. Any other state raises
   `ArgumentError` naming the step and the state. A step that is not done is a
   card with its dot, name and state above its dates. A done step is drawn
   compact, as a button holding its dot and its name alone, only as wide as
@@ -116,10 +118,18 @@ One decision: is keystone_ui set up in the app?
   which adds an "Owed by" line to any step and shades the card of a step that
   is not done. A step can list date changes, each a note and the number of
   days the date moved, signed, such as `+3 days`, shown in the warning style.
+  A step can carry a short description, shown in small muted text right after
+  its dates. A step can be marked added, for a step that was not in the
+  original plan, with a short note: its card is drawn with a dashed violet
+  outline and the note is shown first in the card as a violet badge, the same
+  in either direction, wrapping inside the card on a phone.
   A step can carry one action, a label and an address, drawn as a link button
   under its dates and changes, secondary by default or primary when marked so,
-  and at least a phone's tap height on a phone. A done step's action sits in
-  its opened panel, and a step with no action shows only its dates and changes.
+  and at least a phone's tap height on a phone. A step can instead carry a
+  waiting note, such as who it waits on, shown in small muted text in the
+  action's place, and a step with both shows the note and not the action. A
+  done step's action or note sits in its opened panel, and a step with neither
+  shows only its dates and changes.
   The line after a step can carry a short label and its own date changes, and
   the line after a done step shows no label. A step flow runs top to bottom by
   default. It can run sideways instead: from `sm:` up each card that is not
@@ -313,6 +323,8 @@ One decision: is keystone_ui set up in the app?
   places with no room for text, and its label is read only by screen readers.
   Neither accepts a state outside the list: a status dot raises `ArgumentError`
   naming the states it expects, and a badge raises `KeyError` when it renders.
+  A badge also takes one tone that is not a state, violet, which no state uses,
+  so a tag drawn in it is never read as a status.
 - **Stacked bars and fill tones.** A stacked bar is one bar 28 pixels tall
   split into segments, each as wide as its share, with a small gap between
   them and a legend of every segment's colour, name and amount under it. A
@@ -388,4 +400,4 @@ One decision: is keystone_ui set up in the app?
   Stimulus controllers, so a host writes no JavaScript. Components that post,
   such as the column picker and the pipeline, post to endpoints the host or
   another gem owns.
-- Ruby >= 3.2, ViewComponent >= 2.0 and < 5, keystone_ui-styles >= 0.48.0.
+- Ruby >= 3.2, ViewComponent >= 2.0 and < 5, keystone_ui-styles >= 0.49.0.
