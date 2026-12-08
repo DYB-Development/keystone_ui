@@ -212,10 +212,11 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "mouseenter->step-flow-details#peek", "mouseleave->step-flow-details#leave" ], page.at_css("[data-step-flow-card]")["data-action"].to_s.split & [ "mouseenter->step-flow-details#peek", "mouseleave->step-flow-details#leave" ]
   end
 
-  def test_opens_a_done_steps_details_while_a_tap_has_its_details_element_open
+  def test_opens_and_closes_a_done_steps_details_on_a_tap_on_its_button
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
+    button = page.at_css("[data-step-flow-card] > button")
 
-    assert_includes page.at_css("[data-step-flow-details]")[:class].split, "group-has-[details[open]]/done:flex"
+    assert_equal [ "button", "click->step-flow-details#toggle" ], [ button["data-step-flow-details-target"], button["data-action"] ]
   end
 
   def test_opens_a_done_steps_details_while_keyboard_focus_is_on_it

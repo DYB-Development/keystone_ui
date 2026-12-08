@@ -13,7 +13,7 @@ module Keystone
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
-      DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta hidden group-has-[details[open]]/done:flex group-has-[:focus-visible]/done:flex flex-col ks-grid-gap-sm absolute left-0 top-full z-10 w-64"
+      DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta hidden group-has-[:focus-visible]/done:flex flex-col ks-grid-gap-sm absolute left-0 top-full z-10 w-64"
       DONE_BODY_PLACEMENT_CLASSES = { vertical: nil, horizontal: "sm:static" }.freeze
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       OWED_BY_CLASSES = "ks-tone-muted text-xs"
