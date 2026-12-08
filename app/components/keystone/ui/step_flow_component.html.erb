@@ -34,8 +34,8 @@
         <div class="<%= line_classes %>" data-step-flow-line>
           <span class="<%= track_classes %>" data-step-flow-track></span>
           <div class="<%= line_body_classes %>">
-            <% if step[:line_label] %>
-              <span class="<%= line_label_classes %>" data-step-flow-line-label><%= step[:line_label] %></span>
+            <% if line_label(step) %>
+              <span class="<%= line_label_classes %>" data-step-flow-line-label><%= line_label(step) %></span>
             <% end %>
             <%= changes(step[:line_changes]) %>
           </div>

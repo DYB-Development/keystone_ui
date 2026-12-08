@@ -73,7 +73,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   end
 
   def test_shows_a_label_on_the_line_from_a_step_to_the_next
-    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
 
     assert_equal "5 working days", page.at_css("[data-step-flow-line] [data-step-flow-line-label]")&.text
   end
@@ -222,6 +222,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
     assert_includes page.at_css("[data-step-flow-details]")[:class].split, "group-has-[:focus-visible]/done:flex"
+  end
+
+  def test_shows_no_label_on_the_line_after_a_done_step
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
+
+    assert_nil page.at_css("[data-step-flow-line-label]")
   end
 
   private

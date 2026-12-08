@@ -110,6 +110,10 @@ module Keystone
         LINE_BODY_CLASSES.fetch(@direction)
       end
 
+      def line_label(step)
+        step[:line_label] unless done?(step)
+      end
+
       def line_label_classes
         LINE_LABEL_CLASSES
       end
