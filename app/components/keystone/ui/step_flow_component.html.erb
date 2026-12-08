@@ -18,6 +18,9 @@
           <% if done?(step) %>
             <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
           <% end %>
+          <% if step[:added] %>
+            <span data-step-flow-added><%= render added_tag(step) %></span>
+          <% end %>
           <% if step[:owed_by] %>
             <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
           <% end %>

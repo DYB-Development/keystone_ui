@@ -113,6 +113,10 @@ module Keystone
         ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: "Actual", value: step[:actual] } ], compact: true)
       end
 
+      def added_tag(step)
+        BadgeComponent.new(label: step[:added])
+      end
+
       def action_row
         ButtonRowComponent.new
       end
