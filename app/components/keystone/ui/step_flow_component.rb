@@ -15,6 +15,7 @@ module Keystone
       attr_reader :steps
 
       def initialize(steps:)
+        steps.each { |step| check_state(step) }
         @steps = steps
       end
 
@@ -60,6 +61,12 @@ module Keystone
 
       def last?(index)
         index == steps.size - 1
+      end
+
+      private
+
+      def check_state(step)
+        raise ArgumentError, "Step #{step[:name].inspect} has unknown state #{step[:state].inspect}, expected one of #{STATE_TONES.keys.join(', ')}" unless STATE_TONES.key?(step[:state])
       end
     end
   end

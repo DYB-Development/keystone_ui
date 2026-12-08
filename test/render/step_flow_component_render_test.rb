@@ -54,6 +54,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "Over estimate", page.at_css("[data-step-flow-state].ks-tone-warning")&.text
   end
 
+  def test_refuses_a_state_outside_the_five_naming_it
+    error = assert_raises(ArgumentError) { Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Review", state: :paused } ]) }
+
+    assert_match(/paused/, error.message)
+  end
+
   private
 
   def date(step, label)
