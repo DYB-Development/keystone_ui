@@ -134,6 +134,54 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 3, page.css("[data-step-flow-card] > :first-child").map { |heading| heading[:class].split.include?("flex-wrap") }
   end
 
+  def test_draws_a_steps_action_as_a_button_linking_to_its_address
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign" } } ]))
+
+    assert_equal "/plans/1/sign", page.at_css("[data-step-flow-card] a.ks-button[data-step-flow-action]")&.[](:href)
+  end
+
+  def test_shows_a_steps_action_label_on_its_button
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign" } } ]))
+
+    assert_equal "Sign", page.at_css("[data-step-flow-action]")&.text
+  end
+
+  def test_draws_an_action_not_marked_primary_as_a_secondary_button
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :done, action: { label: "Signed copy", href: "/plans/1/signed" } } ]))
+
+    assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-secondary"
+  end
+
+  def test_draws_an_action_marked_primary_as_the_primary_button
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign", primary: true } } ]))
+
+    assert_includes page.at_css("[data-step-flow-action]")&.[](:class).to_s.split, "ks-button-primary"
+  end
+
+  def test_keeps_a_minimized_done_steps_action_in_the_body_shown_when_it_is_expanded
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :done, action: { label: "Signed copy", href: "/plans/1/signed" } } ]))
+
+    assert_equal "/plans/1/signed", page.at_css("details[data-step-flow-card] > div [data-step-flow-action]")&.[](:href)
+  end
+
+  def test_holds_a_steps_action_to_the_touch_target_height_the_button_row_gives_buttons_on_a_phone_screen
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign" } } ]))
+
+    assert_equal Keystone::Ui::ButtonRowComponent::ROW_CLASSES, page.at_css("[data-step-flow-action]")&.parent&.[](:class)
+  end
+
+  def test_draws_a_steps_action_inside_its_card_in_a_horizontal_flow
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign" } } ], direction: :horizontal))
+
+    assert_equal "/plans/1/sign", page.at_css("[data-step-flow-card].sm\\:w-64 [data-step-flow-action]")&.[](:href)
+  end
+
+  def test_draws_a_step_with_no_action_with_only_its_dates_in_its_body
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Launch", state: :to_come, planned: "Dec 15" } ]))
+
+    assert_equal 1, page.at_css("[data-step-flow-card] > div:last-child").element_children.size
+  end
+
   private
 
   def date(step, label)

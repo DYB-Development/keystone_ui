@@ -1605,9 +1605,11 @@ A step's `changes:` are drawn inside its card, and its `line_changes:` and `line
 
 Given `direction: :horizontal`, the steps run left to right from `sm` up, each card 16rem wide and each line drawn sideways with its label and changes under it, and the row scrolls sideways when it is wider than the page. Below `sm` a horizontal flow stacks its steps top to bottom as the vertical flow does. Any direction other than `:vertical` or `:horizontal` raises `KeyError`.
 
+A step given `action: { label:, href: }` draws a link button to `href` at the end of its card, inside a button row that holds it to the 44px touch target height below `sm`. It is a secondary button, and `primary: true` makes it the primary button, for the step the viewer must act on now. A done step keeps its action in the part shown once the step is opened, such as a link to a signed copy. A step with no action draws no button.
+
 **Required props**
 
-- `steps:` (Array of Hashes) — each step is `{ name:, state:, planned:, actual: }`, with `planned:` and `actual:` as the text to show, and may add `owed_by:`, `changes:`, `line_label:` and `line_changes:`
+- `steps:` (Array of Hashes) — each step is `{ name:, state:, planned:, actual: }`, with `planned:` and `actual:` as the text to show, and may add `owed_by:`, `changes:`, `line_label:`, `line_changes:` and `action:`
 
 **Optional props**
 
@@ -1615,9 +1617,11 @@ Given `direction: :horizontal`, the steps run left to right from `sm` up, each c
 
 ```erb
 <%= ui_step_flow(steps: [
-  { name: "Kickoff", state: :done, planned: "Dec 1", actual: "Dec 1", line_label: "5 working days" },
+  { name: "Kickoff", state: :done, planned: "Dec 1", actual: "Dec 1", line_label: "5 working days",
+    action: { label: "Signed copy", href: "/plans/1/signed" } },
   { name: "Client review", state: :late, planned: "Dec 8", actual: "Dec 10", owed_by: "Client",
-    changes: [ { note: "You finished Client review 2 working days late, so every later date moved 2 working days", days: 2 } ] },
+    changes: [ { note: "You finished Client review 2 working days late, so every later date moved 2 working days", days: 2 } ],
+    action: { label: "Sign", href: "/plans/1/sign", primary: true } },
   { name: "Launch", state: :to_come, planned: "Dec 15", actual: "Dec 17" }
 ], direction: :horizontal) %>
 ```
