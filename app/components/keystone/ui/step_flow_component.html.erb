@@ -14,7 +14,7 @@
             <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
           </div>
         <% end %>
-        <%= tag.div class: body_classes(step), data: { step_flow_details: done?(step) || nil } do %>
+        <%= tag.div class: body_classes(step), data: { step_flow_details: done?(step) || nil, step_flow_details_target: ("panel" if done?(step)) } do %>
           <% if done?(step) %>
             <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
           <% end %>

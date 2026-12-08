@@ -200,10 +200,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     refute_includes page.at_css("[data-step-flow-card]")[:class].split, "ks-panel"
   end
 
-  def test_opens_a_done_steps_details_over_the_steps_below_it_so_they_stay_still
+  def test_opens_a_done_steps_details_as_the_panel_the_controller_places_over_the_page_so_no_step_moves
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
-    assert_includes page.at_css("[data-step-flow-details]")[:class].split, "absolute"
+    assert_equal "panel", page.at_css("[data-step-flow-details]")["data-step-flow-details-target"]
   end
 
   def test_opens_a_done_steps_details_while_the_pointer_is_over_it
