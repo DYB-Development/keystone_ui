@@ -92,7 +92,8 @@ module Keystone
       Keystone::Ui::ReadingHoldComponent,
       Keystone::Ui::StatusLineComponent,
       Keystone::Ui::ActionListComponent,
-      Keystone::Ui::StackedBarComponent
+      Keystone::Ui::StackedBarComponent,
+      Keystone::Ui::StepFlowComponent
     ].freeze
 
     # Constants that hold non-CSS values (e.g. HTML input type maps)

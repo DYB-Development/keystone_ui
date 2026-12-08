@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+require "render_helper"
+
+class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
+  def steps
+    [
+      { name: "Kickoff", state: :done, planned: "Dec 1", actual: "Dec 1" },
+      { name: "Client demo", state: :in_progress, planned: "Dec 8", actual: "Dec 9" },
+      { name: "Launch", state: :to_come, planned: "Dec 15", actual: "Dec 16" }
+    ]
+  end
+
+  def test_draws_each_step_as_a_node
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal 3, page.css("[data-step-flow-step] [data-step-flow-node]").size
+  end
+end
