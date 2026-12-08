@@ -1595,6 +1595,33 @@ Given `one_line: true`, each row shows its label, then its bar, then its duratio
 <%= ui_timeline(entries: steps, one_line: true) %>
 ```
 
+### `ui_step_flow`
+
+Draws a plan's ordered steps as a flow from one step to the next, such as the steps of a delivery plan shown to a client. Each step is a card holding a dot and its name, its state, and its planned and actual dates, and a line joins each card to the next. The host works out every date, state, line label and timeline change and passes them in, and the flow draws them on the server with no JavaScript.
+
+Each step's `state:` is one of five, drawn in the status colour the badge and status dot use for it: `:done` in success, `:to_come` in neutral, `:late` in danger, `:over_estimate` (running past its estimate) in warning and `:in_progress` in info. Any other state raises `ArgumentError` naming the step and the state. A done step is drawn as a closed `details` element showing only its dot, name, state and a caret, and a person opens it to see its dates and changes and closes it again. A step given `owed_by:`, such as `"Client"`, is drawn in the shaded panel tone with `Owed by Client` under its heading.
+
+A step's `changes:` are drawn inside its card, and its `line_changes:` and `line_label:` on the line from it to the next step, so a change between two steps is passed on the first of them. Each change is `{ note:, days: }` and shows its note beside the days it moved the timeline, written with its sign, such as `+2 days` or `-1 day`. The last step draws no line.
+
+Given `direction: :horizontal`, the steps run left to right from `sm` up, each card 16rem wide and each line drawn sideways with its label and changes under it, and the row scrolls sideways when it is wider than the page. Below `sm` a horizontal flow stacks its steps top to bottom as the vertical flow does. Any direction other than `:vertical` or `:horizontal` raises `KeyError`.
+
+**Required props**
+
+- `steps:` (Array of Hashes) — each step is `{ name:, state:, planned:, actual: }`, with `planned:` and `actual:` as the text to show, and may add `owed_by:`, `changes:`, `line_label:` and `line_changes:`
+
+**Optional props**
+
+- `direction:` (Symbol) — `:vertical` by default, or `:horizontal`
+
+```erb
+<%= ui_step_flow(steps: [
+  { name: "Kickoff", state: :done, planned: "Dec 1", actual: "Dec 1", line_label: "5 working days" },
+  { name: "Client review", state: :late, planned: "Dec 8", actual: "Dec 10", owed_by: "Client",
+    changes: [ { note: "You finished Client review 2 working days late, so every later date moved 2 working days", days: 2 } ] },
+  { name: "Launch", state: :to_come, planned: "Dec 15", actual: "Dec 17" }
+], direction: :horizontal) %>
+```
+
 ### `ui_text_diff`
 
 Shows two versions of a text side by side, such as two versions of an agent's prompt, the first on the left and the second on the right. Lines the two share sit on the same row in both columns. A line only the first version has is marked as removed on the left, in red, with a minus sign, and a line the second version adds is marked as added on the right, in green, with a plus sign, with a blank cell opposite each. Each column numbers the lines of its own version. Below `sm` the two versions are stacked, the first above the second. It is drawn in the code block's look, and needs keystone_ui-styles 0.34.0 or later for the removed and added colours.
