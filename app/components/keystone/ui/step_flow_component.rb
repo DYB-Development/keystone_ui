@@ -114,7 +114,7 @@ module Keystone
       end
 
       def added_tag(step)
-        BadgeComponent.new(label: step[:added])
+        BadgeComponent.new(label: step[:added], variant: :violet)
       end
 
       def action_row

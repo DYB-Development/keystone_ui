@@ -206,6 +206,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal "Added Feb 24 · you asked for changes", page.at_css("[data-step-flow-card] [data-step-flow-added] .ks-badge")&.text
   end
 
+  def test_draws_an_added_steps_tag_in_violet_a_tone_no_step_state_uses
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Re-plan", state: :to_come, added: "Added Feb 24 · you asked for changes" } ]))
+
+    assert_includes page.at_css("[data-step-flow-added] .ks-badge")[:class].split, "ks-badge-violet"
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
