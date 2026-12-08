@@ -1,6 +1,6 @@
 ---
 name: keystone_ui-install
-description: Use to hook Keystone UI into a project — adding the gem, running the install generator to wire Tailwind, the Stimulus controllers and the layout's theme attributes, and configuring the palette, the theme mode supplier, registered looks, the breadcrumb trail supplier, the saved table layout supplier, the navigation groups and current tab supplier, the text diff's line limit, and extra Tailwind imports and sources.
+description: Use to hook Keystone UI into a project — adding the gem, running the install generator to wire Tailwind, the Stimulus controllers and the layout's theme attributes, and configuring the palette, the theme mode supplier, registered looks, the breadcrumb trail supplier, the saved table layout supplier, the navigation groups, hidden group supplier and current tab supplier, the text diff's line limit, and extra Tailwind imports and sources.
 tools: Bash, Read, Edit
 scope: UI — pages, forms, tables, navigation, dashboards
 ---
@@ -33,6 +33,8 @@ built on ViewComponent; hook it in before building any screen with those helpers
   helper draws, each tab declared with `tab key, label:, href:, permitted:`),
   `navigation_tab` (a single desktop tab outside any group, declared with
   `navigation_tab key, label:, href:, permitted:`),
+  `hidden_group_supplier` (a callable that hides a whole navigation group, or
+  a tab declared outside any group, from the current person by its label),
   `current_tab_supplier` (a callable that supplies the key of the declared tab
   the current page belongs to, so the navigation marks it and its group
   active),
@@ -52,7 +54,7 @@ built on ViewComponent; hook it in before building any screen with those helpers
 ## How to use it
 
 1. Confirm the prerequisites: Ruby >= 3.2 and **tailwindcss-rails v4+** in the
-   host app. The gem brings ViewComponent and keystone_ui-styles 0.42.0 or later with it.
+   host app. The gem brings ViewComponent and keystone_ui-styles 0.48.0 or later with it.
    Tailwind does not have to be initialized first, because the generator creates
    the stylesheet if it is missing.
 
@@ -168,7 +170,7 @@ built on ViewComponent; hook it in before building any screen with those helpers
    these variables. So do the data display components: stat card, chart card,
    card link, CTA banner, feature grid, hero, data table, code, text diff, accordion,
    disclosure, calculation, info button, breakdown, figure, tab switcher, progress,
-   timeline, funnel, bucket, pipeline and swipe deck.
+   timeline, step flow, funnel, bucket, pipeline and swipe deck.
    So do the navigation components: navbar, nav item, nav dropdown, bottom nav,
    mobile header and settings link. The desktop "Back" link and the breadcrumbs
    on form and show pages use the mobile header's back link variables. The
@@ -197,6 +199,7 @@ built on ViewComponent; hook it in before building any screen with those helpers
      config.navigation_group "Sales" do |group|
        group.tab :quotes, label: "Quotes", href: ->(view) { view.quotes_path }, permitted: ->(view) { view.policy(Quote).index? }
      end
+     config.hidden_group_supplier = ->(view, label) { view.turned_off_groups.include?(label) }
      config.current_tab_supplier = ->(view) { view.controller.try(:navigation_tab) }
      config.text_diff_line_limit = 5000
      config.tailwind_imports << "/absolute/path/to/extra.css"
@@ -340,6 +343,15 @@ built on ViewComponent; hook it in before building any screen with those helpers
      the groups. The navigation helper draws it as a plain link in the top bar
      and as a plain tab with no group label in the sidebar. A saved `"order"`
      names it under `"group"` by its label.
+   - `hidden_group_supplier` — a callable that receives the view and a
+     group's label and returns true to hide that group. A tab declared with
+     `navigation_tab` is hidden the same way, by its label. A hidden group is
+     left out of the top bar, the sidebar and every other menu drawn from the
+     person's list of groups, before tab permissions are checked. A false or
+     `nil` return, or no supplier, hides nothing. A companion gem may set it,
+     such as one that lets an account turn groups off. Ask the developer
+     whether any group should be hidden per person or per account, and which
+     code knows that, before writing the callable.
    - `current_tab_supplier` — a callable that receives the view and returns the
      key of the declared tab the current page belongs to, or `nil`.
      The navigation shows that tab and its group as active in the top bar and
