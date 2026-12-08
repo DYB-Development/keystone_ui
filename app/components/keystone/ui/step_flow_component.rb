@@ -7,7 +7,7 @@ module Keystone
       DONE_CARD_ACTIONS = "mouseenter->step-flow-details#peek mouseleave->step-flow-details#leave focusin->step-flow-details#peek focusout->step-flow-details#blur click@window->step-flow-details#hide scroll@window->step-flow-details#close:capture"
       FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
-      DONE_CARD_CLASSES = "relative group/done w-fit shrink-0"
+      DONE_CARD_CLASSES = "w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
@@ -22,7 +22,7 @@ module Keystone
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
-      STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-start" }.freeze
+      STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-center" }.freeze
       LINE_CLASSES = { vertical: "flex ks-grid-gap-sm min-h-8", horizontal: "flex ks-grid-gap-sm min-h-8 sm:flex-col sm:justify-center sm:w-40 sm:shrink-0" }.freeze
       LINE_BODY_CLASSES = { vertical: "flex flex-col justify-center ks-grid-gap-sm min-w-0", horizontal: "flex flex-col justify-center ks-grid-gap-sm min-w-0 sm:items-center sm:text-center" }.freeze
       TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 self-stretch shrink-0", horizontal: "ks-timeline-track block w-0.5 self-stretch shrink-0 sm:h-0.5 sm:w-full sm:self-auto" }.freeze
