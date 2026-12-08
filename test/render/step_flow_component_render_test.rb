@@ -116,10 +116,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ "sm:h-0.5", "sm:w-full" ] ] * 2, page.css("[data-step-flow-track]").map { |track| track[:class].split & [ "sm:h-0.5", "sm:w-full" ] }
   end
 
-  def test_holds_each_step_of_a_horizontal_flow_to_one_width_from_sm_up
+  def test_holds_each_step_that_is_not_done_of_a_horizontal_flow_to_one_width_from_sm_up
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
 
-    assert_equal [ true ] * 3, page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("sm:w-64") }
+    assert_equal [ true ] * 2, page.css("[data-step-flow-card]").drop(1).map { |card| card[:class].split.include?("sm:w-64") }
   end
 
   def test_lets_each_steps_heading_wrap_so_a_long_name_keeps_its_state_on_a_phone_screen
@@ -228,6 +228,15 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done, line_label: "5 working days" }, { name: "Launch", state: :to_come } ]))
 
     assert_nil page.at_css("[data-step-flow-line-label]")
+  end
+
+  def test_draws_a_done_step_as_wide_as_its_marker_and_name_in_either_direction
+    widths = %i[vertical horizontal].map do |direction|
+      page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ], direction: direction))
+      page.at_css("[data-step-flow-card]")[:class].split & [ "w-fit", "sm:w-64" ]
+    end
+
+    assert_equal [ [ "w-fit" ], [ "w-fit" ] ], widths
   end
 
   private

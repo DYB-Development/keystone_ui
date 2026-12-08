@@ -5,7 +5,7 @@ module Keystone
     class StepFlowComponent < ViewComponent::Base
       FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
-      DONE_CARD_CLASSES = "relative group/done"
+      DONE_CARD_CLASSES = "relative group/done w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
@@ -47,7 +47,9 @@ module Keystone
       end
 
       def card_classes(step)
-        [ (done?(step) ? DONE_CARD_CLASSES : CARD_CLASSES), (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+        return DONE_CARD_CLASSES if done?(step)
+
+        [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
       end
 
       def heading_classes
