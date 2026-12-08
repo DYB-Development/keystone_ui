@@ -3,7 +3,7 @@
 module Keystone
   module Ui
     class StepFlowComponent < ViewComponent::Base
-      FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto" }.freeze
+      FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto sm:contain-inline-size" }.freeze
       FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       DONE_CARD_CLASSES = "relative group/done w-fit shrink-0"

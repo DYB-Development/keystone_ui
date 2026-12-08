@@ -253,6 +253,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Client demo" ], page.css("[data-step-flow-target=start] [data-step-flow-name]").map(&:text)
   end
 
+  def test_keeps_a_horizontal_flows_steps_from_widening_the_page_so_only_its_row_scrolls_sideways
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
+
+    assert_equal [ "sm:overflow-x-auto", "sm:contain-inline-size" ], page.at_css("[data-step-flow]")[:class].split & [ "sm:overflow-x-auto", "sm:contain-inline-size" ]
+  end
+
   private
 
   def date(step, label)
