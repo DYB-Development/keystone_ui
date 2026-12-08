@@ -19,6 +19,7 @@ import AutoSubmitController from "keystone_ui/auto_submit_controller"
 import LineChartController from "keystone_ui/line_chart_controller"
 import ThemeToggleController from "keystone_ui/theme_toggle_controller"
 import RowDetailController from "keystone_ui/row_detail_controller"
+import StepFlowController from "keystone_ui/step_flow_controller"
 import { keepPageThemeInStep } from "keystone_ui/page_theme"
 
 export function registerControllers(application) {
@@ -43,6 +44,7 @@ export function registerControllers(application) {
   application.register("line-chart", LineChartController)
   application.register("theme-toggle", ThemeToggleController)
   application.register("row-detail", RowDetailController)
+  application.register("step-flow", StepFlowController)
   keepPageThemeInStep()
 }
 
