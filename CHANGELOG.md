@@ -6,10 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - `ui_step_flow(steps:, direction: :vertical)` draws a plan's ordered steps as cards joined by a line, each with its name, its state in the status colour for it, and its planned and actual dates.
-- A step flow draws a done step as a closed panel a person can open and close, and a step owed by someone outside the team in the shaded tone with who owes it.
+- A step flow draws a done step as only its done marker and its name, with its state, dates, changes and action in a panel that opens over the steps below it on hover, on a tap and on keyboard focus.
+- A step flow draws a step owed by someone outside the team in the shaded tone with who owes it.
+- A step flow shows no label on the line after a done step, even when the host passes one.
 - A step flow shows a label on the line between two steps, and shows each timeline change's note and the days it moved the timeline on its step or on the line between two steps.
 - `direction: :horizontal` lays a step flow's steps out left to right from `sm` up, and stacks them top to bottom below it.
-- A step flow's step takes `action: { label:, href:, primary: false }`, drawn in its card as a link button that is primary when `primary: true` and secondary otherwise, and a done step's action shows once the step is opened.
+- A step flow's step takes `action: { label:, href:, primary: false }`, drawn in its card as a link button that is primary when `primary: true` and secondary otherwise, and a done step's action shows in the panel that opens over the steps below it.
 
 ## [0.118.0] - 2026-12-03
 
