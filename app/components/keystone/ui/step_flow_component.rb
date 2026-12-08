@@ -110,7 +110,7 @@ module Keystone
       end
 
       def dates(step)
-        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] }, { label: "Actual", value: step[:actual] } ], compact: true)
+        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: "Actual", value: step[:actual] } ], compact: true)
       end
 
       def action_row

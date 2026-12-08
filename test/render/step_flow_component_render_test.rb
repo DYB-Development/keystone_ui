@@ -194,6 +194,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Sign criteria opens once the re-plan is done." ], page.css("[data-step-flow-card] [data-step-flow-waiting], [data-step-flow-card] [data-step-flow-action]").map(&:text)
   end
 
+  def test_shows_the_hosts_text_in_place_of_the_planned_date_of_a_step_with_none
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Re-plan", state: :to_come, added: "Added Feb 24 · you asked for changes", unplanned: "Not in the signed plan" } ]))
+
+    assert_equal "Not in the signed plan", date(page.at_css("[data-step-flow-step]"), "Planned")
+  end
+
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
