@@ -105,10 +105,14 @@ One decision: is keystone_ui set up in the app?
   success, neutral, danger, warning and info tones. Any other state raises
   `ArgumentError` naming the step and the state. A step that is not done is a
   card with its dot, name and state above its dates. A done step is drawn
-  compact, as its dot and its name alone, only as wide as those two in either
-  direction. Its state, dates, date changes and action open in a panel over the
-  steps below it while the pointer is over it, after a tap on it, or while
-  keyboard focus is on it, with no JavaScript. A step can be owed by someone,
+  compact, as a button holding its dot and its name alone, only as wide as
+  those two in either direction. Its state, dates, date changes and action
+  open in a panel placed over the page just under that button, so the panel is
+  never cut off by the flow or a row that scrolls. The panel opens while the
+  pointer is over the step or keyboard focus is on it, and a tap or click keeps
+  it open until a second tap, a click elsewhere, focus moving away, or any
+  scroll of the page closes it. This is done by a Stimulus controller the gem
+  ships. A step can be owed by someone,
   which adds an "Owed by" line to any step and shades the card of a step that
   is not done. A step can list date changes, each a note and the number of
   days the date moved, signed, such as `+3 days`, shown in the warning style.
@@ -118,9 +122,11 @@ One decision: is keystone_ui set up in the app?
   its opened panel, and a step with no action shows only its dates and changes.
   The line after a step can carry a short label and its own date changes, and
   the line after a done step shows no label. A step flow runs top to bottom by
-  default. It can run sideways instead: one fixed width per card that is not
-  done from `sm:` up, scrolling sideways when it is wider than the page, and
-  top to bottom on a phone.
+  default. It can run sideways instead: from `sm:` up each card that is not
+  done has one fixed width, every step sits centred on the line between it and
+  the next, the row scrolls sideways when it is wider than the page, and on
+  load the row scrolls so the first step that is not done starts at its left
+  edge. On a phone a sideways flow runs top to bottom.
 - **Tab rows.** A tab switcher's tabs are either labels switched in the
   browser or links to addresses, with the chosen link drawn as the current
   tab. Label tabs can each hold a panel on the same page, and choosing a tab
@@ -377,7 +383,8 @@ One decision: is keystone_ui set up in the app?
   width, use an inline style. The host needs tailwindcss-rails v4+.
 - **Interactivity is Stimulus.** Dropdowns, search dropdowns, modals, tab
   switchers, the column picker, table row detail, info buttons, charts, copy
-  buttons, forms that send themselves and the theme toggle ship as
+  buttons, a step flow's done-step panels and sideways scroll, forms that send
+  themselves and the theme toggle ship as
   Stimulus controllers, so a host writes no JavaScript. Components that post,
   such as the column picker and the pipeline, post to endpoints the host or
   another gem owns.

@@ -108,7 +108,7 @@ not available in the app yet, that is `keystone_ui-install`'s job.
 - `ui_bucket` — an upright container filled toward a goal.
 - `ui_bucket_series` — a wrapping row of buckets.
 - `ui_timeline` — rows of timed steps on one shared time axis, each try of a step a bar on its row, optionally one line per row with a marked axis, each row's summed try time and number of tries, with optional queued time, failed tries, tries still running and tries waiting marked, bars and row labels that open an address, the current row marked, and a "No steps" message when there are no entries.
-- `ui_step_flow` — a list of planned steps drawn as cards joined by lines, top to bottom or left to right, each card showing the step's state, its planned and actual dates, who it is owed by, its date changes and an optional button linking to the step's next action, with each done step drawn as its dot and name alone, opening its details over the steps below on hover, tap or keyboard focus, and a label and date changes on each line between steps.
+- `ui_step_flow` — a list of planned steps drawn as cards joined by lines, top to bottom or left to right, each card showing the step's state, its planned and actual dates, who it is owed by, its date changes and an optional button linking to the step's next action, with each done step drawn as its dot and name alone, opening its details in a panel over the page under its name on hover, tap or keyboard focus, and a label and date changes on each line between steps.
 - `ui_pipeline` — a staged flow diagram with buttons and breakable links that post to the app.
 - `ui_hero` — a marketing hero with title, call-to-action buttons and an aside.
 - `ui_cta_banner` — a marketing banner holding call-to-action buttons.
@@ -1226,12 +1226,17 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
     - A `:done` step draws no card. It shows only its status dot and name, as
       wide as those two and no wider, in either direction. Its details, the
       state's name, its `Owed by` line, its dates, its changes and its button,
-      sit in a panel 16rem wide that opens under the name, over the steps
-      below it, while the pointer is over the step or its panel, while a tap
-      on the name has it open, until the name is tapped again, and while
-      keyboard focus is on the name or inside the panel. It needs no
-      JavaScript. Every other state's card is always open and shows its
-      state's name in its heading.
+      sit in a panel 16rem wide placed over the page just under the name,
+      starting at the name's left edge and never closer than 8 pixels to the
+      screen's left edge, so a sideways-scrolling row never cuts it off. It
+      opens while the pointer is over the step or its panel, or keyboard focus
+      is on the name or inside the panel. A tap or click on the name keeps it
+      open after the pointer leaves, until the name is tapped again, a tap
+      lands outside the step, focus moves out of the step, or the page or any
+      scrolling part of it scrolls. This needs the gem's Stimulus controllers
+      registered in the app, and without them the panel never opens. Every
+      other state's card is always open and shows its state's name in its
+      heading.
     - `planned:` and `actual:` show as a compact list of two rows labelled
       `Planned` and `Actual`, printed as given, so pass each date already
       formatted as text. A step with no `actual:` shows an empty `Actual` row.
@@ -1262,10 +1267,13 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
     - `direction: :vertical` stacks the cards top to bottom with the lines
       between them. `direction: :horizontal` does the same below `sm:`, and
       from `sm:` up sets the steps in a row, each card one width and each done
-      step as wide as its dot and name, with the
-      lines between them and the row scrolling sideways when it is wider than
-      the page. Ask the developer which direction a screen uses. Any other
-      `direction:` raises `KeyError`.
+      step as wide as its dot and name, each step centred on the lines
+      between them, and the row scrolling sideways when it is wider than
+      the page. When the row connects, it scrolls so the first step that is
+      not done starts at its left edge, and a flow whose steps are all done
+      starts at the beginning. That scroll also needs the gem's Stimulus
+      controllers registered. Ask the developer which direction a screen uses.
+      Any other `direction:` raises `KeyError`.
     - An empty `steps:` draws an empty list, so check for no steps and call
       `ui_empty_state` instead.
     - `ui_pipeline(title:, boxes:, links:, subtitle: nil)` — `boxes:` is
