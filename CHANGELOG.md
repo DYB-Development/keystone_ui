@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.119.0] - 2026-12-08
+
 ### Added
 - `ui_step_flow(steps:, direction: :vertical)` draws a plan's ordered steps as cards joined by a line, each with its name, its state in the status colour for it, and its planned and actual dates.
 - A step flow draws a done step as a button holding only its done marker and its name, and its state, dates, changes and action open in a panel placed over the page under that button.
