@@ -48,3 +48,12 @@ test("tapping a done step keeps its details shown after the pointer leaves it", 
 
   assert.equal(panel.classList.contains("hidden"), false)
 })
+
+test("tapping an open done step again hides its details", () => {
+  const { controller, panel } = doneStepAt({ bottom: 300, left: 120 })
+  controller.toggle({ stopPropagation() {} })
+
+  controller.toggle({ stopPropagation() {} })
+
+  assert.equal(panel.classList.contains("hidden"), true)
+})
