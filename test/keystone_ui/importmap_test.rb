@@ -56,4 +56,10 @@ class KeystoneUi::ImportmapTest < Minitest::Test
 
     assert_includes index, 'application.register("step-flow", StepFlowController)'
   end
+
+  def test_the_step_flow_details_controller_is_registered
+    index = File.read(File.join(ROOT, "app/assets/javascripts/keystone_ui/index.js"))
+
+    assert_includes index, 'application.register("step-flow-details", StepFlowDetailsController)'
+  end
 end
