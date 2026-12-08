@@ -15,6 +15,7 @@
             <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
           <% end %>
           <%= render dates(step) %>
+          <%= changes(step[:changes]) %>
         </div>
       <% end %>
       <% unless last?(index) %>

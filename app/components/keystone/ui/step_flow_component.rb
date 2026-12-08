@@ -17,6 +17,8 @@ module Keystone
       NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info }.freeze
+      CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
+      CHANGE_NOTE_CLASSES = "min-w-0 wrap-break-word"
       LINE_CLASSES = "flex items-center ks-grid-gap-sm min-h-8"
       TRACK_CLASSES = "ks-timeline-track block w-0.5 self-stretch shrink-0"
       LINE_LABEL_CLASSES = "ks-meter-label text-xs"
@@ -104,11 +106,21 @@ module Keystone
         LINE_LABEL_CLASSES
       end
 
+      def changes(list)
+        safe_join(Array(list).map { |change| change_tag(change) })
+      end
+
       def last?(index)
         index == steps.size - 1
       end
 
       private
+
+      def change_tag(change)
+        tag.div(class: CHANGE_CLASSES, data: { step_flow_change: true }) do
+          tag.span(change[:note], class: CHANGE_NOTE_CLASSES, data: { step_flow_change_note: true })
+        end
+      end
 
       def check_state(step)
         raise ArgumentError, "Step #{step[:name].inspect} has unknown state #{step[:state].inspect}, expected one of #{STATE_TONES.keys.join(', ')}" unless STATE_TONES.key?(step[:state])

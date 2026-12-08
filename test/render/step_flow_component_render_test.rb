@@ -90,6 +90,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_includes page.at_css("details[data-step-flow-card] > summary [data-step-flow-caret]")&.[](:class).to_s.split, "group-open:rotate-180"
   end
 
+  def test_shows_the_note_of_a_timeline_change_placed_on_a_step_in_that_step
+    note = "You finished Client review 2 working days late, so every later date moved 2 working days"
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :late, changes: [ { note: note, days: 2 } ] } ]))
+
+    assert_equal note, page.at_css("[data-step-flow-card] [data-step-flow-change] [data-step-flow-change-note]")&.text
+  end
+
   private
 
   def date(step, label)
