@@ -170,6 +170,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal Keystone::Ui::ButtonRowComponent::ROW_CLASSES, page.at_css("[data-step-flow-action]")&.parent&.[](:class)
   end
 
+  def test_draws_a_steps_action_inside_its_card_in_a_horizontal_flow
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Plan sign-off", state: :in_progress, action: { label: "Sign", href: "/plans/1/sign" } } ], direction: :horizontal))
+
+    assert_equal "/plans/1/sign", page.at_css("[data-step-flow-card].sm\\:w-64 [data-step-flow-action]")&.[](:href)
+  end
+
   private
 
   def date(step, label)
