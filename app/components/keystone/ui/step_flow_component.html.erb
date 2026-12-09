@@ -12,6 +12,9 @@
           <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><%= type_label(step) %></span>
         <% end %>
         <%= render dates(step) %>
+        <% if step[:progress] %>
+          <div data-step-flow-progress><%= render progress(step) %></div>
+        <% end %>
         <% if step[:description] %>
           <span class="<%= note_classes %>" data-step-flow-description><%= step[:description] %></span>
         <% end %>

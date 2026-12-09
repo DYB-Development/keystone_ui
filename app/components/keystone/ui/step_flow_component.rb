@@ -138,6 +138,10 @@ module Keystone
         ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: done?(step) ? "Done" : "Expected now", value: second_date(step) } ], columns: :always)
       end
 
+      def progress(step)
+        ProgressComponent.new(value: step[:progress], max: 100, thin: true)
+      end
+
       def added_tag(step)
         BadgeComponent.new(label: step[:added], variant: :violet)
       end

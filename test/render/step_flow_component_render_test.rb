@@ -53,6 +53,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true, false ], page.css("[data-step-flow-card]").map { |card| card.css("dd").last.css(".ks-tone-warning").any? }
   end
 
+  def test_shows_a_thin_progress_bar_under_the_dates_of_a_step_given_how_far_along_it_is
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo", state: :in_progress, progress: 60 }, { name: "Launch", state: :to_come } ]))
+
+    assert_equal [ [ "width: 60%" ], [] ], page.css("[data-step-flow-card]").map { |card| card.css("dl + [data-step-flow-progress] .ks-progress-track.h-1 .ks-progress-bar").map { |bar| bar[:style] } }
+  end
+
   def test_shows_each_steps_actual_date
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
