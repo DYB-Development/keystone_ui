@@ -134,7 +134,7 @@ module Keystone
       end
 
       def dates(step)
-        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: done?(step) ? "Done" : "Expected now", value: step[:actual] } ], columns: true)
+        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: done?(step) ? "Done" : "Expected now", value: step[:actual] } ], columns: :always)
       end
 
       def added_tag(step)

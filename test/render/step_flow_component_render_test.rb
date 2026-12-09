@@ -41,6 +41,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ %w[Planned Done], [ "Planned", "Expected now" ], [ "Planned", "Expected now" ] ], page.css("[data-step-flow-step]").map { |step| step.css("dt").map { |term| term.text.strip } }
   end
 
+  def test_keeps_a_steps_two_dates_side_by_side_on_a_phone_screen
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ true ] * 3, page.css("[data-step-flow-card] dl").map { |dates| dates[:class].split.include?("grid-cols-2") }
+  end
+
   def test_shows_each_steps_actual_date
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
