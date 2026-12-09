@@ -18,6 +18,10 @@ All notable changes to this project will be documented in this file.
 - A vertical step flow centres its steps and lines in a column of a set maximum width.
 - A step flow draws each change on a step or a line in the danger colour, and a line's change sits before its track.
 - A step flow no longer shades a step owed outside the team, since its orange edge and type label tell it apart.
+- A step flow keeps a step's state badge whole on its type label line, cutting the type label short instead.
+- A step flow puts a change's days on their own line above its note, so the note takes the box's full width.
+- A horizontal step flow draws each line 14rem wide and holds a line's change to 12rem centred under its label, so its note does not wrap word by word.
+- A step flow draws an added step's edge as a rounded bar inside its dashed outline.
 
 ## [0.119.0] - 2026-12-08
 
