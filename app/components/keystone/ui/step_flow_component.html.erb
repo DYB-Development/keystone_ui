@@ -1,5 +1,28 @@
 <ol class="<%= flow_classes %>" data-step-flow<% if flow_controller %> data-controller="<%= flow_controller %>"<% end %>>
   <% steps.each_with_index do |step, index| %>
+    <% body = capture do %>
+      <%= tag.div class: body_classes(step), data: { step_flow_body: true, step_flow_details: done?(step) || nil, step_flow_details_target: ("panel" if done?(step)) } do %>
+        <% if done?(step) %>
+          <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+        <% end %>
+        <% if step[:added] %>
+          <span data-step-flow-added><%= render added_tag(step) %></span>
+        <% end %>
+        <% if step[:owed_by] %>
+          <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
+        <% end %>
+        <%= render dates(step) %>
+        <% if step[:description] %>
+          <span class="<%= note_classes %>" data-step-flow-description><%= step[:description] %></span>
+        <% end %>
+        <%= changes(step[:changes]) %>
+        <% if step[:waiting] %>
+          <span class="<%= note_classes %>" data-step-flow-waiting><%= step[:waiting] %></span>
+        <% elsif step[:action] %>
+          <%= render action_row do %><%= render action_button(step[:action]) %><% end %>
+        <% end %>
+      <% end %>
+    <% end %>
     <li class="<%= step_classes %>" data-step-flow-step<% if start?(step) %> data-step-flow-target="start"<% end %>>
       <div class="<%= card_classes(step) %>" data-step-flow-card <%= tag.attributes(card_data(step)) %>>
         <% if done?(step) %>
@@ -7,33 +30,17 @@
             <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
             <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
           </button>
+          <%= body %>
         <% else %>
-          <div class="<%= heading_classes %>">
-            <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
-            <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
-            <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+          <div class="<%= edge_classes(step) %>" data-step-flow-edge></div>
+          <div class="<%= card_content_classes %>">
+            <div class="<%= heading_classes %>">
+              <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
+              <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
+              <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
+            </div>
+            <%= body %>
           </div>
-        <% end %>
-        <%= tag.div class: body_classes(step), data: { step_flow_details: done?(step) || nil, step_flow_details_target: ("panel" if done?(step)) } do %>
-          <% if done?(step) %>
-            <span class="<%= state_classes(step) %>" data-step-flow-state><%= state_label(step) %></span>
-          <% end %>
-          <% if step[:added] %>
-            <span data-step-flow-added><%= render added_tag(step) %></span>
-          <% end %>
-          <% if step[:owed_by] %>
-            <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
-          <% end %>
-          <%= render dates(step) %>
-          <% if step[:description] %>
-            <span class="<%= note_classes %>" data-step-flow-description><%= step[:description] %></span>
-          <% end %>
-          <%= changes(step[:changes]) %>
-          <% if step[:waiting] %>
-            <span class="<%= note_classes %>" data-step-flow-waiting><%= step[:waiting] %></span>
-          <% elsif step[:action] %>
-            <%= render action_row do %><%= render action_button(step[:action]) %><% end %>
-          <% end %>
         <% end %>
       </div>
       <% unless last?(index) %>

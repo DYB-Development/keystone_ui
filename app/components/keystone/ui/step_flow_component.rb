@@ -6,7 +6,9 @@ module Keystone
       FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto sm:contain-inline-size" }.freeze
       DONE_CARD_ACTIONS = "mouseenter->step-flow-details#peek mouseleave->step-flow-details#leave focusin->step-flow-details#peek focusout->step-flow-details#blur click@window->step-flow-details#hide scroll@window->step-flow-details#close:capture"
       FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
-      CARD_CLASSES = "ks-panel ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
+      CARD_CLASSES = "ks-panel ks-panel-radius-md overflow-hidden flex flex-col"
+      CARD_CONTENT_CLASSES = "ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
+      EDGE_CLASSES = { team: "h-1 shrink-0 ks-fill-blue", owed: "h-1 shrink-0 ks-fill-orange" }.freeze
       DONE_CARD_CLASSES = "w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
       ADDED_CLASSES = "ks-panel-dashed"
@@ -62,6 +64,14 @@ module Keystone
         return DONE_CARD_CLASSES if done?(step)
 
         [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), (ADDED_CLASSES if step[:added]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+      end
+
+      def card_content_classes
+        CARD_CONTENT_CLASSES
+      end
+
+      def edge_classes(step)
+        EDGE_CLASSES.fetch(step[:owed_by] ? :owed : :team)
       end
 
       def card_data(step)

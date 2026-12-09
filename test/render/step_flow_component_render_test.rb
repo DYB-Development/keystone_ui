@@ -72,6 +72,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ false, true ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-shaded") }
   end
 
+  def test_draws_a_blue_top_edge_on_the_teams_own_steps_and_an_orange_one_on_steps_owed_outside_the_team
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress }, { name: "Client review", state: :to_come, owed_by: "Client" } ]))
+
+    assert_equal [ "ks-fill-blue", "ks-fill-orange" ], page.css("[data-step-flow-card] > [data-step-flow-edge]:first-child").map { |edge| edge[:class].split.grep(/\Aks-fill-/).first }
+  end
+
   def test_names_who_owes_a_step_owed_outside_the_team
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :to_come, owed_by: "Client" } ]))
 
@@ -179,7 +185,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   def test_draws_a_step_with_no_action_with_only_its_dates_in_its_body
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Launch", state: :to_come, planned: "Dec 15" } ]))
 
-    assert_equal 1, page.at_css("[data-step-flow-card] > div:last-child").element_children.size
+    assert_equal 1, page.at_css("[data-step-flow-card] [data-step-flow-body]").element_children.size
   end
 
   def test_shows_a_steps_description_under_its_dates
