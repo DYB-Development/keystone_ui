@@ -35,10 +35,16 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Dec 1", "Dec 8", "Dec 15" ], page.css("[data-step-flow-step]").map { |step| date(step, "Planned") }
   end
 
+  def test_labels_a_done_steps_second_date_done_and_every_other_steps_expected_now
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ %w[Planned Done], [ "Planned", "Expected now" ], [ "Planned", "Expected now" ] ], page.css("[data-step-flow-step]").map { |step| step.css("dt").map { |term| term.text.strip } }
+  end
+
   def test_shows_each_steps_actual_date
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal [ "Dec 1", "Dec 9", "Dec 16" ], page.css("[data-step-flow-step]").map { |step| date(step, "Actual") }
+    assert_equal [ "Dec 1", "Dec 9", "Dec 16" ], page.css("[data-step-flow-step]").map { |step| step.css("dd").last&.text&.strip }
   end
 
   def test_draws_each_states_badge_in_the_status_colour_the_library_uses_for_it
