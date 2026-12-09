@@ -47,6 +47,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 3, page.css("[data-step-flow-card] dl").map { |dates| dates[:class].split.include?("grid-cols-2") }
   end
 
+  def test_draws_an_expected_date_in_the_warning_colour_only_when_it_differs_from_the_planned_date
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo", state: :to_come, planned: "Dec 8", actual: "Dec 9" }, { name: "Launch", state: :to_come, planned: "Dec 15", actual: "Dec 15" } ]))
+
+    assert_equal [ true, false ], page.css("[data-step-flow-card]").map { |card| card.css("dd").last.css(".ks-tone-warning").any? }
+  end
+
   def test_shows_each_steps_actual_date
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 

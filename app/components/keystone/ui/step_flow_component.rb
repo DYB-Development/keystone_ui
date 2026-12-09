@@ -21,6 +21,7 @@ module Keystone
       DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta ks-info-popup hidden not-[.hidden]:flex flex-col ks-grid-gap-sm z-30 w-64"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       NOTE_CLASSES = "ks-tone-muted text-xs"
+      MOVED_DATE_CLASSES = "ks-tone-warning"
       NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = "ml-auto shrink-0"
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info, changes_requested: :warning }.freeze
@@ -134,7 +135,7 @@ module Keystone
       end
 
       def dates(step)
-        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: done?(step) ? "Done" : "Expected now", value: step[:actual] } ], columns: :always)
+        ValueListComponent.new(rows: [ { label: "Planned", value: step[:planned] || step[:unplanned] }, { label: done?(step) ? "Done" : "Expected now", value: second_date(step) } ], columns: :always)
       end
 
       def added_tag(step)
@@ -178,6 +179,16 @@ module Keystone
       end
 
       private
+
+      def second_date(step)
+        return step[:actual] unless moved?(step)
+
+        tag.span(step[:actual], class: MOVED_DATE_CLASSES)
+      end
+
+      def moved?(step)
+        !done?(step) && step[:planned] && step[:actual] && step[:planned] != step[:actual]
+      end
 
       def owner(step)
         step[:owed_by] ? :owed : :team
