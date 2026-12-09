@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.120.0] - 2026-12-09
+
 ### Added
 - A step flow's step takes `type_label:`, such as `"Deliverable"`, shown above its name with a swatch in its edge colour, and a step owed outside the team with no `type_label:` shows `Owed by` and who owes it there.
 - A step flow's step takes `progress:`, a whole percent, shown as a thin progress bar under its dates.
