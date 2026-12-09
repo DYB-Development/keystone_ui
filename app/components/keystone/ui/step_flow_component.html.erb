@@ -50,13 +50,16 @@
       </div>
       <% unless last?(index) %>
         <div class="<%= line_classes %>" data-step-flow-line>
-          <span class="<%= track_classes %>" data-step-flow-track></span>
-          <div class="<%= line_body_classes %>">
+          <div class="<%= rule_classes %>" data-step-flow-rule>
+            <span class="<%= track_classes %>" data-step-flow-track></span>
             <% if line_label(step) %>
               <span class="<%= line_label_classes %>" data-step-flow-line-label><%= line_label(step) %></span>
+              <span class="<%= track_classes %>" data-step-flow-track></span>
             <% end %>
-            <%= changes(step[:line_changes]) %>
           </div>
+          <% if step[:line_changes].present? %>
+            <div class="<%= line_changes_classes %>"><%= changes(step[:line_changes]) %></div>
+          <% end %>
         </div>
       <% end %>
     </li>

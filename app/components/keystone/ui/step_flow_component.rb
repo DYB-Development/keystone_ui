@@ -31,10 +31,11 @@ module Keystone
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
       STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-center" }.freeze
-      LINE_CLASSES = { vertical: "flex ks-grid-gap-sm min-h-8", horizontal: "flex ks-grid-gap-sm min-h-8 sm:flex-col sm:justify-center sm:w-40 sm:shrink-0" }.freeze
-      LINE_BODY_CLASSES = { vertical: "flex flex-col justify-center ks-grid-gap-sm min-w-0", horizontal: "flex flex-col justify-center ks-grid-gap-sm min-w-0 sm:items-center sm:text-center" }.freeze
-      TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 self-stretch shrink-0", horizontal: "ks-timeline-track block w-0.5 self-stretch shrink-0 sm:h-0.5 sm:w-full sm:self-auto" }.freeze
-      LINE_LABEL_CLASSES = "ks-meter-label text-xs"
+      LINE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm w-full", horizontal: "flex flex-col items-center ks-grid-gap-sm w-full sm:grid sm:grid-rows-[1fr_auto_1fr] sm:items-stretch sm:w-40 sm:shrink-0 sm:self-stretch" }.freeze
+      RULE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm min-h-16", horizontal: "flex flex-col items-center ks-grid-gap-sm min-h-16 sm:row-start-2 sm:flex-row sm:min-h-0" }.freeze
+      TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 flex-1 min-h-3", horizontal: "ks-timeline-track block w-0.5 flex-1 min-h-3 sm:h-0.5 sm:w-auto sm:min-h-0 sm:min-w-3" }.freeze
+      LINE_CHANGES_CLASSES = { vertical: "flex flex-col ks-grid-gap-sm w-full", horizontal: "flex flex-col ks-grid-gap-sm w-full sm:row-start-3" }.freeze
+      LINE_LABEL_CLASSES = "ks-meter-label mb-0 text-xs text-center"
 
       attr_reader :steps
 
@@ -168,8 +169,12 @@ module Keystone
         TRACK_CLASSES.fetch(@direction)
       end
 
-      def line_body_classes
-        LINE_BODY_CLASSES.fetch(@direction)
+      def rule_classes
+        RULE_CLASSES.fetch(@direction)
+      end
+
+      def line_changes_classes
+        LINE_CHANGES_CLASSES.fetch(@direction)
       end
 
       def line_label(step)

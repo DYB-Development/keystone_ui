@@ -127,6 +127,15 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "button", "div", "div" ], page.css("[data-step-flow-card] > :first-child").map(&:name)
   end
 
+  def test_centres_a_lines_label_on_the_line_between_two_lengths_of_track_in_either_direction
+    parts = %i[vertical horizontal].map do |direction|
+      page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress, line_label: "5 working days" }, { name: "Launch", state: :to_come } ], direction: direction))
+      page.at_css("[data-step-flow-rule]")&.element_children&.map { |part| part.keys.grep(/\Adata-step-flow-/).first }
+    end
+
+    assert_equal [ %w[data-step-flow-track data-step-flow-line-label data-step-flow-track] ] * 2, parts
+  end
+
   def test_shows_the_note_of_a_timeline_change_placed_on_a_step_in_that_step
     note = "You finished Client review 2 working days late, so every later date moved 2 working days"
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :late, changes: [ { note: note, days: 2 } ] } ]))
@@ -156,7 +165,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   def test_draws_a_horizontal_flows_lines_sideways_from_sm_up
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
 
-    assert_equal [ [ "sm:h-0.5", "sm:w-full" ] ] * 2, page.css("[data-step-flow-track]").map { |track| track[:class].split & [ "sm:h-0.5", "sm:w-full" ] }
+    assert_equal [ [ "sm:flex-row" ] ] * 2 + [ [ "sm:h-0.5" ] ] * 2, page.css("[data-step-flow-rule]").map { |rule| rule[:class].split & [ "sm:flex-row" ] } + page.css("[data-step-flow-track]").map { |track| track[:class].split & [ "sm:h-0.5" ] }
   end
 
   def test_holds_each_step_that_is_not_done_of_a_horizontal_flow_to_one_width_from_sm_up
