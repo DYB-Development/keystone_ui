@@ -6,6 +6,7 @@ module Keystone
       ALIGN_CLASSES = { start: nil, end: "ks-value-list-end" }.freeze
       RIGHT_MARK_CLASSES = "ks-tone-success inline size-5 align-text-bottom"
       COLUMNS_CLASSES = "grid grid-cols-1 sm:grid-cols-2 ks-grid-gap-sm"
+      ALWAYS_COLUMNS_CLASSES = "grid grid-cols-2 ks-grid-gap-sm"
       PAIR_CLASSES = "flex flex-col min-w-0"
       PAIR_LABEL_CLASSES = "ks-value-list-label basis-auto text-xs"
       CAPS_LABEL_CLASSES = "ks-label-caps"
@@ -26,7 +27,13 @@ module Keystone
       end
 
       def classes
-        [ "ks-value-list", ALIGN_CLASSES.fetch(@align), (COLUMNS_CLASSES if @columns), (COMPACT_CLASSES if @compact) ].compact.join(" ")
+        [ "ks-value-list", ALIGN_CLASSES.fetch(@align), columns_classes, (COMPACT_CLASSES if @compact) ].compact.join(" ")
+      end
+
+      def columns_classes
+        return unless @columns
+
+        @columns == :always ? ALWAYS_COLUMNS_CLASSES : COLUMNS_CLASSES
       end
 
       def shown_value(row)

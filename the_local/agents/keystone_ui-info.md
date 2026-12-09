@@ -100,43 +100,58 @@ One decision: is keystone_ui set up in the app?
   table's current row and announced to screen readers as the current item.
 - **Step flows.** A step flow shows a plan's steps in order, each joined to the
   next by a line. A step has a name, a state, a planned date and an actual
-  date, which it shows as written. A step with no planned date can carry text
-  shown in its place, such as "Not planned". Its state is one of six: done, to
-  come, late, over estimate, in progress and changes requested, drawn as a
-  status dot and a word in the success, neutral, danger, warning, info and
-  warning tones. Any other state raises
-  `ArgumentError` naming the step and the state. A step that is not done is a
-  card with its dot, name and state above its dates. A done step is drawn
-  compact, as a button holding its dot and its name alone, only as wide as
-  those two in either direction. Its state, dates, date changes and action
-  open in a panel placed over the page just under that button, so the panel is
-  never cut off by the flow or a row that scrolls. The panel opens while the
-  pointer is over the step or keyboard focus is on it, and a tap or click keeps
-  it open until a second tap, a click elsewhere, focus moving away, or any
-  scroll of the page closes it. This is done by a Stimulus controller the gem
-  ships. A step can be owed by someone,
-  which adds an "Owed by" line to any step and shades the card of a step that
-  is not done. A step can list date changes, each a note and the number of
-  days the date moved, signed, such as `+3 days`, shown in the warning style.
-  A step can carry a short description, shown in small muted text right after
-  its dates. A step can be marked added, for a step that was not in the
-  original plan, with a short note: its card is drawn with a dashed violet
-  outline and the note is shown first in the card as a violet badge, the same
-  in either direction, wrapping inside the card on a phone.
+  date, which it shows as written under the labels "Planned" and "Expected
+  now", or "Planned" and "Done" for a done step. A step with no planned date
+  can carry text shown in its place, such as "Not planned". When a step that
+  is not done has an actual date different from its planned one, the actual
+  date is drawn in the warning tone. Its state is one of six: done, to come,
+  late, over estimate, in progress and changes requested, drawn as a badge in
+  the success, neutral, danger, warning, info and warning tones. Any other
+  state raises `ArgumentError` naming the step and the state.
+  A step that is not done is a card with a coloured strip along its top edge:
+  blue for the team's own steps and orange for a step owed by someone outside
+  the team. Its first line holds a type label, a small square in the strip's
+  colour followed by the step's type, or "Owed by" and who owes it when no
+  type is given, with the state badge at the right end. The badge is always
+  shown whole, and a type label too long for the line is cut off with an
+  ellipsis. The name sits under that line and the dates under the name. A step
+  with neither a type nor an owner shows no type label.
+  A done step is drawn compact, as a green badge-style button holding a check
+  mark, which screen readers read as "Done", and its name, only as wide as
+  those two in either direction. Its state, type label, dates, progress,
+  description, date changes and action open in a panel placed over the page
+  just under that button, so the panel is never cut off by the flow or a row
+  that scrolls. The panel opens while the pointer is over the step or keyboard
+  focus is on it, and a tap or click keeps it open until a second tap, a click
+  elsewhere, focus moving away, or any scroll of the page closes it. This is
+  done by a Stimulus controller the gem ships.
+  A step can carry a progress percentage, drawn as a thin bar after its dates,
+  and a short description, shown in small muted text after the dates and the
+  bar. A step can list date changes, each a note and the number of days the
+  date moved, signed, such as `+3 days`, shown in the danger style with the
+  days in a badge on their own line above the note, so the note takes the
+  box's full width. A step can be marked added, for a step that was not in the
+  original plan, with a short note: a card that is not done is drawn with a
+  dashed violet outline, its coloured strip becomes a rounded bar inside that
+  outline, and the note is shown first in the card or panel as a violet badge.
   A step can carry one action, a label and an address, drawn as a link button
   under its dates and changes, secondary by default or primary when marked so,
   and at least a phone's tap height on a phone. A step can instead carry a
   waiting note, such as who it waits on, shown in small muted text in the
   action's place, and a step with both shows the note and not the action. A
-  done step's action or note sits in its opened panel, and a step with neither
-  shows only its dates and changes.
-  The line after a step can carry a short label and its own date changes, and
-  the line after a done step shows no label. A step flow runs top to bottom by
-  default. It can run sideways instead: from `sm:` up each card that is not
-  done has one fixed width, every step sits centred on the line between it and
-  the next, the row scrolls sideways when it is wider than the page, and on
-  load the row scrolls so the first step that is not done starts at its left
-  edge. On a phone a sideways flow runs top to bottom.
+  done step's action or note sits in its opened panel.
+  The line after a step can carry its own date changes, drawn before the line,
+  and a short label, drawn centred on the line between two lengths of it. The
+  line after a done step shows no label. A step flow runs top to bottom by
+  default, its steps and lines centred in a column of a set maximum width. It
+  can run sideways instead: from `sm:` up each card that is not done has one
+  fixed width, every step and line shares one centre line, each line has
+  one fixed width, a line's date changes sit under it so they move no step,
+  held to a centred width under its label so a note does not wrap word by
+  word, the row scrolls sideways when it
+  is wider than the page, and on load the row scrolls so the first step that
+  is not done starts at its left edge. On a phone a sideways flow runs top to
+  bottom.
 - **Tab rows.** A tab switcher's tabs are either labels switched in the
   browser or links to addresses, with the chosen link drawn as the current
   tab. Label tabs can each hold a panel on the same page, and choosing a tab

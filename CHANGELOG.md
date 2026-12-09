@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- A step flow's step takes `type_label:`, such as `"Deliverable"`, shown above its name with a swatch in its edge colour, and a step owed outside the team with no `type_label:` shows `Owed by` and who owes it there.
+- A step flow's step takes `progress:`, a whole percent, shown as a thin progress bar under its dates.
+- `ui_value_list(columns: :always)` keeps its pairs in two columns on a phone too.
+
+### Fixed
+- A step flow draws each step that is not done as a card with a 4px top edge, blue for the team's own steps and orange for a step owed outside the team.
+- A step flow shows a step's state as a badge in its state's colour, at the right of the type label line, and draws no status dot on a step that is not done.
+- A step flow labels a step's second date `Expected now`, or `Done` for a done step, beside its planned date at every width, and draws an expected date that differs from the planned date in the warning colour.
+- A step flow draws a done step as a pill in the success colour holding a filled check mark and its name.
+- A horizontal step flow puts every step and line on one centre line, with each line the same width and its label centred on it between two lengths of track.
+- A vertical step flow centres its steps and lines in a column of a set maximum width.
+- A step flow draws each change on a step or a line in the danger colour, and a line's change sits before its track.
+- A step flow no longer shades a step owed outside the team, since its orange edge and type label tell it apart.
+- A step flow keeps a step's state badge whole on its type label line, cutting the type label short instead.
+- A step flow puts a change's days on their own line above its note, so the note takes the box's full width.
+- A horizontal step flow draws each line 14rem wide and holds a line's change to 12rem centred under its label, so its note does not wrap word by word.
+- A step flow draws an added step's edge as a rounded bar inside its dashed outline.
+
 ## [0.119.0] - 2026-12-08
 
 ### Added
