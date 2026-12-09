@@ -389,6 +389,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ "sm:grid-rows-[1fr_auto_1fr]", "sm:self-stretch" ], [ "sm:row-start-2" ] ], [ line[:class].split & [ "sm:grid-rows-[1fr_auto_1fr]", "sm:self-stretch" ], line.at_css("[data-step-flow-rule]")[:class].split & [ "sm:row-start-2" ] ]
   end
 
+  def test_holds_a_horizontal_lines_change_to_a_centred_width_under_its_label_from_sm_up_so_its_note_does_not_wrap_word_by_word
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress, line_label: "3 working days", line_changes: [ { note: "Holiday added", days: 1 } ] }, { name: "Launch", state: :to_come } ], direction: :horizontal))
+    line = page.at_css("[data-step-flow-line]")
+
+    assert_equal [ [ "sm:w-56" ], [ "sm:w-48", "sm:justify-self-center" ] ], [ line[:class].split & [ "sm:w-56" ], line.at_css("[data-step-flow-change]").parent[:class].split & [ "sm:w-48", "sm:justify-self-center" ] ]
+  end
+
   def test_centres_a_vertical_flows_steps_and_lines_in_a_column_of_a_set_maximum_width
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 

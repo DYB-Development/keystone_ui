@@ -30,10 +30,10 @@ module Keystone
       CHANGE_NOTE_CLASSES = "min-w-0 max-w-full wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
       STEP_CLASSES = { vertical: "flex flex-col items-center w-full max-w-xl", horizontal: "flex flex-col items-center w-full max-w-xl sm:w-auto sm:max-w-none sm:flex-row" }.freeze
-      LINE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm w-full", horizontal: "flex flex-col items-center ks-grid-gap-sm w-full sm:grid sm:grid-rows-[1fr_auto_1fr] sm:items-stretch sm:w-40 sm:shrink-0 sm:self-stretch" }.freeze
+      LINE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm w-full", horizontal: "flex flex-col items-center ks-grid-gap-sm w-full sm:grid sm:grid-rows-[1fr_auto_1fr] sm:items-stretch sm:w-56 sm:shrink-0 sm:self-stretch" }.freeze
       RULE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm min-h-16", horizontal: "flex flex-col items-center ks-grid-gap-sm min-h-16 sm:row-start-2 sm:flex-row sm:min-h-0" }.freeze
       TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 flex-1 min-h-3", horizontal: "ks-timeline-track block w-0.5 flex-1 min-h-3 sm:h-0.5 sm:w-auto sm:min-h-0 sm:min-w-3" }.freeze
-      LINE_CHANGES_CLASSES = { vertical: "flex flex-col ks-grid-gap-sm w-full", horizontal: "flex flex-col ks-grid-gap-sm w-full sm:row-start-3" }.freeze
+      LINE_CHANGES_CLASSES = { vertical: "flex flex-col ks-grid-gap-sm w-full", horizontal: "flex flex-col ks-grid-gap-sm w-full sm:row-start-3 sm:w-48 sm:justify-self-center" }.freeze
       LINE_LABEL_CLASSES = "ks-meter-label mb-0 text-xs text-center"
 
       attr_reader :steps
