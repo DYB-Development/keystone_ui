@@ -1227,8 +1227,11 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
       state, so map the app's own statuses onto these six before rendering.
       Ask the developer which of their statuses maps to which state.
     - A step that is not done is a card with a thin coloured strip along its
-      top edge. Under the strip, one line holds the type label at the left and
-      the state badge at the right, wrapping on a narrow card. The name comes
+      top edge. On a step given `added:` the strip is a rounded bar inside the
+      card's dashed border, above the type label, rather than along the edge.
+      Under the strip, one line holds the type label at the left and the state
+      badge at the right. The badge is always shown whole on one line, and a
+      type label too long for the space left ends in an ellipsis. The name comes
       next, in the card title style, then the details in this order: the
       `added:` tag, the dates, the progress bar, the `description:`, the
       `changes:`, then the `waiting:` note or the `action:` button.
@@ -1283,9 +1286,10 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
       given both `waiting:` and `action:` shows only `waiting:`. Ask the
       developer which steps wait on another and what the note says.
     - `changes:` is `[{ note:, days: }, ...]`, each drawn in the card as an
-      error box of the note and a danger badge of the days moved, written
-      with a sign, such as `+3 days`, `-1 day` or `+0 days`. Pass `days:` as
-      a whole number.
+      error box holding a danger badge of the days moved on its own line,
+      written with a sign, such as `+3 days`, `-1 day` or `+0 days`, and the
+      note under it across the box's full width. Pass `days:` as a whole
+      number.
     - `action:` is `{ label:, href:, primary: false }` and draws one button
       linking to `href:` with `label:` on it, last in the details.
       `primary: true` draws it as a primary button, and with `primary:` false
@@ -1308,9 +1312,10 @@ two exceptions: `ui_page`'s `padding:` treats any value other than `:none` as
       wide, and a line's changes above its line. `direction: :horizontal`
       does the same below `sm:`. From `sm:` up it sets the steps in a row,
       each card 16rem wide, each done step as wide as its pill and each line
-      10rem wide, with the row scrolling sideways when it is wider than the
+      14rem wide, with the row scrolling sideways when it is wider than the
       page. Each line there runs across the middle of the step before it, and
-      its changes sit under the line, so changes never move a step. When the
+      its changes sit under the line in a centred box 12rem wide, so changes
+      never move a step and a change's note does not wrap word by word. When the
       row connects, it scrolls so the first step that is not done starts at
       its left edge, and a flow whose steps are all done starts at the
       beginning. That scroll also needs the gem's Stimulus controllers
