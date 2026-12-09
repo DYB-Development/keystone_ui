@@ -20,7 +20,6 @@ module Keystone
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
       DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta ks-info-popup hidden not-[.hidden]:flex flex-col ks-grid-gap-sm z-30 w-64"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
-      OWED_BY_CLASSES = "ks-tone-muted text-xs"
       NOTE_CLASSES = "ks-tone-muted text-xs"
       NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = "ml-auto shrink-0"
@@ -112,10 +111,6 @@ module Keystone
 
       def name_classes
         NAME_CLASSES
-      end
-
-      def owed_by_classes
-        OWED_BY_CLASSES
       end
 
       def note_classes

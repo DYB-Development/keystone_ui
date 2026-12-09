@@ -8,8 +8,8 @@
         <% if step[:added] %>
           <span data-step-flow-added><%= render added_tag(step) %></span>
         <% end %>
-        <% if step[:owed_by] %>
-          <span class="<%= owed_by_classes %>" data-step-flow-owed-by>Owed by <%= step[:owed_by] %></span>
+        <% if done?(step) && type_label(step) %>
+          <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><%= type_label(step) %></span>
         <% end %>
         <%= render dates(step) %>
         <% if step[:description] %>

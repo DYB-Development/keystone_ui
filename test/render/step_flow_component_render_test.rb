@@ -85,10 +85,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Deliverable", true, true ], [ type&.text&.strip, type&.parent&.css("> [data-step-flow-state]")&.any?, type&.parent&.next_element&.key?("data-step-flow-name") ]
   end
 
-  def test_names_who_owes_a_step_owed_outside_the_team
+  def test_names_who_owes_a_step_owed_outside_the_team_once
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :to_come, owed_by: "Client" } ]))
 
-    assert_equal "Owed by Client", page.at_css("[data-step-flow-owed-by]")&.text
+    assert_equal [ "Owed by Client" ], page.css("[data-step-flow-card]").text.scan("Owed by Client")
   end
 
   def test_shows_a_label_on_the_line_from_a_step_to_the_next
