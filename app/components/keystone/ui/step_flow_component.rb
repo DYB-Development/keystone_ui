@@ -9,6 +9,7 @@ module Keystone
       CARD_CLASSES = "ks-panel ks-panel-radius-md overflow-hidden flex flex-col"
       CARD_CONTENT_CLASSES = "ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       EDGE_CLASSES = { team: "h-1 shrink-0 ks-fill-blue", owed: "h-1 shrink-0 ks-fill-orange" }.freeze
+      ADDED_EDGE_CLASSES = { team: "h-1 shrink-0 ks-progress-bar ks-fill-blue", owed: "h-1 shrink-0 ks-progress-bar ks-fill-orange" }.freeze
       DONE_CARD_CLASSES = "w-fit shrink-0"
       ADDED_CLASSES = "ks-panel-dashed"
       TYPE_CLASSES = "flex items-center ks-grid-gap-sm min-w-0 ks-tone-muted text-xs"
@@ -76,7 +77,11 @@ module Keystone
       end
 
       def edge_classes(step)
-        EDGE_CLASSES.fetch(owner(step))
+        (step[:added] ? ADDED_EDGE_CLASSES : EDGE_CLASSES).fetch(owner(step))
+      end
+
+      def edge_on_card?(step)
+        !step[:added]
       end
 
       def type_label(step)

@@ -109,6 +109,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Deliverable", true, true ], [ type&.text&.strip, type&.parent&.css("> [data-step-flow-state]")&.any?, type&.parent&.next_element&.key?("data-step-flow-name") ]
   end
 
+  def test_draws_an_added_steps_top_edge_as_a_rounded_bar_inside_its_dashed_outline_and_other_steps_edge_along_the_card_top
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress }, { name: "Re-plan", state: :to_come, owed_by: "Client", added: "Added Feb 24" } ]))
+
+    assert_equal [ [ true, false ], [ false, true ] ], page.css("[data-step-flow-card]").map { |card| edge = card.at_css("[data-step-flow-edge]"); [ edge.parent == card, edge[:class].split.include?("ks-progress-bar") ] }
+  end
+
   def test_names_who_owes_a_step_owed_outside_the_team_once
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :to_come, owed_by: "Client" } ]))
 

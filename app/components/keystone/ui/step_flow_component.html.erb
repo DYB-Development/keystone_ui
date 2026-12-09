@@ -35,8 +35,13 @@
           </button>
           <%= body %>
         <% else %>
-          <div class="<%= edge_classes(step) %>" data-step-flow-edge></div>
+          <% if edge_on_card?(step) %>
+            <div class="<%= edge_classes(step) %>" data-step-flow-edge></div>
+          <% end %>
           <div class="<%= card_content_classes %>">
+            <% unless edge_on_card?(step) %>
+              <div class="<%= edge_classes(step) %>" data-step-flow-edge></div>
+            <% end %>
             <div class="<%= heading_classes %>">
               <% if type_label(step) %>
                 <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><span class="<%= type_text_classes %>" data-step-flow-type-text><%= type_label(step) %></span></span>
