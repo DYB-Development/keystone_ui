@@ -283,6 +283,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal %w[data-step-flow-node data-step-flow-name], page.at_css("[data-step-flow-card] > button").element_children.map { |part| part.keys.grep(/\Adata-step-flow/).first }
   end
 
+  def test_draws_a_done_step_as_a_success_pill_holding_a_filled_check_mark_and_its_name
+    button = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ])).at_css("[data-step-flow-card] > button")
+
+    assert_equal [ true, true, true ], [ (button[:class].split & %w[ks-badge ks-badge-success]).size == 2, button.css("[data-step-flow-node].ks-status-icon.ks-status-icon-pass svg").any?, button.css(".ks-status-dot").empty? ]
+  end
+
   def test_keeps_a_done_steps_details_beside_its_button
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 

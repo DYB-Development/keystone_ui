@@ -16,13 +16,15 @@ module Keystone
       SWATCH_CLASSES = { team: "size-2.5 shrink-0 ks-fill-blue", owed: "size-2.5 shrink-0 ks-fill-orange" }.freeze
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
-      SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
+      SUMMARY_CLASSES = "ks-badge ks-badge-success ks-grid-gap-sm min-h-8 cursor-pointer text-left"
+      CHECK_CLASSES = "ks-status-icon ks-status-icon-pass inline-flex items-center justify-center shrink-0 size-5"
+      CHECK_MARK_CLASSES = "size-3"
+      DONE_NAME_CLASSES = "min-w-0 wrap-break-word"
       BODY_CLASSES = "flex flex-col ks-grid-gap-sm"
       DONE_BODY_CLASSES = "ks-panel ks-panel-padding-sm ks-card-meta ks-info-popup hidden not-[.hidden]:flex flex-col ks-grid-gap-sm z-30 w-64"
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       NOTE_CLASSES = "ks-tone-muted text-xs"
       MOVED_DATE_CLASSES = "ks-tone-warning"
-      NODE_CLASSES = "flex shrink-0"
       STATE_CLASSES = "ml-auto shrink-0"
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info, changes_requested: :warning }.freeze
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
@@ -106,10 +108,6 @@ module Keystone
         done?(step) ? DONE_BODY_CLASSES : BODY_CLASSES
       end
 
-      def node_classes
-        NODE_CLASSES
-      end
-
       def name_classes
         NAME_CLASSES
       end
@@ -130,8 +128,16 @@ module Keystone
         step[:state].to_s.humanize
       end
 
-      def node(step)
-        StatusDotComponent.new(state: STATE_TONES[step[:state]], label: state_label(step))
+      def check_classes
+        CHECK_CLASSES
+      end
+
+      def check_mark_classes
+        CHECK_MARK_CLASSES
+      end
+
+      def done_name_classes
+        DONE_NAME_CLASSES
       end
 
       def dates(step)
