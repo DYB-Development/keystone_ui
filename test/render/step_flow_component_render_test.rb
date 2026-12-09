@@ -90,10 +90,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_match(/paused/, error.message)
   end
 
-  def test_draws_a_step_owed_by_someone_outside_the_team_in_the_shaded_tone_and_the_teams_own_steps_without_it
+  def test_draws_a_step_owed_by_someone_outside_the_team_unshaded_since_its_edge_and_type_label_tell_it_apart
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :done }, { name: "Client review", state: :to_come, owed_by: "Client" } ]))
 
-    assert_equal [ false, true ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-shaded") }
+    assert_equal [ false, false ], page.css("[data-step-flow-card]").map { |card| card[:class].split.include?("ks-panel-shaded") }
   end
 
   def test_draws_a_blue_top_edge_on_the_teams_own_steps_and_an_orange_one_on_steps_owed_outside_the_team

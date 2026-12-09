@@ -10,7 +10,6 @@ module Keystone
       CARD_CONTENT_CLASSES = "ks-panel-padding-sm flex flex-col ks-grid-gap-sm"
       EDGE_CLASSES = { team: "h-1 shrink-0 ks-fill-blue", owed: "h-1 shrink-0 ks-fill-orange" }.freeze
       DONE_CARD_CLASSES = "w-fit shrink-0"
-      OWED_CLASSES = "ks-panel-shaded"
       ADDED_CLASSES = "ks-panel-dashed"
       TYPE_CLASSES = "flex items-center ks-grid-gap-sm min-w-0 ks-tone-muted text-xs"
       SWATCH_CLASSES = { team: "size-2.5 shrink-0 ks-fill-blue", owed: "size-2.5 shrink-0 ks-fill-orange" }.freeze
@@ -68,7 +67,7 @@ module Keystone
       def card_classes(step)
         return DONE_CARD_CLASSES if done?(step)
 
-        [ CARD_CLASSES, (OWED_CLASSES if step[:owed_by]), (ADDED_CLASSES if step[:added]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
+        [ CARD_CLASSES, (ADDED_CLASSES if step[:added]), CARD_WIDTH_CLASSES.fetch(@direction) ].compact.join(" ")
       end
 
       def card_content_classes
