@@ -370,6 +370,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "sm:overflow-x-auto", "sm:contain-inline-size" ], page.at_css("[data-step-flow]")[:class].split & [ "sm:overflow-x-auto", "sm:contain-inline-size" ]
   end
 
+  def test_runs_a_horizontal_flows_line_through_the_middle_row_of_its_step_from_sm_up_so_a_change_under_it_moves_no_step
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress, line_changes: [ { note: "Holiday added", days: 1 } ] }, { name: "Launch", state: :to_come } ], direction: :horizontal))
+    line = page.at_css("[data-step-flow-line]")
+
+    assert_equal [ [ "sm:grid-rows-[1fr_auto_1fr]", "sm:self-stretch" ], [ "sm:row-start-2" ] ], [ line[:class].split & [ "sm:grid-rows-[1fr_auto_1fr]", "sm:self-stretch" ], line.at_css("[data-step-flow-rule]")[:class].split & [ "sm:row-start-2" ] ]
+  end
+
   def test_centres_a_horizontal_flows_steps_on_the_line_between_them_from_sm_up
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
 
