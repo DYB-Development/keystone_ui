@@ -149,6 +149,12 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ "ks-alert-error", "ks-badge-danger" ] ] * 2, page.css("[data-step-flow-change]").map { |change| change[:class].split.grep(/\Aks-alert-/) + change.css(".ks-badge").map { |badge| badge[:class].split.last } }
   end
 
+  def test_puts_a_changes_days_on_their_own_line_above_its_note_so_the_note_keeps_the_boxs_full_width
+    change = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :late, changes: [ { note: "Late", days: 2 } ] } ])).at_css("[data-step-flow-change]")
+
+    assert_equal [ [ "data-step-flow-change-days", "data-step-flow-change-note" ], true ], [ change.element_children.map { |part| part.keys.grep(/\Adata-step-flow-change-/).first }, change[:class].split.include?("flex-col") ]
+  end
+
   def test_shows_how_many_days_each_timeline_change_moved_the_timeline_with_its_direction
     changes = [ { note: "Late", days: 2 }, { note: "Early", days: -1 } ]
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :late, changes: changes } ]))

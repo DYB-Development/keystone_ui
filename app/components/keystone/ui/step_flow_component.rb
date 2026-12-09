@@ -26,8 +26,8 @@ module Keystone
       MOVED_DATE_CLASSES = "ks-tone-warning"
       STATE_CLASSES = "ml-auto shrink-0"
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info, changes_requested: :warning }.freeze
-      CHANGE_CLASSES = "ks-alert ks-alert-error flex flex-wrap items-start ks-grid-gap-sm text-sm"
-      CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
+      CHANGE_CLASSES = "ks-alert ks-alert-error flex flex-col items-start ks-grid-gap-sm text-sm"
+      CHANGE_NOTE_CLASSES = "min-w-0 max-w-full wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
       STEP_CLASSES = { vertical: "flex flex-col items-center w-full max-w-xl", horizontal: "flex flex-col items-center w-full max-w-xl sm:w-auto sm:max-w-none sm:flex-row" }.freeze
       LINE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm w-full", horizontal: "flex flex-col items-center ks-grid-gap-sm w-full sm:grid sm:grid-rows-[1fr_auto_1fr] sm:items-stretch sm:w-40 sm:shrink-0 sm:self-stretch" }.freeze
@@ -211,8 +211,8 @@ module Keystone
       def change_tag(change)
         tag.div(class: CHANGE_CLASSES, data: { step_flow_change: true }) do
           safe_join([
-            tag.span(change[:note], class: CHANGE_NOTE_CLASSES, data: { step_flow_change_note: true }),
-            tag.span(render(BadgeComponent.new(label: moved_days(change[:days]), variant: :danger)), class: CHANGE_DAYS_CLASSES, data: { step_flow_change_days: true })
+            tag.span(render(BadgeComponent.new(label: moved_days(change[:days]), variant: :danger)), class: CHANGE_DAYS_CLASSES, data: { step_flow_change_days: true }),
+            tag.span(change[:note], class: CHANGE_NOTE_CLASSES, data: { step_flow_change_note: true })
           ])
         end
       end
