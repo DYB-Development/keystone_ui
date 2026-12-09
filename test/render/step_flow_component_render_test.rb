@@ -11,10 +11,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     ]
   end
 
-  def test_draws_each_step_as_a_node
+  def test_draws_a_status_dot_on_no_step_that_is_not_done_since_its_badge_names_its_state
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal 3, page.css("[data-step-flow-step] [data-step-flow-node]").size
+    assert_equal [ 0, 0 ], page.css("[data-step-flow-card]").drop(1).map { |card| card.css(".ks-status-dot").size }
   end
 
   def test_draws_a_line_from_each_step_to_the_next_and_none_after_the_last
@@ -41,11 +41,11 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "Dec 1", "Dec 9", "Dec 16" ], page.css("[data-step-flow-step]").map { |step| date(step, "Actual") }
   end
 
-  def test_draws_each_states_node_in_the_status_colour_the_library_uses_for_it
+  def test_draws_each_states_badge_in_the_status_colour_the_library_uses_for_it
     states = %i[done to_come late over_estimate in_progress]
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: states.map { |state| { name: state.to_s, state: state } }))
 
-    assert_equal %w[success neutral danger warning info], page.css("[data-step-flow-node] .ks-status-dot").map { |dot| dot[:class].split.last.delete_prefix("ks-status-dot-") }
+    assert_equal %w[success neutral danger warning info], page.css("[data-step-flow-state] .ks-badge").map { |badge| badge[:class].split.last.delete_prefix("ks-badge-") }
   end
 
   def test_names_each_steps_state_in_a_badge_of_that_states_status_colour
@@ -82,7 +82,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress, type_label: "Deliverable" } ]))
     type = page.at_css("[data-step-flow-type]")
 
-    assert_equal [ "Deliverable", true, true ], [ type&.text&.strip, type&.parent&.css("> [data-step-flow-state]")&.any?, type&.parent&.next_element&.css("[data-step-flow-name]")&.any? ]
+    assert_equal [ "Deliverable", true, true ], [ type&.text&.strip, type&.parent&.css("> [data-step-flow-state]")&.any?, type&.parent&.next_element&.key?("data-step-flow-name") ]
   end
 
   def test_names_who_owes_a_step_owed_outside_the_team
@@ -141,10 +141,10 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 2, page.css("[data-step-flow-card]").drop(1).map { |card| card[:class].split.include?("sm:w-64") }
   end
 
-  def test_lets_each_steps_heading_wrap_so_a_long_name_keeps_its_state_on_a_phone_screen
+  def test_lets_each_steps_heading_wrap_so_a_long_type_label_keeps_its_state_on_a_phone_screen
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
 
-    assert_equal [ true ] * 3, page.css("[data-step-flow-name]").map { |name| name.parent[:class].split.include?("flex-wrap") }
+    assert_equal [ true ] * 2, page.css("[data-step-flow-card] > div > div > [data-step-flow-state]").map { |state| state.parent[:class].split.include?("flex-wrap") }
   end
 
   def test_draws_a_steps_action_as_a_button_linking_to_its_address

@@ -40,10 +40,7 @@
               <% end %>
               <span class="<%= state_classes %>" data-step-flow-state><%= render state_badge(step) %></span>
             </div>
-            <div class="<%= heading_classes %>">
-              <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
-              <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
-            </div>
+            <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
             <%= body %>
           </div>
         <% end %>
