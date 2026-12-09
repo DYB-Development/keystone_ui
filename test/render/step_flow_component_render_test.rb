@@ -186,10 +186,11 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ true ] * 2, page.css("[data-step-flow-card]").drop(1).map { |card| card[:class].split.include?("sm:w-64") }
   end
 
-  def test_lets_each_steps_heading_wrap_so_a_long_type_label_keeps_its_state_on_a_phone_screen
-    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+  def test_keeps_a_steps_state_badge_whole_on_its_type_label_line_by_cutting_the_type_label_short_instead
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Re-plan", state: :changes_requested, owed_by: "Client" } ], direction: :horizontal))
+    state = page.at_css("[data-step-flow-card] [data-step-flow-state]")
 
-    assert_equal [ true ] * 2, page.css("[data-step-flow-card] > div > div > [data-step-flow-state]").map { |state| state.parent[:class].split.include?("flex-wrap") }
+    assert_equal [ false, [ "shrink-0", "whitespace-nowrap" ], [ "truncate" ] ], [ state.parent[:class].split.include?("flex-wrap"), state[:class].split & [ "shrink-0", "whitespace-nowrap" ], page.at_css("[data-step-flow-type] [data-step-flow-type-text]")&.[](:class).to_s.split & [ "truncate" ] ]
   end
 
   def test_draws_a_steps_action_as_a_button_linking_to_its_address

@@ -9,7 +9,7 @@
           <span data-step-flow-added><%= render added_tag(step) %></span>
         <% end %>
         <% if done?(step) && type_label(step) %>
-          <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><%= type_label(step) %></span>
+          <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><span class="<%= type_text_classes %>" data-step-flow-type-text><%= type_label(step) %></span></span>
         <% end %>
         <%= render dates(step) %>
         <% if step[:progress] %>
@@ -39,7 +39,7 @@
           <div class="<%= card_content_classes %>">
             <div class="<%= heading_classes %>">
               <% if type_label(step) %>
-                <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><%= type_label(step) %></span>
+                <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><span class="<%= type_text_classes %>" data-step-flow-type-text><%= type_label(step) %></span></span>
               <% end %>
               <span class="<%= state_classes %>" data-step-flow-state><%= render state_badge(step) %></span>
             </div>

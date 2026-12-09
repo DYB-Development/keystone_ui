@@ -12,9 +12,10 @@ module Keystone
       DONE_CARD_CLASSES = "w-fit shrink-0"
       ADDED_CLASSES = "ks-panel-dashed"
       TYPE_CLASSES = "flex items-center ks-grid-gap-sm min-w-0 ks-tone-muted text-xs"
+      TYPE_TEXT_CLASSES = "min-w-0 truncate"
       SWATCH_CLASSES = { team: "size-2.5 shrink-0 ks-fill-blue", owed: "size-2.5 shrink-0 ks-fill-orange" }.freeze
       CARD_WIDTH_CLASSES = { vertical: "w-full", horizontal: "w-full sm:w-64 sm:shrink-0" }.freeze
-      HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
+      HEADING_CLASSES = "flex items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "ks-badge ks-badge-success ks-grid-gap-sm min-h-8 cursor-pointer text-left"
       CHECK_CLASSES = "ks-status-icon ks-status-icon-pass inline-flex items-center justify-center shrink-0 size-5"
       CHECK_MARK_CLASSES = "size-3"
@@ -24,7 +25,7 @@ module Keystone
       NAME_CLASSES = "ks-card-title min-w-0 wrap-break-word"
       NOTE_CLASSES = "ks-tone-muted text-xs"
       MOVED_DATE_CLASSES = "ks-tone-warning"
-      STATE_CLASSES = "ml-auto shrink-0"
+      STATE_CLASSES = "ml-auto shrink-0 whitespace-nowrap"
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info, changes_requested: :warning }.freeze
       CHANGE_CLASSES = "ks-alert ks-alert-error flex flex-col items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 max-w-full wrap-break-word"
@@ -84,6 +85,10 @@ module Keystone
 
       def type_classes
         TYPE_CLASSES
+      end
+
+      def type_text_classes
+        TYPE_TEXT_CLASSES
       end
 
       def swatch_classes(step)
