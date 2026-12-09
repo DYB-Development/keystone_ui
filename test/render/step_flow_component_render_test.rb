@@ -377,10 +377,16 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ [ "sm:grid-rows-[1fr_auto_1fr]", "sm:self-stretch" ], [ "sm:row-start-2" ] ], [ line[:class].split & [ "sm:grid-rows-[1fr_auto_1fr]", "sm:self-stretch" ], line.at_css("[data-step-flow-rule]")[:class].split & [ "sm:row-start-2" ] ]
   end
 
-  def test_centres_a_horizontal_flows_steps_on_the_line_between_them_from_sm_up
+  def test_centres_a_vertical_flows_steps_and_lines_in_a_column_of_a_set_maximum_width
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps))
+
+    assert_equal [ [ "items-center", "max-w-xl" ] ] * 3, page.css("[data-step-flow-step]").map { |step| step[:class].split & [ "items-center", "max-w-xl" ] }
+  end
+
+  def test_centres_a_horizontal_flows_steps_on_the_line_between_them
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: steps, direction: :horizontal))
 
-    assert_equal [ true ] * 3, page.css("[data-step-flow-step]").map { |step| step[:class].split.include?("sm:items-center") }
+    assert_equal [ true ] * 3, page.css("[data-step-flow-step]").map { |step| step[:class].split.include?("items-center") }
   end
 
   def test_leaves_a_done_steps_details_out_of_the_row_in_either_direction_for_the_controller_to_place

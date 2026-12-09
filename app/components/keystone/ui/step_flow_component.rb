@@ -3,7 +3,7 @@
 module Keystone
   module Ui
     class StepFlowComponent < ViewComponent::Base
-      FLOW_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:overflow-x-auto sm:contain-inline-size" }.freeze
+      FLOW_CLASSES = { vertical: "flex flex-col items-center", horizontal: "flex flex-col items-center sm:flex-row sm:overflow-x-auto sm:contain-inline-size" }.freeze
       DONE_CARD_ACTIONS = "mouseenter->step-flow-details#peek mouseleave->step-flow-details#leave focusin->step-flow-details#peek focusout->step-flow-details#blur click@window->step-flow-details#hide scroll@window->step-flow-details#close:capture"
       FLOW_CONTROLLERS = { vertical: nil, horizontal: "step-flow" }.freeze
       CARD_CLASSES = "ks-panel ks-panel-radius-md overflow-hidden flex flex-col"
@@ -14,7 +14,7 @@ module Keystone
       ADDED_CLASSES = "ks-panel-dashed"
       TYPE_CLASSES = "flex items-center ks-grid-gap-sm min-w-0 ks-tone-muted text-xs"
       SWATCH_CLASSES = { team: "size-2.5 shrink-0 ks-fill-blue", owed: "size-2.5 shrink-0 ks-fill-orange" }.freeze
-      CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
+      CARD_WIDTH_CLASSES = { vertical: "w-full", horizontal: "w-full sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "ks-badge ks-badge-success ks-grid-gap-sm min-h-8 cursor-pointer text-left"
       CHECK_CLASSES = "ks-status-icon ks-status-icon-pass inline-flex items-center justify-center shrink-0 size-5"
@@ -30,7 +30,7 @@ module Keystone
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
       CHANGE_DAYS_CLASSES = "shrink-0"
-      STEP_CLASSES = { vertical: "flex flex-col", horizontal: "flex flex-col sm:flex-row sm:items-center" }.freeze
+      STEP_CLASSES = { vertical: "flex flex-col items-center w-full max-w-xl", horizontal: "flex flex-col items-center w-full max-w-xl sm:w-auto sm:max-w-none sm:flex-row" }.freeze
       LINE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm w-full", horizontal: "flex flex-col items-center ks-grid-gap-sm w-full sm:grid sm:grid-rows-[1fr_auto_1fr] sm:items-stretch sm:w-40 sm:shrink-0 sm:self-stretch" }.freeze
       RULE_CLASSES = { vertical: "flex flex-col items-center ks-grid-gap-sm min-h-16", horizontal: "flex flex-col items-center ks-grid-gap-sm min-h-16 sm:row-start-2 sm:flex-row sm:min-h-0" }.freeze
       TRACK_CLASSES = { vertical: "ks-timeline-track block w-0.5 flex-1 min-h-3", horizontal: "ks-timeline-track block w-0.5 flex-1 min-h-3 sm:h-0.5 sm:w-auto sm:min-h-0 sm:min-w-3" }.freeze
