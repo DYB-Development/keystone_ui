@@ -48,16 +48,16 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal %w[success neutral danger warning info], page.css("[data-step-flow-node] .ks-status-dot").map { |dot| dot[:class].split.last.delete_prefix("ks-status-dot-") }
   end
 
-  def test_names_each_steps_state_in_that_states_status_colour
+  def test_names_each_steps_state_in_a_badge_of_that_states_status_colour
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Review", state: :over_estimate } ]))
 
-    assert_equal "Over estimate", page.at_css("[data-step-flow-state].ks-tone-warning")&.text
+    assert_equal "Over estimate", page.at_css("[data-step-flow-state] .ks-badge.ks-badge-warning")&.text
   end
 
-  def test_names_a_changes_requested_step_in_the_warning_tone
+  def test_names_a_changes_requested_step_in_a_warning_badge
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Demo 2", state: :changes_requested } ]))
 
-    assert_equal "Changes requested", page.at_css("[data-step-flow-state].ks-tone-warning")&.text
+    assert_equal "Changes requested", page.at_css("[data-step-flow-state] .ks-badge.ks-badge-warning")&.text
   end
 
   def test_refuses_a_state_outside_the_five_naming_it
@@ -243,7 +243,7 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
   def test_names_a_done_steps_state_in_its_details
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Kickoff", state: :done } ]))
 
-    assert_equal "Done", page.at_css("[data-step-flow-details] [data-step-flow-state]")&.text
+    assert_equal "Done", page.at_css("[data-step-flow-details] [data-step-flow-state]")&.text&.strip
   end
 
   def test_draws_a_done_step_as_only_its_done_marker_and_its_name

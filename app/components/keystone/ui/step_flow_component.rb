@@ -21,7 +21,7 @@ module Keystone
       OWED_BY_CLASSES = "ks-tone-muted text-xs"
       NOTE_CLASSES = "ks-tone-muted text-xs"
       NODE_CLASSES = "flex shrink-0"
-      STATE_CLASSES = States::NAMES.to_h { |tone| [ tone, "ks-tone-#{tone} ml-auto shrink-0 text-sm" ] }.freeze
+      STATE_CLASSES = "ml-auto shrink-0"
       STATE_TONES = { done: :success, to_come: :neutral, late: :danger, over_estimate: :warning, in_progress: :info, changes_requested: :warning }.freeze
       CHANGE_CLASSES = "ks-alert ks-alert-warning flex flex-wrap items-start ks-grid-gap-sm text-sm"
       CHANGE_NOTE_CLASSES = "min-w-0 flex-1 wrap-break-word"
@@ -108,8 +108,12 @@ module Keystone
         NOTE_CLASSES
       end
 
-      def state_classes(step)
-        STATE_CLASSES.fetch(STATE_TONES[step[:state]])
+      def state_classes
+        STATE_CLASSES
+      end
+
+      def state_badge(step)
+        BadgeComponent.new(label: state_label(step), variant: STATE_TONES[step[:state]])
       end
 
       def state_label(step)
