@@ -78,6 +78,13 @@ class Keystone::Ui::StepFlowComponentRenderTest < ViewComponent::TestCase
     assert_equal [ "ks-fill-blue", "ks-fill-orange" ], page.css("[data-step-flow-card] > [data-step-flow-edge]:first-child").map { |edge| edge[:class].split.grep(/\Aks-fill-/).first }
   end
 
+  def test_shows_a_steps_type_label_above_its_name_on_the_line_of_its_state
+    page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Build", state: :in_progress, type_label: "Deliverable" } ]))
+    type = page.at_css("[data-step-flow-type]")
+
+    assert_equal [ "Deliverable", true, true ], [ type&.text&.strip, type&.parent&.css("> [data-step-flow-state]")&.any?, type&.parent&.next_element&.css("[data-step-flow-name]")&.any? ]
+  end
+
   def test_names_who_owes_a_step_owed_outside_the_team
     page = render_inline(Keystone::Ui::StepFlowComponent.new(steps: [ { name: "Client review", state: :to_come, owed_by: "Client" } ]))
 

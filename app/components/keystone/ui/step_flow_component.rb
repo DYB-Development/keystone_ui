@@ -12,6 +12,8 @@ module Keystone
       DONE_CARD_CLASSES = "w-fit shrink-0"
       OWED_CLASSES = "ks-panel-shaded"
       ADDED_CLASSES = "ks-panel-dashed"
+      TYPE_CLASSES = "flex items-center ks-grid-gap-sm min-w-0 ks-tone-muted text-xs"
+      SWATCH_CLASSES = { team: "size-2.5 shrink-0 ks-fill-blue", owed: "size-2.5 shrink-0 ks-fill-orange" }.freeze
       CARD_WIDTH_CLASSES = { vertical: nil, horizontal: "sm:w-64 sm:shrink-0" }.freeze
       HEADING_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm"
       SUMMARY_CLASSES = "flex flex-wrap items-center ks-grid-gap-sm cursor-pointer text-left"
@@ -71,7 +73,19 @@ module Keystone
       end
 
       def edge_classes(step)
-        EDGE_CLASSES.fetch(step[:owed_by] ? :owed : :team)
+        EDGE_CLASSES.fetch(owner(step))
+      end
+
+      def type_label(step)
+        step[:type_label] || ("Owed by #{step[:owed_by]}" if step[:owed_by])
+      end
+
+      def type_classes
+        TYPE_CLASSES
+      end
+
+      def swatch_classes(step)
+        SWATCH_CLASSES.fetch(owner(step))
       end
 
       def card_data(step)
@@ -169,6 +183,10 @@ module Keystone
       end
 
       private
+
+      def owner(step)
+        step[:owed_by] ? :owed : :team
+      end
 
       def change_tag(change)
         tag.div(class: CHANGE_CLASSES, data: { step_flow_change: true }) do

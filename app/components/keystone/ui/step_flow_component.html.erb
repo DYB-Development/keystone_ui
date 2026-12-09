@@ -35,9 +35,14 @@
           <div class="<%= edge_classes(step) %>" data-step-flow-edge></div>
           <div class="<%= card_content_classes %>">
             <div class="<%= heading_classes %>">
+              <% if type_label(step) %>
+                <span class="<%= type_classes %>" data-step-flow-type><span class="<%= swatch_classes(step) %>"></span><%= type_label(step) %></span>
+              <% end %>
+              <span class="<%= state_classes %>" data-step-flow-state><%= render state_badge(step) %></span>
+            </div>
+            <div class="<%= heading_classes %>">
               <span class="<%= node_classes %>" data-step-flow-node><%= render node(step) %></span>
               <span class="<%= name_classes %>" data-step-flow-name><%= step[:name] %></span>
-              <span class="<%= state_classes %>" data-step-flow-state><%= render state_badge(step) %></span>
             </div>
             <%= body %>
           </div>
